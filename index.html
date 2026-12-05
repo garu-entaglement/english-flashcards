@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192940">
+<title>英語学習ノート</title>
+<style>
+:root{font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#192940;background:#f7f4ed;--navy:#192940;--paper:#fffdfa;--line:#ddd8cb;--muted:#586476;--gold:#f3d790;--green:#1b624f}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button,input,select{color:inherit}button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.65rem .9rem;font-weight:700}button:hover,select:hover{border-color:#aa9e8a}button:disabled{opacity:.48;cursor:default}a{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a06d1a;outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(880px,calc(100% - 36px));margin:auto}.top{background:var(--navy);color:white;border-bottom:4px solid var(--gold);padding:30px 0 29px}.top .wrap{display:flex;align-items:end;justify-content:space-between;gap:20px}.kicker{margin:0 0 8px;color:var(--gold);font-size:.82rem;letter-spacing:.1em;font-weight:700}h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(1.8rem,6vw,2.7rem);margin:0;letter-spacing:.06em}.total{color:#f7e8c3;white-space:nowrap;font-size:.9rem}
+main{padding:24px 0 40px}.controls{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 21px}.modes,.filters{display:flex;gap:8px;flex-wrap:wrap}button[aria-pressed=true],.primary{background:var(--navy);color:white;border-color:var(--navy)}select,input{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.58rem .7rem;max-width:100%}.progress{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.85rem;margin:0 0 7px}progress{width:100%;height:6px;display:block;accent-color:var(--green);margin-bottom:13px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(22px,5vw,44px);box-shadow:0 8px 24px #1929400b}.category{display:inline-block;background:#f5ead0;color:#624814;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:20px;margin:0}.question{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.5rem);line-height:1.12;overflow-wrap:anywhere;margin:16px 0 12px}.example{color:var(--muted);font-size:1rem;line-height:1.55;margin:0}.answer-area{margin-top:23px;border-top:1px solid var(--line);padding-top:19px}.prompt,.hint{font-size:.86rem;color:var(--muted);margin:0 0 12px}.source{margin:10px 0 0}.meaning{font-weight:700;font-size:clamp(1.05rem,3vw,1.35rem);margin:0 0 8px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.good{color:#fff;background:var(--green);border-color:var(--green)}.retry{color:#6d4410;background:#fff3d7;border-color:#e2cc9b}.navigation{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}.shortcuts{color:var(--muted);font-size:.8rem;text-align:center}.search{width:100%;margin-bottom:10px}.entries{display:grid;gap:8px}details{border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:12px 15px}summary{cursor:pointer;font-weight:700}details p{margin:.65rem 0 0}footer{border-top:1px solid var(--line);margin-top:27px;padding-top:14px;color:var(--muted);font-size:.8rem}footer button{font-size:.8rem;margin-top:10px}.empty{line-height:1.7}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:520px){.top .wrap{align-items:start}.total{padding-top:5px}.shortcuts{display:none}.controls{gap:9px}.controls button,.controls select{padding:.53rem .6rem;font-size:.86rem}}
+
+.top .wrap{align-items:center}.home-link{color:white;text-decoration:none}.home-link:hover{text-decoration:underline}
+h2.section-title{font-size:1.45rem;margin:0 0 14px}.home-grid,.metrics,.analytics-grid{display:grid;gap:12px}.home-grid,.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}.panel h3{margin:0 0 8px;font-size:1.1rem}.panel p{line-height:1.6}.panel .actions{margin-top:12px}.panel .summary{color:var(--muted);font-size:.85rem}.metric strong{display:block;font-size:1.55rem}.metric span{font-size:.86rem;color:var(--muted)}.deck-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}.deck-head h2{margin:0;font-size:1.4rem}.deck-head span{color:var(--muted);font-size:.85rem}.download-link{display:inline-block;margin-top:8px}
+.bars{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}.bars li{display:grid;gap:4px}.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:.82rem}.bars progress{margin:0}.rank{padding-left:1.6em;line-height:1.8;overflow-wrap:anywhere}.home-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.home-nav a,.download-link{font-weight:700}
+button,select,.home-nav a,.download-link{min-height:44px}.home-nav a,.download-link{display:inline-flex;align-items:center}
+@media(max-width:580px){.home-grid,.analytics-grid{grid-template-columns:1fr}.metric{padding:11px 8px}.metric strong{font-size:1.25rem}.metric span{font-size:.77rem}.controls{display:grid;grid-template-columns:minmax(0,1fr)}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.modes button{padding:.48rem .23rem}.filters select{flex:1}.answer-area .actions button{flex:1}.panel .actions button{flex:1}.top .wrap{align-items:center}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳</p><h1><a href="#" class="home-link" id="brand">英語学習ノート</a></h1></div><span id="total" class="total"></span></div></header>
+<main class="wrap">
+<p id="message" role="status">教材を読み込んでいます…</p>
+<section id="home" hidden aria-labelledby="homeTitle">
+<h2 id="homeTitle" class="section-title" tabindex="-1">単語帳を選ぶ</h2>
+<div id="library" class="home-grid"></div>
+</section>
+<div id="app" hidden>
+<div class="home-nav"><a href="#" id="backHome">← 単語帳一覧</a></div>
+<div class="deck-head"><h2 id="deckTitle" tabindex="-1"></h2></div>
+<div class="controls">
+<div class="modes" aria-label="学習モード">
+<button id="all" aria-pressed="true">学習</button>
+<button id="review" aria-pressed="false">復習</button>
+<button id="list" aria-pressed="false">一覧</button>
+<button id="analysis" aria-pressed="false">分析</button>
+</div>
+<div class="filters">
+<select id="category" aria-label="分類"><option value="">すべての分類</option></select>
+<button id="shuffle">シャッフル</button>
+</div>
+</div>
+<section id="study" aria-label="単語カード">
+<div id="status" class="progress"><span id="position"></span><span id="mastered"></span></div>
+<progress id="progress" aria-label="表示中のカードで覚えた割合"></progress>
+<div id="empty" class="card empty" hidden></div>
+<article id="card" class="card" aria-labelledby="word">
+<p id="tag" class="category"></p>
+<h2 id="word" class="question" lang="en" tabindex="-1"></h2>
+<p id="example" lang="en" class="example"></p>
+<div class="answer-area">
+<div id="questionBody">
+<p class="prompt">日本語の意味を思い浮かべてから、答えを確認。</p>
+<button id="reveal" class="primary" aria-controls="answer" aria-expanded="false">意味を見る</button>
+</div>
+<div id="answer" hidden>
+<p id="meaning" class="meaning" tabindex="-1"></p>
+<p id="translation" class="example"></p>
+<p id="source" class="hint source"></p>
+<div class="actions"><button id="again" class="retry">もう一度</button><button id="known" class="good">覚えた</button></div>
+</div>
+</div>
+</article>
+<nav id="navigation" class="navigation" aria-label="カード移動"><button id="previous">← 前へ</button><span class="shortcuts">Space で意味を表示　← → で移動</span><button id="next">次へ →</button></nav>
+</section>
+<section id="catalog" aria-label="単語一覧" hidden>
+<input id="search" class="search" type="search" placeholder="英語・日本語で検索" aria-label="英語・日本語で検索">
+<p id="results" class="hint" role="status"></p><div id="entries" class="entries"></div>
+</section>
+<section id="insights" aria-label="学習分析" hidden></section>
+<span id="announcement" class="sr-only" role="status"></span>
+</div>
+<footer id="footer" hidden><div>学習記録はこのブラウザに保存されます。</div>
+<a id="download" class="download-link" href="./flashcards.zip" download hidden>GitHub Pages 用ファイルをダウンロード（ZIP）</a></footer>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const modes = ["all", "review", "list", "analysis"];
+const books = [];
+let activeBook;
+let history = { days: {}, retries: Object.create(null) };
+
+function bookKey(book) {
+  return "flashcards:" + new URL(book.file, location.href).pathname;
+}
+
+function readProgress(book) {
+  const result = Object.create(null);
+  try {
+    const saved = JSON.parse(localStorage.getItem(bookKey(book)));
+    for (const [id, mark] of Object.entries(saved || {})) {
+      if (mark === "known" || mark === "again") result[id] = mark;
+    }
+  } catch {}
+  return result;
+}
+
+function readHistory(book) {
+  const result = { days: {}, retries: Object.create(null) };
+  try {
+    const saved = JSON.parse(localStorage.getItem(bookKey(book) + ":history"));
+    for (const [day, count] of Object.entries(saved?.days || {})) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isSafeInteger(count) && count > 0) result.days[day] = count;
+    }
+    for (const [id, count] of Object.entries(saved?.retries || {})) {
+      if (Number.isSafeInteger(count) && count > 0) result.retries[id] = count;
+    }
+  } catch {}
+  return result;
+}
+
+function dayKey(date) {
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+}
+
+function counts(items, records) {
+  const known = items.filter(({ id }) => records[id] === "known").length;
+  const review = items.filter(({ id }) => records[id] === "again").length;
+  return { known, review, fresh: items.length - known - review };
+}
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+function action(label, handler, className) {
+  const button = element("button", label, className);
+  button.addEventListener("click", handler);
+  return button;
+}
+
+function showHome(focus = true) {
+  activeBook = undefined;
+  $("app").hidden = true;
+  $("home").hidden = false;
+  $("total").textContent = books.length + " 冊";
+  $("library").replaceChildren(...books.map((book) => {
+    const panel = element("article", "", "panel");
+    panel.append(element("h3", book.name), element("p", book.description));
+    if (book.error) {
+      panel.append(element("p", book.error, "summary"));
+      return panel;
+    }
+    const { known, review } = counts(book.cards, readProgress(book));
+    panel.append(element("p", `全 ${book.cards.length} 枚・覚えた ${known} 枚・要復習 ${review} 枚`, "summary"));
+    const actions = element("div", "", "actions");
+    actions.append(
+      action("学習する", () => openBook(book, "all"), "primary"),
+      action("復習", () => openBook(book, "review")),
+      action("分析", () => openBook(book, "analysis"))
+    );
+    panel.append(actions);
+    return panel;
+  }));
+  if (focus) $("homeTitle").focus();
+}
+
+function openBook(book, nextMode) {
+  activeBook = book;
+  cards = book.cards;
+  marks = readProgress(book);
+  history = readHistory(book);
+  $("deckTitle").textContent = book.name;
+  $("total").textContent = "全 " + cards.length + " 枚";
+  $("search").value = "";
+  $("category").replaceChildren(new Option("すべての分類", ""));
+  for (const category of new Set(cards.map((item) => item.category))) {
+    $("category").add(new Option(category, category));
+  }
+  $("home").hidden = true;
+  $("app").hidden = false;
+  mode = nextMode;
+  selectDeck();
+  $("deckTitle").focus();
+}
+
+function barList(rows, limit) {
+  const list = element("ul", "", "bars");
+  for (const [label, description, value] of rows) {
+    const item = element("li");
+    const caption = element("div", "", "bar-label");
+    caption.append(element("span", label), element("span", description));
+    const bar = element("progress");
+    bar.max = limit || 1;
+    bar.value = value;
+    bar.setAttribute("aria-label", label + " " + description);
+    item.append(caption, bar);
+    list.append(item);
+  }
+  return list;
+}
+
+function renderAnalysis() {
+  const progress = counts(cards, marks);
+  const metrics = element("div", "", "metrics");
+  for (const [label, value] of [["覚えた", progress.known], ["要復習", progress.review], ["未学習", progress.fresh]]) {
+    const metric = element("div", "", "panel metric");
+    metric.append(element("strong", value + " 枚"), element("span", label));
+    metrics.append(metric);
+  }
+  const grid = element("div", "", "analytics-grid");
+  const activity = element("article", "", "panel");
+  activity.append(element("h3", "直近7日間の回答数"));
+  const days = [];
+  const today = new Date();
+  for (let offset = 6; offset >= 0; offset--) {
+    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset);
+    const amount = history.days[dayKey(date)] || 0;
+    days.push([`${date.getMonth() + 1}/${date.getDate()}`, amount + " 回", amount]);
+  }
+  activity.append(barList(days, Math.max(...days.map((row) => row[2]))));
+  const categories = element("article", "", "panel");
+  categories.append(element("h3", "分類別の習得状況"));
+  const rows = [...new Set(cards.map(({ category }) => category))].map((category) => {
+    const items = cards.filter((item) => item.category === category);
+    const numbers = counts(items, marks);
+    return [category, `習得 ${numbers.known}/${items.length}・復習 ${numbers.review}`, numbers.known / items.length];
+  });
+  categories.append(barList(rows, 1));
+  const challenges = element("article", "", "panel");
+  challenges.append(element("h3", "復習が必要なカード"));
+  const difficult = cards.filter(({ id }) => marks[id] === "again")
+    .sort((a, b) => (history.retries[b.id] || 0) - (history.retries[a.id] || 0));
+  if (difficult.length) {
+    const list = element("ol", "", "rank");
+    for (const { id, word } of difficult.slice(0, 5)) {
+      const misses = history.retries[id];
+      list.append(element("li", misses ? `${word}（もう一度 ${misses} 回）` : word));
+    }
+    const reviewButton = action("要復習を学習する", () => {
+      $("category").value = "";
+      mode = "review";
+      selectDeck();
+      focusStudy();
+    }, "primary");
+    challenges.append(list, reviewButton);
+  } else {
+    challenges.append(element("p", "「もう一度」と答えたカードがここに表示されます。", "summary"));
+  }
+  grid.append(activity, categories, challenges);
+  $("insights").replaceChildren(metrics, grid);
+}
+let marks = Object.create(null);
+let cards = [];
+let deck = [];
+let index = 0;
+let mode = "all";
+let completed = false;
+
+function readCards(source) {
+  const lines = source.replace(/^\uFEFF/, "").trimEnd().split(/\r?\n/);
+  const columns = "英語\t意味\t分類\t例文\t例文訳";
+  const header = lines.shift()?.trimEnd();
+  const hasSource = header === columns + "\t出典";
+  if (!hasSource && header !== columns) throw new Error("データの見出し行を確認してください。");
+  const seen = new Set();
+  return lines.flatMap((line, i) => {
+    if (!line.trim()) return [];
+    const fields = line.split("\t").map((value) => value.trim());
+    const [word, meaning, category = "", example = "", translation = "", citation = ""] = fields;
+    if (!word || !meaning || fields.length > (hasSource ? 6 : 5)) throw new Error(`データの ${i + 2} 行目を確認してください。`);
+    const id = word.toLowerCase();
+    if (seen.has(id)) throw new Error(`英語欄が重複しています（${i + 2} 行目）。`);
+    seen.add(id);
+    return [{ id, word, meaning, category: category || "未分類", example, translation, citation }];
+  });
+}
+
+function filteredCards() {
+  return cards.filter((item) => !$("category").value || item.category === $("category").value);
+}
+
+function selectDeck() {
+  index = 0;
+  completed = false;
+  deck = filteredCards().filter((item) => mode !== "review" || marks[item.id] === "again");
+  render();
+}
+
+function render() {
+  for (const name of modes) $(name).setAttribute("aria-pressed", mode === name);
+  const studying = mode === "all" || mode === "review";
+  $("study").hidden = !studying;
+  $("catalog").hidden = mode !== "list";
+  $("insights").hidden = mode !== "analysis";
+  $("shuffle").hidden = !studying;
+  $("category").hidden = mode === "analysis";
+  if (mode === "analysis") {
+    renderAnalysis();
+    return;
+  }
+  if (mode === "list") {
+    renderList();
+    return;
+  }
+  const item = deck[index];
+  const known = deck.filter((entry) => marks[entry.id] === "known").length;
+  const show = Boolean(item) && !completed;
+  $("position").textContent = show ? `${index + 1} / ${deck.length} 枚` : "";
+  $("mastered").textContent = deck.length ? `覚えた ${known} / ${deck.length} 枚` : "";
+  $("progress").hidden = !deck.length;
+  $("progress").max = deck.length || 1;
+  $("progress").value = known;
+  $("card").hidden = !show;
+  $("navigation").hidden = !show;
+  $("empty").hidden = show;
+  $("shuffle").disabled = deck.length < 2;
+  if (!show) {
+    $("empty").textContent = completed
+      ? "最後のカードまで学習しました。"
+      : mode === "review" ? "この分類に要復習カードはありません。「もう一度」でカードを追加できます。" : "表示できるカードがありません。";
+    if (completed) {
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      for (const [nextMode, label] of [["all", "全カードを学習"], ["review", "要復習を学習"]]) {
+        const button = document.createElement("button");
+        button.textContent = label;
+        button.addEventListener("click", () => { mode = nextMode; selectDeck(); focusStudy(); });
+        actions.append(button);
+      }
+      $("empty").append(actions);
+    }
+    return;
+  }
+  for (const [id, value] of Object.entries({ word: item.word, tag: item.category, example: item.example, meaning: item.meaning, translation: item.translation, source: item.citation })) {
+    $(id).textContent = value;
+    $(id).hidden = !value;
+  }
+  $("answer").hidden = true;
+  $("questionBody").hidden = false;
+  $("reveal").setAttribute("aria-expanded", "false");
+  $("previous").disabled = index === 0;
+  $("next").disabled = index === deck.length - 1;
+}
+
+function renderList() {
+  const query = $("search").value.trim().toLowerCase();
+  const matching = filteredCards().filter((item) => [item.word, item.meaning, item.category].some((text) => text.toLowerCase().includes(query)));
+  $("results").textContent = `${matching.length} 件`;
+  $("entries").replaceChildren(...matching.map((item) => {
+    const detail = document.createElement("details");
+    const heading = document.createElement("summary");
+    heading.lang = "en";
+    heading.textContent = item.word;
+    detail.append(heading);
+    for (const [value, language] of [[item.meaning, "ja"], [item.example, "en"], [item.translation, "ja"], [item.citation, "ja"]]) {
+      if (!value) continue;
+      const line = document.createElement("p");
+      line.lang = language;
+      line.textContent = value;
+      detail.append(line);
+    }
+    return detail;
+  }));
+}
+
+function focusStudy() {
+  if (!$("card").hidden) $("word").focus({ preventScroll: true });
+  else ($("empty").querySelector("button") || $(mode)).focus({ preventScroll: true });
+}
+
+function reveal() {
+  if (!$("answer").hidden || $("card").hidden) return;
+  $("answer").hidden = false;
+  $("questionBody").hidden = true;
+  $("reveal").setAttribute("aria-expanded", "true");
+  $("meaning").focus({ preventScroll: true });
+}
+
+function move(offset) {
+  const next = index + offset;
+  if (next < 0 || next >= deck.length || completed) return;
+  index = next;
+  render();
+  focusStudy();
+}
+
+function grade(mark) {
+  if ($("answer").hidden || $("card").hidden) return;
+  const { id } = deck[index];
+  const day = dayKey(new Date());
+  const key = bookKey(activeBook);
+  for (const [savedId, savedMark] of Object.entries(readProgress(activeBook))) marks[savedId] = savedMark;
+  marks[id] = mark;
+  const latest = readHistory(activeBook);
+  for (const [savedDay, count] of Object.entries(latest.days)) history.days[savedDay] = Math.max(history.days[savedDay] || 0, count);
+  for (const [savedId, count] of Object.entries(latest.retries)) history.retries[savedId] = Math.max(history.retries[savedId] || 0, count);
+  history.days[day] = (history.days[day] || 0) + 1;
+  if (mark === "again") history.retries[id] = (history.retries[id] || 0) + 1;
+  try {
+    localStorage.setItem(key, JSON.stringify(marks));
+    localStorage.setItem(key + ":history", JSON.stringify(history));
+    $("announcement").textContent = mark === "known" ? "覚えたカードとして記録しました。" : "要復習に記録しました。";
+  } catch {
+    $("message").textContent = "学習記録を保存できません。このページを開いている間は記録されます。";
+    $("message").hidden = false;
+  }
+  if (index + 1 < deck.length) index++;
+  else completed = true;
+  render();
+  focusStudy();
+}
+
+for (const name of modes) {
+  $(name).addEventListener("click", () => { mode = name; selectDeck(); });
+}
+$("category").addEventListener("change", selectDeck);
+$("search").addEventListener("input", renderList);
+$("reveal").addEventListener("click", reveal);
+$("again").addEventListener("click", () => grade("again"));
+$("known").addEventListener("click", () => grade("known"));
+$("previous").addEventListener("click", () => move(-1));
+$("next").addEventListener("click", () => move(1));
+$("shuffle").addEventListener("click", () => {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  index = 0;
+  completed = false;
+  render();
+  focusStudy();
+});
+document.addEventListener("keydown", (event) => {
+  if ((mode !== "all" && mode !== "review") || $("card").hidden || $("app").hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest?.("select,input,textarea,[contenteditable]")) return;
+  if (event.key === " " && !event.target.closest?.("button,summary,a")) {
+    event.preventDefault();
+    reveal();
+  }
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+$("download").hidden = !location.hostname.endsWith("--preview.chatgpt.site");
+for (const id of ["backHome", "brand"]) {
+  $(id).addEventListener("click", (event) => {
+    event.preventDefault();
+    if (books.length) showHome();
+  });
+}
+
+async function loadText(file) {
+  const response = await fetch(file, { cache: "no-cache" });
+  if (!response.ok) throw new Error(file + " を読み込めませんでした。");
+  return response.text();
+}
+
+function readLibrary(source) {
+  const lines = source.replace(/^\uFEFF/, "").trimEnd().split(/\r?\n/);
+  if (lines.shift() !== "名前\t説明\tファイル") throw new Error("decks.tsv の見出し行を確認してください。");
+  const seen = new Set();
+  return lines.flatMap((line, i) => {
+    if (!line.trim()) return [];
+    const fields = line.split("\t").map((value) => value.trim());
+    const [name, description, file] = fields;
+    if (fields.length !== 3 || !name || !/^[a-zA-Z0-9][a-zA-Z0-9_-]*\.tsv$/.test(file) || seen.has(file)) {
+      throw new Error(`decks.tsv の ${i + 2} 行目を確認してください。`);
+    }
+    seen.add(file);
+    return [{ name, description, file }];
+  });
+}
+
+async function start() {
+  try {
+    if (location.protocol === "file:") {
+      throw new Error("教材を読み込むには GitHub Pages などの Web サーバーで開いてください。");
+    }
+    const catalog = readLibrary(await loadText("./decks.tsv"));
+    if (!catalog.length) throw new Error("decks.tsv に単語帳を登録してください。");
+    await Promise.all(catalog.map(async (book) => {
+      try {
+        book.cards = readCards(await loadText("./" + book.file));
+      } catch (error) {
+        book.error = error.message;
+      }
+    }));
+    books.push(...catalog);
+    $("message").hidden = true;
+    $("footer").hidden = false;
+    showHome(false);
+  } catch (error) {
+    $("message").textContent = error.message;
+  }
+}
+start();
+</script>
+</body>
+</html>
