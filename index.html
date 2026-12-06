@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#192940">
 <title>英語学習ノート</title>
 <style>
@@ -19,15 +19,36 @@ h2.section-title{font-size:1.45rem;margin:0 0 14px}.home-grid,.metrics,.analytic
 .bars{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}.bars li{display:grid;gap:4px}.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:.82rem}.bars progress{margin:0}.rank{padding-left:1.6em;line-height:1.8;overflow-wrap:anywhere}.home-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.home-nav a,.download-link{font-weight:700}
 button,select,.home-nav a,.download-link{min-height:44px}.home-nav a,.download-link{display:inline-flex;align-items:center}
 @media(max-width:580px){.home-grid,.analytics-grid{grid-template-columns:1fr}.metric{padding:11px 8px}.metric strong{font-size:1.25rem}.metric span{font-size:.77rem}.controls{display:grid;grid-template-columns:minmax(0,1fr)}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.modes button{padding:.48rem .23rem}.filters select{flex:1}.answer-area .actions button{flex:1}.panel .actions button{flex:1}.top .wrap{align-items:center}}
+
+html{scroll-padding-top:65px}.app-nav{position:sticky;top:0;z-index:5;background:var(--navy);color:white;border-bottom:1px solid #42526a}
+.app-nav .wrap{display:grid;grid-template-columns:auto minmax(0,17rem) auto 1fr;gap:8px;align-items:center;padding:8px 0}
+.app-nav button,.app-nav select{width:100%;min-height:44px}.app-nav button[aria-current=page]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.mobile-progress{display:none}.nav-progress{justify-self:end;color:#f7e8c3;font-size:.82rem}.view-heading{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.view-heading .section-title{margin:0}.compact-library{display:grid;gap:0;grid-template-columns:1fr}.compact-library button{text-align:left;border-radius:0;border-width:0 0 1px;overflow-wrap:anywhere}
+.catalog-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}.catalog-tools label{display:flex;align-items:center;gap:6px;min-height:44px}.catalog-tools .search{flex:1;min-width:min(16rem,100%);margin:0;min-height:44px}
+.usage-block{margin:12px 0;white-space:pre-line}.example-block{margin-top:12px}.example-block h3{font-size:.86rem;margin:0 0 4px}.answer-area .example{white-space:pre-line}.context{margin-top:12px;line-height:1.7}.metrics .panel{overflow-wrap:anywhere}.overall-heading{margin-bottom:4px}.overall-row{border-bottom:1px solid var(--line);padding:7px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}.overall-row button{text-align:left}.overall-row span{font-size:.85rem;color:var(--muted)}
+@media(max-width:600px){html{scroll-padding-top:0;scroll-padding-bottom:62px}body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}.app-nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid #42526a;padding-bottom:env(safe-area-inset-bottom)}.app-nav .wrap{width:calc(100% - 16px);grid-template-columns:auto minmax(0,1fr) auto;gap:5px;padding:6px 0}.app-nav button,.app-nav select{padding:.45rem .48rem;font-size:.82rem}.nav-progress{display:none}.mobile-progress{display:block;font-size:.68rem;font-weight:400;line-height:1.15}.app-nav #navOverall{line-height:1.15}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳</p><h1><a href="#" class="home-link" id="brand">英語学習ノート</a></h1></div><span id="total" class="total"></span></div></header>
+<nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
+<button id="navHome" aria-current="page">教材一覧</button>
+<select id="bookPicker" aria-label="単語帳を開く"><option value="">単語帳を選ぶ</option></select>
+<button id="navOverall">全体分析<span id="mobileProgress" class="mobile-progress"></span></button>
+<span class="nav-progress" id="navProgress"></span>
+</div></nav>
 <main class="wrap">
 <p id="message" role="status">教材を読み込んでいます…</p>
 <section id="home" hidden aria-labelledby="homeTitle">
-<h2 id="homeTitle" class="section-title" tabindex="-1">単語帳を選ぶ</h2>
+<div class="view-heading"><h2 id="homeTitle" class="section-title" tabindex="-1">単語帳を選ぶ</h2>
+<button id="compactHome" aria-pressed="false">見出しだけ</button></div>
 <div id="library" class="home-grid"></div>
+</section>
+<section id="overall" aria-labelledby="overallTitle" hidden>
+<h2 id="overallTitle" class="section-title overall-heading" tabindex="-1">全体分析</h2>
+<p class="hint">登録されている単語帳の学習状況を集計しています。</p>
+<div id="overallReport"></div>
 </section>
 <div id="app" hidden>
 <div class="home-nav"><a href="#" id="backHome">← 単語帳一覧</a></div>
@@ -51,15 +72,17 @@ button,select,.home-nav a,.download-link{min-height:44px}.home-nav a,.download-l
 <article id="card" class="card" aria-labelledby="word">
 <p id="tag" class="category"></p>
 <h2 id="word" class="question" lang="en" tabindex="-1"></h2>
-<p id="example" lang="en" class="example"></p>
+<p id="context" lang="en" class="example context"></p>
 <div class="answer-area">
 <div id="questionBody">
-<p class="prompt">日本語の意味を思い浮かべてから、答えを確認。</p>
-<button id="reveal" class="primary" aria-controls="answer" aria-expanded="false">意味を見る</button>
+<p class="prompt" id="prompt">日本語の意味を思い浮かべてから、答えを確認。</p>
+<button id="reveal" class="primary" aria-controls="answer" aria-expanded="false">答えを見る</button>
 </div>
 <div id="answer" hidden>
 <p id="meaning" class="meaning" tabindex="-1"></p>
-<p id="translation" class="example"></p>
+<div id="usageBlock" class="usage-block"><strong>用法・ポイント</strong><p id="usage" class="example"></p></div>
+<div id="exampleBlock" class="example-block"><h3>例文</h3>
+<p id="example" lang="en" class="example"></p><p id="translation" class="example"></p></div>
 <p id="source" class="hint source"></p>
 <div class="actions"><button id="again" class="retry">もう一度</button><button id="known" class="good">覚えた</button></div>
 </div>
@@ -68,14 +91,18 @@ button,select,.home-nav a,.download-link{min-height:44px}.home-nav a,.download-l
 <nav id="navigation" class="navigation" aria-label="カード移動"><button id="previous">← 前へ</button><span class="shortcuts">Space で意味を表示　← → で移動</span><button id="next">次へ →</button></nav>
 </section>
 <section id="catalog" aria-label="単語一覧" hidden>
+<div class="catalog-tools">
 <input id="search" class="search" type="search" placeholder="英語・日本語で検索" aria-label="英語・日本語で検索">
+<label><input id="headingsOnly" type="checkbox"> 見出しだけ</label>
+</div>
 <p id="results" class="hint" role="status"></p><div id="entries" class="entries"></div>
 </section>
 <section id="insights" aria-label="学習分析" hidden></section>
 <span id="announcement" class="sr-only" role="status"></span>
 </div>
 <footer id="footer" hidden><div>学習記録はこのブラウザに保存されます。</div>
-<a id="download" class="download-link" href="./flashcards.zip" download hidden>GitHub Pages 用ファイルをダウンロード（ZIP）</a></footer>
+<a id="download" class="download-link" href="./flashcards.zip" download hidden>GitHub Pages 用ファイルをダウンロード（ZIP）</a>
+</footer>
 </main>
 <script>
 "use strict";
@@ -83,7 +110,14 @@ const $ = (id) => document.getElementById(id);
 const modes = ["all", "review", "list", "analysis"];
 const books = [];
 let activeBook;
-let history = { days: {}, retries: Object.create(null) };
+let restoringNavigation = false;
+const sessionProgress = new Map();
+const sessionHistory = new Map();
+let compactHome = false;
+try {
+  compactHome = localStorage.getItem(bookKey({ file: "decks.tsv" }) + ":compact") === "true";
+} catch {}
+let learningHistory = { days: {}, retries: Object.create(null) };
 
 function bookKey(book) {
   return "flashcards:" + new URL(book.file, location.href).pathname;
@@ -97,7 +131,7 @@ function readProgress(book) {
       if (mark === "known" || mark === "again") result[id] = mark;
     }
   } catch {}
-  return result;
+  return Object.assign(result, sessionProgress.get(book.file));
 }
 
 function readHistory(book) {
@@ -111,6 +145,12 @@ function readHistory(book) {
       if (Number.isSafeInteger(count) && count > 0) result.retries[id] = count;
     }
   } catch {}
+  const inSession = sessionHistory.get(book.file);
+  for (const field of ["days", "retries"]) {
+    for (const [key, count] of Object.entries(inSession?.[field] || {})) {
+      result[field][key] = Math.max(result[field][key] || 0, count);
+    }
+  }
   return result;
 }
 
@@ -137,12 +177,117 @@ function action(label, handler, className) {
   return button;
 }
 
+function navigationState() {
+  if (activeBook) {
+    return {
+      view: "book", file: activeBook.file, mode, category: $("category").value,
+      order: deck.map(({ id }) => id), index, completed
+    };
+  }
+  return { view: $("overall").hidden ? "home" : "overall" };
+}
+
+function rememberNavigation(replace = false, previousCard = undefined) {
+  if (restoringNavigation) return;
+  const state = { flashcards: { ...navigationState(), previousCard } };
+  if (replace) window.history.replaceState(state, "");
+  else if (JSON.stringify(window.history.state?.flashcards) !== JSON.stringify(state.flashcards)) {
+    window.history.pushState(state, "");
+  }
+}
+
+function restoreNavigation(state) {
+  restoringNavigation = true;
+  try {
+    const book = books.find(({ file, error }) => file === state?.file && !error);
+    if (book) {
+      openBook(book, modes.includes(state.mode) ? state.mode : "all");
+      if (Array.from($("category").options).some((option) => option.value === state.category)) {
+        $("category").value = state.category;
+      }
+      const available = new Map(filteredCards().map((card) => [card.id, card]));
+      if (Array.isArray(state.order) && state.order.every((id) => available.has(id))) {
+        deck = state.order.map((id) => available.get(id));
+        index = Math.max(0, Math.min(state.index || 0, deck.length - 1));
+        completed = Boolean(state.completed);
+        render();
+      } else selectDeck();
+      if (mode === "all" || mode === "review") focusStudy();
+    } else if (state?.view === "overall") showOverall();
+    else showHome(false);
+  } finally {
+    restoringNavigation = false;
+  }
+}
+
+window.addEventListener("popstate", (event) => {
+  if (books.length) restoreNavigation(event.state?.flashcards);
+});
+
+function setView(view) {
+  $("home").hidden = view !== "home";
+  $("app").hidden = view !== "book";
+  $("overall").hidden = view !== "overall";
+  for (const [id, target] of [["navHome", "home"], ["navOverall", "overall"]]) {
+    if (view === target) $(id).setAttribute("aria-current", "page");
+    else $(id).removeAttribute("aria-current");
+  }
+  $("bookPicker").value = activeBook?.file || "";
+}
+
+function libraryProgress() {
+  return books.filter((book) => !book.error).map((book) => ({
+    book,
+    ...counts(book.cards, readProgress(book)),
+    history: readHistory(book)
+  }));
+}
+
+function sumProgress(values) {
+  const total = { known: 0, review: 0, fresh: 0 };
+  for (const value of values) {
+    for (const key of Object.keys(total)) total[key] += value[key];
+  }
+  return total;
+}
+
+function updateNavProgress() {
+  const { known, review, fresh } = sumProgress(libraryProgress());
+  $("mobileProgress").textContent = `習得 ${known}/${known + review + fresh}`;
+  $("navProgress").textContent = `覚えた ${known} 枚 · 要復習 ${review} 枚`;
+}
+
+function showOverall() {
+  activeBook = undefined;
+  setView("overall");
+  $("total").textContent = books.length + " 冊";
+  const values = libraryProgress();
+  const summary = sumProgress(values);
+  const days = {};
+  for (const { history: entry } of values) {
+    for (const [day, count] of Object.entries(entry.days)) days[day] = (days[day] || 0) + count;
+  }
+  const perBook = element("article", "", "panel");
+  perBook.append(element("h3", "単語帳別の進捗"));
+  for (const { book, known, review } of values) {
+    const row = element("div", "", "overall-row");
+    row.append(action(book.name, () => openBook(book, "analysis")),
+      element("span", `覚えた ${known} / ${book.cards.length} 枚 · 要復習 ${review} 枚`));
+    perBook.append(row);
+  }
+  $("overallReport").replaceChildren(renderMetrics(summary), renderActivity(days), perBook);
+  $("overallTitle").focus();
+  rememberNavigation();
+}
+
 function showHome(focus = true) {
   activeBook = undefined;
-  $("app").hidden = true;
-  $("home").hidden = false;
+  setView("home");
+  $("compactHome").setAttribute("aria-pressed", String(compactHome));
+  $("library").classList.toggle("compact-library", compactHome);
   $("total").textContent = books.length + " 冊";
   $("library").replaceChildren(...books.map((book) => {
+    if (compactHome && !book.error) return action(book.name, () => openBook(book, "all"));
     const panel = element("article", "", "panel");
     panel.append(element("h3", book.name), element("p", book.description));
     if (book.error) {
@@ -160,14 +305,17 @@ function showHome(focus = true) {
     panel.append(actions);
     return panel;
   }));
-  if (focus) $("homeTitle").focus();
+  if (focus) {
+    $("homeTitle").focus();
+    rememberNavigation();
+  }
 }
 
 function openBook(book, nextMode) {
   activeBook = book;
   cards = book.cards;
   marks = readProgress(book);
-  history = readHistory(book);
+  learningHistory = readHistory(book);
   $("deckTitle").textContent = book.name;
   $("total").textContent = "全 " + cards.length + " 枚";
   $("search").value = "";
@@ -175,11 +323,11 @@ function openBook(book, nextMode) {
   for (const category of new Set(cards.map((item) => item.category))) {
     $("category").add(new Option(category, category));
   }
-  $("home").hidden = true;
-  $("app").hidden = false;
+  setView("book");
   mode = nextMode;
   selectDeck();
   $("deckTitle").focus();
+  rememberNavigation();
 }
 
 function barList(rows, limit) {
@@ -198,25 +346,34 @@ function barList(rows, limit) {
   return list;
 }
 
-function renderAnalysis() {
-  const progress = counts(cards, marks);
+function renderMetrics(progress) {
   const metrics = element("div", "", "metrics");
   for (const [label, value] of [["覚えた", progress.known], ["要復習", progress.review], ["未学習", progress.fresh]]) {
     const metric = element("div", "", "panel metric");
     metric.append(element("strong", value + " 枚"), element("span", label));
     metrics.append(metric);
   }
-  const grid = element("div", "", "analytics-grid");
+  return metrics;
+}
+
+function renderActivity(dayCounts) {
   const activity = element("article", "", "panel");
   activity.append(element("h3", "直近7日間の回答数"));
   const days = [];
   const today = new Date();
   for (let offset = 6; offset >= 0; offset--) {
     const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset);
-    const amount = history.days[dayKey(date)] || 0;
+    const amount = dayCounts[dayKey(date)] || 0;
     days.push([`${date.getMonth() + 1}/${date.getDate()}`, amount + " 回", amount]);
   }
   activity.append(barList(days, Math.max(...days.map((row) => row[2]))));
+  return activity;
+}
+
+function renderAnalysis() {
+  const metrics = renderMetrics(counts(cards, marks));
+  const grid = element("div", "", "analytics-grid");
+  const activity = renderActivity(learningHistory.days);
   const categories = element("article", "", "panel");
   categories.append(element("h3", "分類別の習得状況"));
   const rows = [...new Set(cards.map(({ category }) => category))].map((category) => {
@@ -228,17 +385,18 @@ function renderAnalysis() {
   const challenges = element("article", "", "panel");
   challenges.append(element("h3", "復習が必要なカード"));
   const difficult = cards.filter(({ id }) => marks[id] === "again")
-    .sort((a, b) => (history.retries[b.id] || 0) - (history.retries[a.id] || 0));
+    .sort((a, b) => (learningHistory.retries[b.id] || 0) - (learningHistory.retries[a.id] || 0));
   if (difficult.length) {
     const list = element("ol", "", "rank");
     for (const { id, word } of difficult.slice(0, 5)) {
-      const misses = history.retries[id];
+      const misses = learningHistory.retries[id];
       list.append(element("li", misses ? `${word}（もう一度 ${misses} 回）` : word));
     }
     const reviewButton = action("要復習を学習する", () => {
       $("category").value = "";
       mode = "review";
       selectDeck();
+      rememberNavigation();
       focusStudy();
     }, "primary");
     challenges.append(list, reviewButton);
@@ -259,18 +417,22 @@ function readCards(source) {
   const lines = source.replace(/^\uFEFF/, "").trimEnd().split(/\r?\n/);
   const columns = "英語\t意味\t分類\t例文\t例文訳";
   const header = lines.shift()?.trimEnd();
-  const hasSource = header === columns + "\t出典";
-  if (!hasSource && header !== columns) throw new Error("データの見出し行を確認してください。");
+  const optional = header?.split("\t").slice(5) || [];
+  if (header?.split("\t").slice(0, 5).join("\t") !== columns ||
+      optional.some((name) => !["出典", "用法", "問題文"].includes(name)) ||
+      new Set(optional).size !== optional.length) throw new Error("データの見出し行を確認してください。");
   const seen = new Set();
   return lines.flatMap((line, i) => {
     if (!line.trim()) return [];
     const fields = line.split("\t").map((value) => value.trim());
-    const [word, meaning, category = "", example = "", translation = "", citation = ""] = fields;
-    if (!word || !meaning || fields.length > (hasSource ? 6 : 5)) throw new Error(`データの ${i + 2} 行目を確認してください。`);
+    const [word, meaning, category = "", example = "", translation = ""] = fields;
+    if (!word || !meaning || fields.length > 5 + optional.length) throw new Error(`データの ${i + 2} 行目を確認してください。`);
     const id = word.toLowerCase();
     if (seen.has(id)) throw new Error(`英語欄が重複しています（${i + 2} 行目）。`);
     seen.add(id);
-    return [{ id, word, meaning, category: category || "未分類", example, translation, citation }];
+    const extra = Object.fromEntries(optional.map((name, index) => [name, fields[index + 5] || ""]));
+    return [{ id, word, meaning, category: category || "未分類", example, translation,
+      citation: extra["出典"] || "", usage: extra["用法"] || "", context: extra["問題文"] || "" }];
   });
 }
 
@@ -323,17 +485,20 @@ function render() {
       for (const [nextMode, label] of [["all", "全カードを学習"], ["review", "要復習を学習"]]) {
         const button = document.createElement("button");
         button.textContent = label;
-        button.addEventListener("click", () => { mode = nextMode; selectDeck(); focusStudy(); });
+        button.addEventListener("click", () => { mode = nextMode; selectDeck(); rememberNavigation(); focusStudy(); });
         actions.append(button);
       }
       $("empty").append(actions);
     }
     return;
   }
-  for (const [id, value] of Object.entries({ word: item.word, tag: item.category, example: item.example, meaning: item.meaning, translation: item.translation, source: item.citation })) {
+  for (const [id, value] of Object.entries({ word: item.word, tag: item.category, example: item.example, meaning: item.meaning, translation: item.translation, source: item.citation, usage: item.usage, context: item.context })) {
     $(id).textContent = value;
     $(id).hidden = !value;
   }
+  $("exampleBlock").hidden = !item.example && !item.translation;
+  $("usageBlock").hidden = !item.usage;
+  $("prompt").textContent = item.context ? "問題を解いてから、解答とポイントを確認。" : "日本語の意味を思い浮かべてから、答えを確認。";
   $("answer").hidden = true;
   $("questionBody").hidden = false;
   $("reveal").setAttribute("aria-expanded", "false");
@@ -346,12 +511,17 @@ function renderList() {
   const matching = filteredCards().filter((item) => [item.word, item.meaning, item.category].some((text) => text.toLowerCase().includes(query)));
   $("results").textContent = `${matching.length} 件`;
   $("entries").replaceChildren(...matching.map((item) => {
+    if ($("headingsOnly").checked) {
+      const headword = element("div", item.word, "panel");
+      headword.lang = "en";
+      return headword;
+    }
     const detail = document.createElement("details");
     const heading = document.createElement("summary");
     heading.lang = "en";
     heading.textContent = item.word;
     detail.append(heading);
-    for (const [value, language] of [[item.meaning, "ja"], [item.example, "en"], [item.translation, "ja"], [item.citation, "ja"]]) {
+    for (const [value, language] of [[item.context, "en"], [item.meaning, "ja"], [item.usage, "ja"], [item.example, "en"], [item.translation, "ja"], [item.citation, "ja"]]) {
       if (!value) continue;
       const line = document.createElement("p");
       line.lang = language;
@@ -363,7 +533,10 @@ function renderList() {
 }
 
 function focusStudy() {
-  if (!$("card").hidden) $("word").focus({ preventScroll: true });
+  if (!$("card").hidden) {
+    $("word").focus({ preventScroll: true });
+    $("card").scrollIntoView({ block: "nearest" });
+  }
   else ($("empty").querySelector("button") || $(mode)).focus({ preventScroll: true });
 }
 
@@ -376,10 +549,16 @@ function reveal() {
 }
 
 function move(offset) {
+  const previousState = window.history.state?.flashcards?.previousCard;
+  if (offset < 0 && previousState === index - 1) {
+    window.history.back();
+    return;
+  }
   const next = index + offset;
   if (next < 0 || next >= deck.length || completed) return;
   index = next;
   render();
+  rememberNavigation(offset < 0, offset > 0 ? next - 1 : undefined);
   focusStudy();
 }
 
@@ -391,29 +570,49 @@ function grade(mark) {
   for (const [savedId, savedMark] of Object.entries(readProgress(activeBook))) marks[savedId] = savedMark;
   marks[id] = mark;
   const latest = readHistory(activeBook);
-  for (const [savedDay, count] of Object.entries(latest.days)) history.days[savedDay] = Math.max(history.days[savedDay] || 0, count);
-  for (const [savedId, count] of Object.entries(latest.retries)) history.retries[savedId] = Math.max(history.retries[savedId] || 0, count);
-  history.days[day] = (history.days[day] || 0) + 1;
-  if (mark === "again") history.retries[id] = (history.retries[id] || 0) + 1;
+  for (const [savedDay, count] of Object.entries(latest.days)) learningHistory.days[savedDay] = Math.max(learningHistory.days[savedDay] || 0, count);
+  for (const [savedId, count] of Object.entries(latest.retries)) learningHistory.retries[savedId] = Math.max(learningHistory.retries[savedId] || 0, count);
+  learningHistory.days[day] = (learningHistory.days[day] || 0) + 1;
+  if (mark === "again") learningHistory.retries[id] = (learningHistory.retries[id] || 0) + 1;
   try {
     localStorage.setItem(key, JSON.stringify(marks));
-    localStorage.setItem(key + ":history", JSON.stringify(history));
+    localStorage.setItem(key + ":history", JSON.stringify(learningHistory));
+    sessionProgress.delete(activeBook.file);
+    sessionHistory.delete(activeBook.file);
     $("announcement").textContent = mark === "known" ? "覚えたカードとして記録しました。" : "要復習に記録しました。";
   } catch {
+    sessionProgress.set(activeBook.file, { ...marks });
+    sessionHistory.set(activeBook.file, learningHistory);
     $("message").textContent = "学習記録を保存できません。このページを開いている間は記録されます。";
     $("message").hidden = false;
   }
+  updateNavProgress();
+  const gradedIndex = index;
   if (index + 1 < deck.length) index++;
   else completed = true;
   render();
+  rememberNavigation(false, completed ? undefined : gradedIndex);
   focusStudy();
 }
 
 for (const name of modes) {
-  $(name).addEventListener("click", () => { mode = name; selectDeck(); });
+  $(name).addEventListener("click", () => { mode = name; selectDeck(); rememberNavigation(); });
 }
-$("category").addEventListener("change", selectDeck);
+$("category").addEventListener("change", () => { selectDeck(); rememberNavigation(); });
 $("search").addEventListener("input", renderList);
+$("headingsOnly").addEventListener("change", renderList);
+$("navHome").addEventListener("click", () => showHome());
+$("navOverall").addEventListener("click", showOverall);
+$("bookPicker").addEventListener("change", () => {
+  const book = books.find(({ file }) => file === $("bookPicker").value);
+  if (book) openBook(book, "all");
+  else showHome();
+});
+$("compactHome").addEventListener("click", () => {
+  compactHome = !compactHome;
+  try { localStorage.setItem(bookKey({ file: "decks.tsv" }) + ":compact", String(compactHome)); } catch {}
+  showHome(false);
+});
 $("reveal").addEventListener("click", reveal);
 $("again").addEventListener("click", () => grade("again"));
 $("known").addEventListener("click", () => grade("known"));
@@ -427,6 +626,7 @@ $("shuffle").addEventListener("click", () => {
   index = 0;
   completed = false;
   render();
+  rememberNavigation();
   focusStudy();
 });
 document.addEventListener("keydown", (event) => {
@@ -440,7 +640,9 @@ document.addEventListener("keydown", (event) => {
     move(event.key === "ArrowLeft" ? -1 : 1);
   }
 });
-$("download").hidden = !location.hostname.endsWith("--preview.chatgpt.site");
+const isPreview = location.hostname.endsWith("--preview.chatgpt.site");
+$("download").hidden = !isPreview;
+
 for (const id of ["backHome", "brand"]) {
   $(id).addEventListener("click", (event) => {
     event.preventDefault();
@@ -485,9 +687,16 @@ async function start() {
       }
     }));
     books.push(...catalog);
+    for (const book of books.filter((book) => !book.error)) {
+      $("bookPicker").add(new Option(book.name, book.file));
+    }
+    $("appNav").hidden = false;
+    updateNavProgress();
     $("message").hidden = true;
     $("footer").hidden = false;
-    showHome(false);
+    const savedNavigation = window.history.state?.flashcards;
+    restoreNavigation(savedNavigation);
+    rememberNavigation(true, savedNavigation?.previousCard);
   } catch (error) {
     $("message").textContent = error.message;
   }

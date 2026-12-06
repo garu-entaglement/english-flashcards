@@ -1,41 +1,41 @@
-英語	意味	分類	例文	例文訳
-assert	〜を断言する／強く主張する	論理・主張	She asserted that the rule was unfair.	彼女はその規則は不公平だと強く主張した。
-presume	（十分な証拠なしに）〜だと推定する	論理・主張	I presumed the data were public.	私はそのデータは公開されているものと思っていた。
-propose	〜を提案する／（説など）を提示する	論理・主張
-posit	（前提・仮説として）〜を立てる	論理・主張
-deduce	（前提・証拠から）〜を論理的に導き出す	論理・主張	They deduced his location from the signal.	彼らは信号から彼の居場所を割り出した。
-entail	〜を必然的に伴う	論理・主張	The change entails additional costs.	その変更には追加費用が伴う。
-denote	（語や記号が）〜を表す	論理・主張
-specify	〜を明示する／具体的に指定する	論理・主張
-qualify	（発言など）を限定する／資格を得る	論理・主張	She qualified her claim by adding an exception.	彼女は例外を付け加え、主張の範囲を限定した。
-stipulate	（規則・契約などで）〜を明記する／条件とする	論理・主張
-reject	（案・説など）を退ける／拒絶する	論理・主張
-dispute	〜に異議を唱える／論争	論理・主張
-rebut	（主張・批判など）に反論する	論理・主張
-undercut	（主張など）の説得力を弱める／〜より安い価格を付ける	論理・主張
-corroborate	（証言・説明など）を裏づける	論理・主張	The records corroborate her account.	記録は彼女の説明を裏づけている。
-validate	〜の妥当性を確かめる／〜を有効と認める	論理・主張
-acknowledge	（事実・問題など）を認める	論理・主張
-endorse	（提案など）を支持する／承認する	論理・主張
-presuppose	〜を前提とする	論理・主張	The argument presupposes equal access.	その議論は利用機会が平等であることを前提としている。
-premise	（推論の）前提	論理・主張
-rationale	（判断・方針などの）理由／論拠	論理・主張
-criterion	（判断・評価の）基準（複数形 criteria）	論理・主張
-fallacy	誤った考え／論理上の誤り	論理・主張
-analogy	類推／類似点	論理・主張
-paradox	逆説／一見矛盾した事柄	論理・主張
-paradigm	考え方の枠組み／典型例	論理・主張
-nuance	意味・感情などの微妙な違い	論理・主張
-constraint	制約／制限	論理・主張
-caveat	留保／注意すべき条件	論理・主張	The result comes with one caveat.	その結果には一つ留意点がある。
-proposition	（論理学の）命題／提案	論理・主張
-discrepancy	不一致／食い違い	論理・主張
-counterexample	反例	論理・主張
-compatible	両立できる／互換性がある（compatible with 〜）	論理・主張
-equivalent	同等の／等価の（equivalent to 〜）	論理・主張
-inherent	本来備わっている／内在する	論理・主張
-intrinsic	本質的な／それ自体に備わった	論理・主張
-superficial	表面的な／うわべだけの	論理・主張
-explicit	明示的な／はっきり述べられた	論理・主張
-inevitable	避けられない／必然的な	論理・主張
-compelling	説得力のある／強く心を引く	論理・主張
+英語	意味	分類	例文	例文訳	用法	問題文
+assert	〜を断言する／強く主張する	論理・主張	She asserted that the rule was unfair.	彼女はその規則は不公平だと強く主張した。		
+presume	（十分な証拠なしに）〜だと推定する	論理・主張	I presumed the data were public.	私はそのデータは公開されているものと思っていた。		
+propose	〜を提案する／（説など）を提示する	論理・主張	The committee proposed a simpler rule.	委員会はより簡単な規則を提案した。		
+posit	（前提・仮説として）〜を立てる	論理・主張	The theory posits a link between sound and memory.	その理論は音と記憶の関連を仮定する。		
+deduce	（前提・証拠から）〜を論理的に導き出す	論理・主張	They deduced his location from the signal.	彼らは信号から彼の居場所を割り出した。		
+entail	〜を必然的に伴う	論理・主張	The change entails additional costs.	その変更には追加費用が伴う。		
+denote	（語や記号が）〜を表す	論理・主張	This symbol denotes the total cost.	この記号は総費用を表す。		
+specify	〜を明示する／具体的に指定する	論理・主張	Please specify the conditions of the test.	試験条件を明示してください。		
+qualify	（発言など）を限定する／資格を得る	論理・主張	She qualified her claim by adding an exception.	彼女は例外を付け加え、主張の範囲を限定した。		
+stipulate	（規則・契約などで）〜を明記する／条件とする	論理・主張	The contract stipulates that payment is due in May.	契約には支払い期限が5月と明記されている。		
+reject	（案・説など）を退ける／拒絶する	論理・主張	The board rejected the proposal.	理事会は提案を退けた。		
+dispute	〜に異議を唱える／論争	論理・主張	Several experts dispute this interpretation.	数人の専門家はこの解釈に異議を唱えている。		
+rebut	（主張・批判など）に反論する	論理・主張	The author rebutted the criticism with new evidence.	著者は新たな証拠で批判に反論した。		
+undercut	（主張など）の説得力を弱める／〜より安い価格を付ける	論理・主張	The exception undercuts the argument.	その例外は議論の説得力を弱める。		
+corroborate	（証言・説明など）を裏づける	論理・主張	The records corroborate her account.	記録は彼女の説明を裏づけている。		
+validate	〜の妥当性を確かめる／〜を有効と認める	論理・主張	Further tests are needed to validate the model.	モデルの妥当性を確かめるには追加試験が必要だ。		
+acknowledge	（事実・問題など）を認める	論理・主張	He acknowledged that the figures were incomplete.	彼は数値が不完全であることを認めた。		
+endorse	（提案など）を支持する／承認する	論理・主張	The council endorsed the proposal.	議会はその提案を支持した。		
+presuppose	〜を前提とする	論理・主張	The argument presupposes equal access.	その議論は利用機会が平等であることを前提としている。		
+premise	（推論の）前提	論理・主張	The conclusion rests on a false premise.	その結論は誤った前提に基づいている。		
+rationale	（判断・方針などの）理由／論拠	論理・主張	She explained the rationale behind the decision.	彼女はその決定の理由を説明した。		
+criterion	（判断・評価の）基準（複数形 criteria）	論理・主張	Cost was the main criterion for selection.	費用が選定の主な基準だった。		
+fallacy	誤った考え／論理上の誤り	論理・主張	The argument rests on a common fallacy.	その議論はよくある論理上の誤りに基づいている。		
+analogy	類推／類似点	論理・主張	The teacher drew an analogy between a cell and a factory.	先生は細胞と工場をたとえて説明した。		
+paradox	逆説／一見矛盾した事柄	論理・主張	The apparent paradox disappears if we consider time.	時間を考慮すると、一見矛盾した点は解消する。		
+paradigm	考え方の枠組み／典型例	論理・主張	The findings challenged the dominant paradigm.	その知見は主流の考え方に疑問を投げかけた。		
+nuance	意味・感情などの微妙な違い	論理・主張	The translation misses an important nuance.	その翻訳では重要なニュアンスが抜けている。		
+constraint	制約／制限	論理・主張	Time is the main constraint on the project.	時間がその計画の主な制約だ。		
+caveat	留保／注意すべき条件	論理・主張	The result comes with one caveat.	その結果には一つ留意点がある。		
+proposition	（論理学の）命題／提案	論理・主張	The passage examines a simple proposition.	その文章は単純な命題を検討している。		
+discrepancy	不一致／食い違い	論理・主張	We found a discrepancy between the two records.	二つの記録の間に食い違いが見つかった。		
+counterexample	反例	論理・主張	One counterexample is enough to disprove the rule.	その規則の誤りを示すには一つの反例で十分だ。		
+compatible	両立できる／互換性がある（compatible with 〜）	論理・主張	The charger is compatible with several devices.	その充電器はいくつかの機器と互換性がある。		
+equivalent	同等の／等価の（equivalent to 〜）	論理・主張	Ten millimeters are equivalent to one centimeter.	10ミリメートルは1センチメートルに等しい。		
+inherent	本来備わっている／内在する	論理・主張	There is an inherent risk in lending money.	お金を貸すことには本質的にリスクがある。		
+intrinsic	本質的な／それ自体に備わった	論理・主張	The design has an intrinsic appeal.	そのデザインにはそれ自体に魅力がある。		
+superficial	表面的な／うわべだけの	論理・主張	The similarity between the plans is superficial.	二つの案の類似は表面的なものだ。		
+explicit	明示的な／はっきり述べられた	論理・主張	The instructions give explicit limits on noise.	説明には騒音の限度が明示されている。		
+inevitable	避けられない／必然的な	論理・主張	Some delays are inevitable in winter.	冬には一定の遅れは避けられない。		
+compelling	説得力のある／強く心を引く	論理・主張	She gave a compelling reason to change the rule.	彼女は規則を変える説得力のある理由を示した。		

@@ -1,41 +1,41 @@
-英語	意味	分類	例文	例文訳
-ambient	周囲の（ambient temperature で周囲温度）	自然・環境
-aquatic	水中の／水生の	自然・環境
-terrestrial	陸生の／地球の	自然・環境
-invasive	（外来種などが）侵入して広がる／侵襲的な	自然・環境
-indigenous	その土地固有の／先住の	自然・環境
-endemic	（特定地域に）固有の／常在する	自然・環境
-abundant	豊富な	自然・環境
-degrade	劣化する／〜を分解・劣化させる	自然・環境
-erosion	侵食／（価値・信頼などの）低下	自然・環境
-sediment	堆積物／沈殿物	自然・環境
-drought	干ばつ	自然・環境
-aquifer	帯水層（地下水を蓄えて通す地層）	自然・環境
-watershed	集水域／重大な転機	自然・環境
-reservoir	貯水池／貯蔵場所	自然・環境
-runoff	地表を流れ出る水／決選投票	自然・環境
-irrigate	（農地など）に水を引く／灌漑する	自然・環境
-contaminate	〜を汚染する	自然・環境
-particulate	粒子状の／微粒子	自然・環境
-sequester	〜を隔離する／（炭素など）を長期に貯留する	自然・環境
-renewable	再生可能な／更新できる	自然・環境
-finite	有限の	自然・環境
-residue	残留物／残り	自然・環境
-by-product	副産物	自然・環境
-substrate	（酵素が作用する）基質／下地	自然・環境
-catalyst	触媒／変化を促すきっかけ	自然・環境
-compound	化合物／〜を悪化させる・複合化する	自然・環境
-permeable	（液体や気体などを）通す	自然・環境
-porous	多孔質の／小さな穴が多数ある	自然・環境
-conductive	電気・熱を伝えやすい	自然・環境
-insulate	〜を断熱・絶縁する／〜を影響から守る	自然・環境
-diffuse	拡散する／〜を拡散させる	自然・環境
-disperse	散らばる／〜を散らす	自然・環境
-evaporate	蒸発する／（期待などが）消える	自然・環境
-condense	凝縮する／（液体に）凝結する／〜を要約する	自然・環境
-precipitate	（水溶液から）沈殿する／（事態）を急に引き起こす	自然・環境	The substance precipitated as the solution cooled.	溶液が冷えるにつれてその物質が沈殿した。
-density	密度	自然・環境
-viscosity	粘度／粘性	自然・環境
-turbulence	（流体の）乱れ・乱流／混乱	自然・環境
-equilibrium	平衡・均衡	自然・環境
-saturation	飽和／飽和状態	自然・環境
+英語	意味	分類	例文	例文訳	用法	問題文
+ambient	周囲の（ambient temperature で周囲温度）	自然・環境	The sensor records ambient temperature.	センサーは周囲温度を記録する。		
+aquatic	水中の／水生の	自然・環境	The pond supports many aquatic plants.	その池には多くの水生植物が生育する。		
+terrestrial	陸生の／地球の	自然・環境	The survey focused on terrestrial mammals.	調査は陸生哺乳類に焦点を当てた。		
+invasive	（外来種などが）侵入して広がる／侵襲的な	自然・環境	The invasive plant spreads rapidly along rivers.	その侵略的外来植物は川沿いに急速に広がる。		
+indigenous	その土地固有の／先住の	自然・環境	The garden includes plants indigenous to the island.	庭園にはその島固有の植物もある。		
+endemic	（特定地域に）固有の／常在する	自然・環境	The bird is endemic to a small island.	その鳥は小さな島の固有種だ。		
+abundant	豊富な	自然・環境	Sunlight is abundant in summer.	夏には日光が豊富だ。		
+degrade	劣化する／〜を分解・劣化させる	自然・環境	The plastic degrades slowly in sunlight.	そのプラスチックは日光でゆっくり劣化する。		
+erosion	侵食／（価値・信頼などの）低下	自然・環境	Tree roots help prevent soil erosion.	木の根は土壌の侵食を防ぐのに役立つ。		
+sediment	堆積物／沈殿物	自然・環境	Sediment settled at the bottom of the tank.	堆積物が水槽の底にたまった。		
+drought	干ばつ	自然・環境	The drought reduced the harvest.	干ばつで収穫が減った。		
+aquifer	帯水層（地下水を蓄えて通す地層）	自然・環境	The wells draw water from a shallow aquifer.	井戸は浅い帯水層から水をくみ上げる。		
+watershed	集水域／重大な転機	自然・環境	The road crosses the watershed boundary.	その道路は集水域の境界を横切る。		
+reservoir	貯水池／貯蔵場所	自然・環境	The reservoir supplies water to the city.	貯水池は市に水を供給する。		
+runoff	地表を流れ出る水／決選投票	自然・環境	Trees slow the flow of surface runoff.	木々は地表を流れ出る水の流れを遅くする。		
+irrigate	（農地など）に水を引く／灌漑する	自然・環境	Farmers use canals to irrigate the fields.	農家は水路を使って畑に水を引く。		
+contaminate	〜を汚染する	自然・環境	Oil leaked and contaminated the soil.	油が漏れ、土壌を汚染した。		
+particulate	粒子状の／微粒子	自然・環境	The filter removes particulate matter from the air.	そのフィルターは空気中の粒子状物質を取り除く。		
+sequester	〜を隔離する／（炭素など）を長期に貯留する	自然・環境	Healthy soils can sequester carbon.	健全な土壌は炭素を長期に貯留できる。		
+renewable	再生可能な／更新できる	自然・環境	Wind is a renewable energy source.	風は再生可能なエネルギー源だ。		
+finite	有限の	自然・環境	The island has a finite supply of fresh water.	島の淡水供給量は有限だ。		
+residue	残留物／残り	自然・環境	A sticky residue remained on the glass.	ガラスにべたつく残留物が残った。		
+by-product	副産物	自然・環境	Heat is a by-product of the process.	熱はその工程の副産物だ。		
+substrate	（酵素が作用する）基質／下地	自然・環境	The enzyme binds to its substrate.	酵素は基質と結合する。		
+catalyst	触媒／変化を促すきっかけ	自然・環境	The catalyst speeds up the reaction.	触媒は反応を速める。		
+compound	化合物／〜を悪化させる・複合化する	自然・環境	The reaction produces a stable compound.	その反応で安定した化合物ができる。		
+permeable	（液体や気体などを）通す	自然・環境	The membrane is permeable to water.	その膜は水を通す。		
+porous	多孔質の／小さな穴が多数ある	自然・環境	Porous rocks can hold water.	多孔質の岩石は水を蓄えられる。		
+conductive	電気・熱を伝えやすい	自然・環境	Copper is highly conductive.	銅は電気をよく通す。		
+insulate	〜を断熱・絶縁する／〜を影響から守る	自然・環境	The new panels insulate the building from heat.	新しいパネルで建物を熱から遮断する。		
+diffuse	拡散する／〜を拡散させる	自然・環境	The gas diffuses through the opening.	気体は開口部を通って拡散する。		
+disperse	散らばる／〜を散らす	自然・環境	The wind dispersed the smoke.	風が煙を散らした。		
+evaporate	蒸発する／（期待などが）消える	自然・環境	Water evaporates from the surface of the leaf.	水分は葉の表面から蒸発する。		
+condense	凝縮する／（液体に）凝結する／〜を要約する	自然・環境	Water vapor condenses on the cold glass.	水蒸気は冷たいガラスの上で凝結する。		
+precipitate	（水溶液から）沈殿する／（事態）を急に引き起こす	自然・環境	The substance precipitated as the solution cooled.	溶液が冷えるにつれてその物質が沈殿した。		
+density	密度	自然・環境	Ice has a lower density than liquid water.	氷は液体の水より密度が低い。		
+viscosity	粘度／粘性	自然・環境	The oil's viscosity increases as it cools.	その油は冷えるにつれて粘度が上がる。		
+turbulence	（流体の）乱れ・乱流／混乱	自然・環境	The rough surface creates turbulence in the flow.	粗い表面は流れに乱れを生じさせる。		
+equilibrium	平衡・均衡	自然・環境	The system eventually reached equilibrium.	システムは最終的に平衡に達した。		
+saturation	飽和／飽和状態	自然・環境	The air was close to saturation.	空気は飽和に近い状態だった。		
