@@ -1,0 +1,21 @@
+英語	意味	分類	例文	例文訳	用法
+sample	標本・試料／〜を抽出して調べる	比較と範囲	The researchers sampled several wells and took a water sample from each.	研究者たちは数か所の井戸を調査対象に選び、それぞれから水の試料を採った。	sample は動詞なら一部を抽出する、名詞なら抽出された標本・試料。観測した一部からどこまで一般化できるかに注目する。
+population	母集団／人口	比較と範囲	The survey sample did not represent the whole population.	調査の標本は母集団全体を代表していなかった。	統計の population は調べたい対象全体。人間の人口に限らない。
+representative	代表的な／代表者	比較と範囲	The survey used a representative sample.	調査には母集団をよく代表する標本を使った。	a representative sample は母集団の特徴をよく表す標本。
+baseline	（比較のための）基準値・基準状態	比較と範囲	The initial reading served as a baseline.	最初の測定値を比較の基準にした。	baseline は変化を測る比較基準。初期値や施策前の値であることが多い。
+variable	変数／変わりやすい	比較と範囲	Temperature was the only variable that changed during the test.	試験中に変化した変数は温度だけだった。	a variable は変数。variable results では「結果が一定しない」。
+vary	変わる・異なる／〜を変える	比較と範囲	The effects varied across regions, even when the same method was used.	同じ方法を用いても、効果は地域によって異なった。	vary across groups はグループごとに異なる。vary with age なら年齢に応じて変化。あるグループの結果を全体に広げない。
+limit	制限・上限／〜を制限する	比較と範囲	The time limit prevented the team from testing every option.	時間の制限があり、チームはすべての選択肢を試せなかった。	a limit on A はAへの制限。be limited to A は範囲がAに限られる。要約ではその範囲を残す。
+measure	〜を測る／尺度・対策	測定と数値	The council introduced a safety measure and measured its effect over six months.	議会は安全対策を導入し、その効果を半年にわたって測った。	a safety measure は対策、measure an effect は測定する。二つの用法を文中で区別する。
+bias	偏り／先入観	測定と数値	The sampling method introduced a bias.	標本の抽出方法が偏りを生んだ。	sampling bias は抽出の偏り。単なる偶然のばらつきとは区別。
+significant	重要な／統計的に有意な	測定と数値	The change was statistically significant, although the difference was small.	差は小さかったが、その変化は統計的に有意だった。	statistically significant は統計的に有意。本文が「大きく変化した」や「実用上重要だ」とまで述べるには、効果量など別の情報が要る。
+substantial	かなりの／大幅な	測定と数値	The change led to a substantial reduction in waste.	その変更により廃棄物は大幅に減った。	a substantial increase はかなりの増加。数や割合への評価を表す。
+approximate	おおよその／〜に近い	測定と数値	The table gives the approximate cost of each option.	表は各選択肢のおおよその費用を示している。	an approximate value は概算値。exact な測定値として読まない。
+detect	（見えにくいもの・異常など）を検出する／感知する	測定と数値	The sensor can detect minute changes in temperature.	そのセンサーはごくわずかな温度変化を検出できる。	detect a change は変化を検出する。検出できなかったことは変化がなかった証明ではない。
+reliable	信頼できる／安定して使える	結論の扱い	The old instrument is no longer reliable.	古い測定器はもう信頼できない。	reliable data は信頼できるデータ。誰がどんな方法で集めたかを確認する。
+preliminary	予備的な／本格実施に先立つ	結論の扱い	Preliminary results suggest that the method works.	予備的な結果は、その方法が有効だと示唆している。	preliminary findings は予備段階の知見。確定した結論とは区別。
+replicate	（実験・結果など）を再現する／〜を複製する	結論の扱い	Other laboratories were able to replicate the finding.	他の研究室でもその研究結果を再現できた。	replicate a result は結果を再現する。単に同じ主張を繰り返す意味ではない。
+verify	〜が正しいことを確認する	結論の扱い	An independent team verified the results.	独立したチームが結果の正しさを確認した。	verify a claim は正しいか確かめる。何をどの程度確かめたかは文脈で判断。
+yield	（結果・利益など）を生み出す／収量・産出量	結論の扱い	The two methods yielded similar results.	二つの手法は似た結果をもたらした。	yield results は結果を生む。yield to pressure は圧力に屈する。
+generalize	一般化する／ある結論をより広い範囲に当てはめる	結論の扱い	The result is informative, but we cannot generalize it to all age groups.	その結果は参考になるが、すべての年齢層に当てはめることはできない。	generalize from A to B ではAが根拠、Bが広げる先。集めたデータの範囲と結論の範囲を照らし合わせる。
+assumption	仮定／前提	結論の扱い	The calculation rests on the assumption that demand will not change.	その計算は、需要が変わらないという前提に基づいている。	under the assumption that … は〜という前提の下で。前提が変われば結論も変わり得る。
