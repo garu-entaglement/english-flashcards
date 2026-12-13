@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#192940">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192940'/%3E%3Cpath d='M5 7L15 10V26L5 23ZM27 7L17 10V26L27 23Z' fill='%23f3d790'/%3E%3C/svg%3E">
-<title>英語学習ノート</title>
+<title>英語学習ノート v2.1</title>
 <style>
 :root{font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#192940;background:#f7f4ed;--navy:#192940;--paper:#fffdfa;--line:#ddd8cb;--muted:#586476;--gold:#f3d790;--green:#1b624f}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button,input,select{color:inherit}button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.65rem .9rem;font-weight:700}button:hover,select:hover{border-color:#aa9e8a}button:disabled{opacity:.48;cursor:default}a{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a06d1a;outline-offset:3px}[hidden]{display:none!important}
@@ -310,10 +310,17 @@ body:has(#exam:not([hidden])) .top{display:none}
 .checkPanel,.aliasLine span{overflow-wrap:anywhere;min-width:0}
 .checkPanel .lex{margin:16px 0;padding:10px}
 #practice{display:flex;gap:8px;margin:12px 0}#practice>*{flex:1;min-height:46px;font-size:16px}#practiceStart{color:white;background:#193651}.definition.currentSense{border-left:4px solid #127354;background:#edf8f2;padding:10px;color:#123d31}.currentSense small{display:block;font-weight:700}
+ .modePanel{background:#fffefa;padding:16px;border:1px solid #cfdbd6;border-radius:16px;margin:12px 0}
+.modeTitle,#quickStudy{display:flex;justify-content:space-between;align-items:center;gap:10px}.modeTitle span{background:#dcf2e9;color:#12614b;padding:4px 10px;font:700 12px system-ui;border-radius:20px}
+#modeHelp{font-size:.9rem;color:#405366;line-height:1.6}
+#quickStudy{margin-bottom:18px}#quickStudy button{flex:1;min-height:48px;padding:6px;font-size:.92rem}
+#library .shelf .panel .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#library .shelf .panel .actions button{padding:7px;min-height:44px}
+#formats button[aria-pressed=true]{background:#106450;color:white}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート</a></h1></div><div class="tools"><span id="total" class="total"></span><button id="lookup">検索</button><button id="prefs">設定</button></div></div></header>
+<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.1</small></a></h1></div><div class="tools"><span id="total" class="total"></span><button id="lookup">検索</button><button id="prefs">設定</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
 <button id="navHome" aria-current="page">教材一覧</button>
 <div class="picker" id="pickerSegment"><select id="bookPicker" aria-label="単語帳を開く"><option value="">単語帳を選ぶ</option></select></div>
@@ -324,8 +331,9 @@ body:has(#exam:not([hidden])) .top{display:none}
 <p id="message" role="status">教材を読み込んでいます…</p>
 <section id="home" hidden aria-labelledby="homeTitle">
 <div id="resumeBar" hidden></div>
-<small>今日の学習・テスト共通の出題形式</small><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
+<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.1</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
 
+<div id="quickStudy"><button id="nowReview"></button><button id="nowStar"></button></div>
 <section class="quick">
 <div class="intro"><div><div class="overline">英語 → 日本語</div><h2>テストを作る</h2>
 <p id="qstatus"></p></div><div id="qcount"></div></div>
@@ -597,6 +605,11 @@ function showOverall() {
   rememberNavigation();
 }
 
+function playSelection(scope,pool){
+ const list=candidates(scope,pool,"daily");
+ if(!list.length){alert("この範囲には対象のカードがありません。");return}
+ startTest(planned(list,scope?list.length:db.target),format);
+}
 function showHome(focus = true) {
   activeBook = undefined;
   setView("home");
@@ -604,7 +617,7 @@ function showHome(focus = true) {
   $("library").classList.toggle("compact-library", compactHome);
   $("total").textContent = books.length + " 冊";
   $("library").replaceChildren(...books.map((book) => {
-    if (compactHome && !book.error) return action(book.name, () => openBook(book, "all"));
+    if (compactHome && !book.error) return action(book.name, () => playSelection(book.file,""));
     const panel = element("article", "", "panel");
     if(/^exam26-[wkt][.]tsv$/.test(book.file)){
       const badge=element("div","","crest");
@@ -623,8 +636,9 @@ function showHome(focus = true) {
     panel.append(element("p", `全 ${book.cards.length} 枚・習得済み ${known} 枚・要復習 ${review} 枚`, "summary"));
     const actions = element("div", "", "actions");
     actions.append(
-      action("学習する", () => openBook(book, "all"), "primary"),
-      action("復習", () => openBook(book, "review")),
+      action(formats[format]+"で学習", () => playSelection(book.file,""), "primary launchFormat"),
+      action("カードを見る", () => openBook(book,"all")),
+      action("復習 "+review+"枚", () => playSelection(book.file,"again")),
       action("分析", () => openBook(book, "analysis"))
     );
     const line=element("progress");line.max=book.cards.length||1;line.value=known;line.setAttribute("aria-label","習得状況");
@@ -1096,7 +1110,7 @@ $("import").onchange=async e=>{
   }catch(err){$("importMsg").textContent=err.message}finally{e.target.value=""}
 };
 $("getHtml").onclick=()=>{
-  const a=element("a");a.download="English-Notebook-Plus.html";
+  const a=element("a");a.download="English-Notebook-2.1.html";
   a.href=URL.createObjectURL(new Blob([cleanSource.replace(/<html lang="ja" data-external(="")?>/,' <html lang="ja" data-external>')],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 function building(code){
@@ -1173,7 +1187,7 @@ function drawCoverage(panel,all){
  for(const [code,label] of Object.entries(tierNames)){
   const items=focusItems(all,code);
   const known=items.filter(q=>q.rank===3).length;
-  const btn=action("",()=>startTest(planned(items,10),"recall"),"coverageBtn");
+  const btn=action("",()=>startTest(planned(items,10),format),"coverageBtn");
   btn.append(tag(code),element("span",known+" / "+items.length+"　›"));
   btn.disabled=!items.length;
   section.append(btn);
@@ -1266,6 +1280,12 @@ function planned(list,n,priority=true){
  return items.sort((a,b)=>(priority?a.rank-b.rank:0)||a.repeat-b.repeat).slice(0,n);
 }
 function refreshHome(){
+ $("modeHelp").textContent={written:"日本語を入力して採点。復習判定では打ち始めまでの時間から3秒を引きます。変換や続きの入力時間は含みません。",choice:"用例に合う訳を選びます。四択で正解した後は、選択肢なしでも思い出せるか確認しよう。",recall:"頭で日本語訳を思い浮かべてから、答えを開いて採点します。"}[format];
+ document.querySelectorAll(".launchFormat").forEach(b=>b.textContent=formats[format]+"で学習");
+ for(const [id,pool,label] of [["nowReview","due","今日の復習"],["nowStar","star","★ お気に入り"]]){
+ const n=candidates("",pool,"daily").length;
+ $(id).textContent=label+" "+n+"枚";$(id).disabled=!n;$(id).onclick=()=>playSelection("",pool)
+ }
  $("levelWrap").hidden=format==="choice";
  const n=candidates().length;
  $("qcount").textContent=n+(format!=="choice"&&$("level").value?" 語義":" 枚");$("begin").disabled=!n;
@@ -1811,6 +1831,8 @@ function finishQuiz(box,round){
   if(r.draft)d.append(element("p","自分の訳　"+r.draft,"myTranslation"));
   if(r.mode==="choice"&&r.status==="no")d.append(element("p","選んだ答え　"+r.selected));
   if(r.checked)meanings(r).forEach((v,i)=>d.append(element("p",(r.checked[i]?"✓ ":"要復習　")+v,r.checked[i]?"rightMark":"wrongMark")));
+  const m=memory(r,r.id);
+  d.append(element("p",r.status!=="yes"?"復習対象 · 未正解の意味を優先":r.mode==="choice"&&unconfirmed(m)?"次は選択肢なしで確認":m.due===todayKey()?"今日の復習対象":m.due?"次回復習 "+m.due:"","hint"));
   d.append(toolsFor(r,c,true));explain(d,r,c);box.append(d);
   if(r.checked&&r.status==="partial")d.open=true;
  }
