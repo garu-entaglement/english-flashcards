@@ -303,6 +303,12 @@ body:has(#exam:not([hidden])) .top{display:none}
 .lex{padding:10px;margin:10px 0}.lex summary{cursor:pointer;line-height:1.6}
 .definition{border-top:1px solid #dbdfdf;padding:10px 0;line-height:1.65}.definition strong{font-size:.96rem}
 #exam .sense .cue{margin-top:5px}
+ .checkPanel .lex input,.checkPanel .lex select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;min-height:48px;border:1px solid #95aba6;border-radius:10px;padding:8px;margin-bottom:10px}
+.checkPanel .lex button,.checkPanel .lex summary{min-height:44px;cursor:pointer}
+.aliasLine{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hitText{display:block;color:#15725a;font-weight:600}
+.checkPanel,.aliasLine span{overflow-wrap:anywhere;min-width:0}
+.checkPanel .lex{margin:16px 0;padding:10px}
 </style>
 </head>
 <body>
@@ -322,7 +328,7 @@ body:has(#exam:not([hidden])) .top{display:none}
 <section class="quick">
 <div class="intro"><div><div class="overline">英語 → 日本語</div><h2>テストを作る</h2>
 <p id="qstatus"></p></div><div id="qcount"></div></div>
-<div id="formats"><button id="choice">四択</button><button id="recall">頭で訳す</button><button id="written">書いて訳す</button></div>
+<div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div>
 <label class="studyLevel" id="levelWrap">練習する意味
 <select id="level"><option value="">見出しだけで全義を思い出す</option><option value="S">S　基本を用例で1つずつ</option><option value="A">A　重要な別義・熟語を用例で</option><option value="B">B　理工・学術の用例で</option><option value="C">C　発展の用例で</option><option value="miss">前回言えなかった意味だけ</option></select></label>
 <div class="qfilters">
@@ -403,7 +409,7 @@ body:has(#exam:not([hidden])) .top{display:none}
 </main><dialog id="settings"><form method="dialog"><button>閉じる</button></form><h2>学習設定</h2>
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
-<h3>意味別の練習</h3><p>「今日の学習」では前回の誤答を優先し、用例を見て1つずつ訳します。「頭で訳す」「書いて訳す」では範囲を選べます。S は基本、A は重要な別義・用法、B は理工・学術、C は発展です。S〜C は学習の目安です。過去問での出現回数は示しません。四択には元の教材の訳を使います。</p><h3>複数の意味を覚える</h3><p>対象で「複数の意味・用法」を選べます。答えを見る前に言えた意味だけにチェックしてください。近い言い換えは一つにまとめています。一部だけ覚えた語は「覚え残しのある語」で再挑戦できます。</p><h3>復習の仕組み</h3><p>「あいまい」「もう一度」と四択の誤答はすぐに復習。正解すると翌日、次は3日後、7日後、14日後、以降30日後に出題します。復習日前の正解では間隔を延ばしません。</p>
+<h3>自動採点</h3><p>複数の訳は「、」や改行で区切ります。教材と登録済みの言い換えに照合します。チェックで判定を直し、「許容解を追加・削除」で別の訳を保存できます。</p><h3>意味別の練習</h3><p>「今日の学習」では前回の誤答を優先し、用例を見て1つずつ訳します。「自己採点」「自動採点」では範囲を選べます。S は基本、A は重要な別義・用法、B は理工・学術、C は発展です。S〜C は学習の目安です。過去問での出現回数は示しません。四択には元の教材の訳を使います。</p><h3>複数の意味を覚える</h3><p>対象で「複数の意味・用法」を選べます。答えを見る前に言えた意味だけにチェックしてください。近い言い換えは一つにまとめています。一部だけ覚えた語は「覚え残しのある語」で再挑戦できます。</p><h3>復習の仕組み</h3><p>「あいまい」「もう一度」と四択の誤答はすぐに復習。正解すると翌日、次は3日後、7日後、14日後、以降30日後に出題します。復習日前の正解では間隔を延ばしません。</p>
 <h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
 <button id="backup" class="primary">バックアップを保存</button><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></dialog>
 <dialog id="librarySearch"><form method="dialog"><button>閉じる</button></form><h2>全教材を検索</h2><input id="query" type="search" placeholder="単語・和訳・例文・メモを検索"><p><label><input type="checkbox" id="starred"> お気に入りだけ</label>　<span id="hitCount"></span></p><div id="hits"></div></dialog>
@@ -531,7 +537,7 @@ window.addEventListener("popstate", (event) => {
   if (books.length) restoreNavigation(event.state?.flashcards);
 });
 
-function setView(view) {
+function setView(view) {pauseClock();
   window.speechSynthesis?.cancel();
   $("exam").hidden = view !== "exam";
   $("home").hidden = view !== "home";
@@ -564,7 +570,7 @@ function sumProgress(values) {
 function updateNavProgress() {
   const { known, review, fresh } = sumProgress(libraryProgress());
   $("mobileProgress").textContent = `習得 ${known}/${known + review + fresh}`;
-  $("navProgress").textContent = `覚えた ${known} 枚 · 要復習 ${review} 枚`;
+  $("navProgress").textContent = `習得済み ${known} 枚 · 要復習 ${review} 枚`;
 }
 
 function showOverall() {
@@ -582,7 +588,7 @@ function showOverall() {
   for (const { book, known, review } of values) {
     const row = element("div", "", "overall-row");
     row.append(action(book.name, () => openBook(book, "analysis")),
-      element("span", `覚えた ${known} / ${book.cards.length} 枚 · 要復習 ${review} 枚`));
+      element("span", `習得済み ${known} / ${book.cards.length} 枚 · 要復習 ${review} 枚`));
     perBook.append(row);
   }
   $("overallReport").replaceChildren(renderMetrics(summary), report(), renderActivity(days), perBook);
@@ -613,7 +619,7 @@ function showHome(focus = true) {
       return panel;
     }
     const { known, review } = counts(book.cards, readProgress(book));
-    panel.append(element("p", `全 ${book.cards.length} 枚・覚えた ${known} 枚・要復習 ${review} 枚`, "summary"));
+    panel.append(element("p", `全 ${book.cards.length} 枚・習得済み ${known} 枚・要復習 ${review} 枚`, "summary"));
     const actions = element("div", "", "actions");
     actions.append(
       action("学習する", () => openBook(book, "all"), "primary"),
@@ -668,7 +674,7 @@ function barList(rows, limit) {
 
 function renderMetrics(progress) {
   const metrics = element("div", "", "metrics");
-  for (const [label, value] of [["覚えた", progress.known], ["要復習", progress.review], ["未学習", progress.fresh]]) {
+  for (const [label, value] of [["習得済み", progress.known], ["要復習", progress.review], ["未学習", progress.fresh]]) {
     const metric = element("div", "", "panel metric");
     metric.append(element("strong", value + " 枚"), element("span", label));
     metrics.append(metric);
@@ -787,7 +793,7 @@ function render() {
   const known = deck.filter((entry) => marks[entry.id] === "known").length;
   const show = Boolean(item) && !completed;
   $("position").textContent = show ? `${index + 1} / ${deck.length} 枚` : "";
-  $("mastered").textContent = deck.length ? `覚えた ${known} / ${deck.length} 枚` : "";
+  $("mastered").textContent = deck.length ? `習得済み ${known} / ${deck.length} 枚` : "";
   $("progress").hidden = !deck.length;
   $("progress").max = deck.length || 1;
   $("progress").value = known;
@@ -1148,7 +1154,7 @@ function saveSenses(q,m,ok){
 }
 function drawCoverage(panel,all){
  const section=element("div","","coverage");
- section.append(element("h3","意味別の習得状況"),element("p","直近の自己採点で言えた意味の数。各行から未確認・苦手を優先して最大10問を出題します。","hint"));
+ section.append(element("h3","意味別の習得状況"),element("p","直近の自己採点・自動採点で言えた意味の数。各行から未確認・苦手を優先して最大10問を出題します。","hint"));
  for(const [code,label] of Object.entries(tierNames)){
   const items=focusItems(all,code);
   const known=items.filter(q=>q.rank===3).length;
@@ -1160,11 +1166,11 @@ function drawCoverage(panel,all){
  panel.append(section);
 }
 
-const formats = {choice:"四択", recall:"頭で訳す", written:"書いて訳す"};
+const formats = {choice:"四択", recall:"自己採点", written:"自動採点"};
 const descriptions = {
  choice:"英語と例文を見て、日本語の意味を選びます。",
  recall:"英語を見て意味を思い出してから、自己採点します。",
- written:"日本語で意味を書き、解答例と見比べて自己採点します。"
+ written:"日本語の訳を入力すると、意味ごとに自動判定します。"
 };
 const prefix=bookKey({file:"decks.tsv"})+":v2:";
 function readData(k){try{return JSON.parse(localStorage.getItem(prefix+k))}catch{return null}}
@@ -1175,7 +1181,7 @@ function storeData(k,v){
 let db=readData("study")||{cards:{},daily:{},target:10,rate:.9},resume=readData("round"),format=readData("directionMode");
 if(!Object.hasOwn(formats,format))format="recall";
 if(!validSessionData(resume))resume=null;
-function validSessionData(value){return value?.version===4 && Array.isArray(value.round)}
+function validSessionData(value){return value?.version===5 && Array.isArray(value.round)}
 const keyFor=(b,id)=>b.file+"|"+id;
 const memory=(b,id)=>db.cards[keyFor(b,id)]||{};
 const todayKey=()=>dayKey(new Date());
@@ -1192,7 +1198,7 @@ function schedule(b,id,mark){
  db.cards[keyFor(b,id)]=m;storeData("study",db);
 }
 function validSession(session){
- return session?.version===4 && session.round?.length && session.round.every(q=>findCard(q)&&Object.hasOwn(formats,q.mode));
+ return session?.version===5 && session.round?.length && session.round.every(q=>findCard(q)&&Object.hasOwn(formats,q.mode));
 }
 function unconfirmed(m){
  return m.choice?.right>0 && m.recalled!==true;
@@ -1230,7 +1236,7 @@ function refreshHome(){
  const count=days[todayKey()]||0;
  let streak=0,offset=count?0:1;
  while(days[dateAfter(-offset-streak)])streak++;
- $("run").textContent="今日の学習　連続 "+streak+" 日";
+ $("run").textContent="今日の学習 · "+(format==="written"?"自動採点":"自己採点")+"　連続 "+streak+" 日";
  $("goal").textContent=count+" / "+db.target+" 問";
  $("due").textContent="今日の復習　"+candidates("","due","daily").length+" 枚";
  const size=count<db.target?db.target-count:db.target;
@@ -1261,13 +1267,15 @@ function report(){
  const panel=element("section","","panel stats");
  panel.append(element("h3","直近7日間のテスト"));
  for(const mode of Object.keys(formats)){
-  let total=0,right=0,hints=0;
+  let total=0,right=0,hints=0,timed=0,duration=0;
   for(let i=0;i<7;i++){
-   const d=db.daily[dateAfter(-i)]?.[mode];
-   if(d){total+=d.total;right+=d.right;hints+=d.partial||0}
+   const d=db.daily[dateAfter(-i)]?.[mode==="written"?"autoJa":mode];
+   if(d){total+=d.total;right+=d.right;hints+=d.partial||0;timed+=d.timed||0;duration+=d.duration||0}
   }
   panel.append(element("p",formats[mode]+"　"+(total?Math.round(100*right/total)+"%　"+right+"/"+total+"問":"未受験")+(hints?"　一部・あいまい "+hints+"回":"")));
+  if(timed)panel.append(element("p","平均 "+(duration/timed/1000).toFixed(1)+" 秒（"+timed+"問）","hint"));
  }
+ panel.append(element("p","四択は選ぶまで、自己採点は答えを開くまで、自動採点は入力開始まで。「思い出せない」は除外。","hint"));
  const all=candidates("","","daily"),due=all.filter(q=>q.rank<2);
  panel.append(element("h3","復習予定の枚数"));
  const grid=element("div","","week");
@@ -1290,8 +1298,8 @@ function report(){
  panel.append(element("p","四択で正解した語は、選択肢なしで「言えた」と採点するまでここに残ります。","hint"));
  if(pending.length){
   panel.append(element("p",pending.slice(0,10).map(q=>findCard(q).word).join("　")));
-  panel.append(action("頭で訳す（最大10問）",()=>startTest(planned(pending,10),"recall"),"primary"));
-  panel.append(action("書いて訳す（最大10問）",()=>startTest(planned(pending,10),"written")));
+  panel.append(action("自己採点（最大10問）",()=>startTest(planned(pending,10),"recall"),"primary"));
+  panel.append(action("自動採点（最大10問）",()=>startTest(planned(pending,10),"written")));
  }
  return panel;
 }
@@ -1362,13 +1370,13 @@ async function restoreStudy(e){
  }
 }
 function setup(){
- $("settings").onclose=$("librarySearch").onclose=()=>window.speechSynthesis?.cancel();
+ $("settings").onclose=$("librarySearch").onclose=()=>{window.speechSynthesis?.cancel();startClock()};
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("home").hidden)refreshHome()});
  for(const id of ["scope","pool","size","level"])$(id).onchange=refreshHome;
  for(const id of Object.keys(formats))$(id).onclick=()=>{format=id;storeData("directionMode",format);refreshHome()};
  for(const id of ["rate","target"]){$(id).value=db[id];$(id).onchange=()=>{db[id]=+$(id).value;storeData("study",db);refreshHome()}}
- $("prefs").onclick=()=>$("settings").showModal();
- $("lookup").onclick=()=>{lookupAll();$("librarySearch").showModal();$("query").focus()};
+ $("prefs").onclick=()=>{pauseClock();$("settings").showModal()};
+ $("lookup").onclick=()=>{pauseClock();lookupAll();$("librarySearch").showModal();$("query").focus()};
  $("query").oninput=$("starred").onchange=lookupAll;
  $("backup").onclick=exportStudy;$("restore").onchange=restoreStudy;
 }
@@ -1393,8 +1401,8 @@ function startTest(round,type=format){
  const group=key=>defaults.filter(b=>sectionOf(b)===key).flatMap(b=>readCards(packaged[b.file]));
  const bank=group("exam"),phrases=group("phrases"),words=group("words");
  if(!round.length)return showHome();
- quiz={version:4,stamp:Date.now(),type,round:round.map(q=>{
-    const mode=type==="retry"?q.mode:type==="daily"?"recall":type;
+ quiz={version:5,stamp:Date.now(),type,round:round.map(q=>{
+    const mode=type==="retry"?q.mode:type==="daily"?(format==="written"?"written":"recall"):type;
     if(mode!=="choice")return {file:q.file,id:q.id,mode,focus:q.focus};
     const c=findCard(q),pos=kind(c),grp=sectionOf(q);
     const choices=grp==="phrases"?phrases:grp==="words"?words:bank;
@@ -1428,7 +1436,7 @@ function submitGrade(q,status){
  q.pick=ok?findCard(q).meaning:"";
  const day=db.daily[todayKey()]||={};
  for(const bucket of [m,day]){
-  const stat=bucket[q.mode]||={total:0,right:0,hints:0};
+  const stat=bucket[q.mode==="written"?"autoJa":q.mode]||={total:0,right:0,hints:0};if(Number.isFinite(q.ms)&&!q.skipped){stat.timed=(stat.timed||0)+1;stat.duration=(stat.duration||0)+q.ms}
   stat.total++;
   if(ok)stat.right++;
   if(status==="partial")stat.partial=(stat.partial||0)+1;
@@ -1437,31 +1445,219 @@ function submitGrade(q,status){
   saveSenses(q,m,ok);
  }
  db.cards[keyFor(q,q.id)]=m;
- const keepReview=m.recalled===false||Boolean(m.missing?.length);
+ const keepReview=m.recalled!==true||Boolean(m.missing?.length);
  record(books.find(b=>b.file===q.file),q.id,ok&&!keepReview?"known":"again");
  if(q.mode!=="choice"){quiz.i++}
  saveProgress();
  drawQuiz();
 }
+const alternatives = [
+ "和らげる 緩和する 軽減する やわらげる 弱める 被害を小さくする 軽くする",
+ "好ましくない 不利な 悪い 有害な 望ましくない",
+ "高める 向上させる 強化する 増進する",
+ "最適な 最善の ベストな", "集落 居住地 入植地 開拓地","解決 和解 紛争の解決",
+ "栄養価の高い 栄養価が高い 栄養のある 栄養豊富な 栄養に富む 栄養豊富",
+ "単位体積あたりの質量 密度","人口などの密集度 人口密度 密集度",
+ "栽培 耕作","耕作に適した 耕作可能な 耕作できる","法律 法令 法律全体",
+ "妨げる 阻む 邪魔する 妨害する 阻害する","住宅用の 住宅の 居住用の",
+ "特徴的な 独特な 特有の","根絶する 撲滅する 一掃する","激しくする 強める",
+ "から成る からなる で構成される から構成される","部分が全体を構成する 構成する",
+ "食べられる 食用の 食用に適した","負担 重荷","負担をかける 負担を負わせる",
+ "収穫量 収量 産出量 生産量","結果・利益を生み出す 生み出す 産む もたらす 産出する",
+ "圧力に屈する 屈する 屈服する 譲歩する","通行を譲る 道を譲る","収率 反応収率",
+ "知覚 認識 知覚すること","鋭敏な 鋭い 敏感な","深刻な 切迫した 重大な",
+ "区別する 見分ける 識別する 判別する","空中を漂う 空気で運ばれる 空気中を漂う",
+ "妨げ 壁 障壁 障害","構成 組成 成分","新入生などへの説明会 オリエンテーション 説明会",
+ "揮発しやすい 揮発性の 揮発性がある","不安定な 変動が激しい 変わりやすい",
+ "検出する 検知する 感知する 発見する","推定する 見積もる 推計する",
+ "何もせずにいること 怠惰 無為 何もしないこと","考え 概念 観念","欠如 存在しないこと 不足",
+ "強い衝動 衝動","責任を伴う約束 約束 確約","献身 熱意 専念",
+ "ほんの一瞬の 一瞬の 瞬間的な","理にかなわない 不合理な 非合理的な 不合理 非理性的な",
+ "解釈する 捉える","ちらりと見る ちらっと見る 垣間見る","大騒ぎ 騒ぎ",
+ "強い支配力 支配力 支配","握る力 握力","しっかり握る 握る つかむ",
+ "似ている 似た 類似している 類似した","疑念 容疑 疑い","正体を暴く 暴く 正体を明かす",
+ "過度の 過剰な 過度な 度を越した","逆説 パラドックス","感染性の 伝染する 伝染性の",
+ "ゆがむ たわむ 曲がる 歪む","拭く ふく 拭き取る","詮索する せんさくする",
+ "積み重ねた山 山 積み重ね","じっと見つめる じっと見る 凝視する 見つめる",
+ "薄める 水で薄める","泡のかたまり 泡","予定を取りやめる 中止する 取りやめる",
+ "問題に対処する 対処する 取り組む 対応する 問題に取り組む",
+ "聴衆に話しかける 話しかける 語りかける 演説する","住所 宛先 あて先",
+ "宛名を書く あて名を書く","組織などを運営する 運営する 経営する 管理する",
+ "試験などを行う 実験を行う 機器を動かす 動かす 実行する",
+ "立候補する 出馬する","長い目で見て 長期的には 長期的に",
+ "基準・期限などを満たす 満たす 基準を満たす","人に会う 会う 出会う",
+ "結果をもたらす もたらす","仮定する 想定する と仮定する","役割・責任を引き受ける 引き受ける",
+ "示唆する 暗示する ほのめかす 暗に示す","提案する 提言する",
+ "推測する 推論する 推察する 推し量る","断言する 言い切る 強く主張する",
+ "証拠 根拠 裏付け","課題 難題 挑戦","誤りだと証明する 論破する 論駁する 反証する",
+ "妥当な 正当な","暫定的な 仮の 暫定の","意図的な 故意の わざとの",
+ "割合を占める 占める","説明する 原因となる","考慮に入れる 考慮する 見込む",
+ "影響を与える 影響を及ぼす 影響する","生じる 起こる 発生する",
+ "可能にする できるようにする","容易にする 促進する しやすくする",
+ "実行する 実施する","割り当てる 配分する 分配する","妥当と思われる もっともらしい",
+ "問題を解決する 解決する","絵・図を描く 描く 絵を描く 図を描く","結論を導く 導く",
+ "意味する 意味を持つ","するつもりでいる するつもりだ 意図する するつもり",
+ "意地悪な いじわるな","けちな ケチな","よく考える 熟考する 反省する",
+ "測る 測定する","対策 措置","被験者 研究対象 実験参加者","主題 テーマ",
+ "気づく 気付く きづく","見落とす 見逃す","安堵 安心 ほっとすること",
+ "おごる 奢る","治療する 医療を施す","話題などを持ち出す 話題にする 話を持ち出す",
+ "延期する 先延ばしにする 延ばす","偶然出会う 偶然見つける 出くわす",
+ "我慢する 耐える 辛抱する","区別する 見分ける","引き起こす もたらす 生じさせる",
+ "が原因で のために のせいで のおかげで によって が理由で",
+ "にかかわらず に関係なく を問わず に関わらず","少なくとも 最低でも",
+ "多くとも 最大で せいぜい 多くて","そうでなければ さもなければ そうしないと",
+ "を踏まえて を考慮して に照らして","その結果として その結果 結果として",
+ "にもかかわらず にも関わらず","しがちだ する傾向がある しがち",
+ "利用する 活用する 生かす 活かす","頼る 当てにする 依存する",
+ "思いつく 考え出す 考案する","埋め合わせる 補う 穴埋めする"
+].map(line=>line.split(" "));
+function standard(text){
+ return normalize(text).replace(/[\s~〜…。「」『』!！.]+/gu,"").replace(/^[をにが](?=.{2,})/u,"");
+}
+function forms(value){
+ const clean=value.replace(/（[^）]*）/g,"").split("＝").pop().trim();
+ const raw=[value,clean,...clean.split("／")];
+ for(const part of clean.split("／")){
+  if(!/など|や負担|・.*を/.test(part)||/^(?:通知|問題|説明|支配的な|収穫量|収量|組成)/.test(part))raw.push(...part.split("・"));
+ }
+ const result=new Set(raw.map(standard).filter(Boolean));
+ for(const group of alternatives){
+  if(group.some(x=>raw.some(v=>standard(x)===standard(v))))for(const x of group)result.add(standard(x));
+ }
+ return result;
+}
+function splitAnswers(text){
+ return [...new Map(text.split(/[\n、,，;；\/／・]+/).map(s=>s.trim()).filter(Boolean).map(s=>[standard(s),s])).values()];
+}
+function dictionaryFor(q){
+ const m=memory(q,q.id);return Array.isArray(m.aliases)?m.aliases:[];
+}
+function matchJapanese(q){
+ const list=meanings(q),dict=dictionaryFor(q);
+ const accepted=list.map(v=>forms(v));
+ const text=q.skipped?"":q.draft||"";
+ const answers=list.some(v=>standard(v)===standard(text))?[text]:splitAnswers(text);
+ const hits=list.map(()=>[]);
+ const unknown=[];
+ for(const a of answers){
+  const key=standard(a);
+  const custom=dict.find(x=>standard(x.text)===key&&list.includes(x.value));
+  const exact=list.findIndex(v=>standard(v)===key);
+  const options=accepted.map((set,i)=>set.has(key)?i:-1).filter(i=>i>=0);
+  const index=custom?list.indexOf(custom.value):exact>=0?exact:options.length===1?options[0]:-1;
+  if(index<0)unknown.push(a);else hits[index].push(a);
+ }
+ return {answers,hits,unknown};
+}
+function manualReview(box,q,c){
+ const sensesList=activeSenses(q),result=matchJapanese(q);
+ q.checked??=result.hits.map(a=>a.length>0);
+ const panel=element("section","","checkPanel");
+ const count=element("strong");
+ const auto=result.hits.filter(x=>x.length).length;
+ const title=q.skipped?"未回答":result.unknown.length?"要確認":auto===q.checked.length?"正解":auto?"一部正解":"一致なし";
+ panel.append(element("h3",title+"　自動判定 "+auto+" / "+q.checked.length));
+ if(!q.skipped&&q.draft)panel.append(element("div",q.draft,"myTranslation"));
+ if(result.unknown.length)panel.append(element("p","未登録・要確認　"+result.unknown.join(" ／ "),"wrongMark"));
+ panel.append(element("p","意味が合う行にチェック。判定は確定前に直せます。","hint"));
+ const commit=action("",()=>{
+  const n=q.checked.filter(Boolean).length;
+  if(result.unknown.length&&n===q.checked.length&&!confirm("未登録の訳も含まれます。正解で確定しますか？"))return;
+  submitGrade(q,n===q.checked.length?"yes":n?"partial":"no");
+ },"primary");
+ const update=()=>{
+  const n=q.checked.filter(Boolean).length;
+  commit.textContent=n+" / "+q.checked.length+"　"+(n===q.checked.length?"正解":n?"一部正解":"要復習")+"で確定";
+  saveRound();
+ };
+ const checks=[];
+ sensesList.forEach((s,i)=>{
+  const row=element("label","","sense");
+  const cb=element("input");cb.type="checkbox";cb.checked=q.checked[i];checks.push(cb);
+  cb.onchange=()=>{q.checked[i]=cb.checked;update()};
+  const desc=element("span");desc.append(tag(s.tier),document.createTextNode(s.value),element("span",s.example,"cue"));
+  if(result.hits[i].length)desc.append(element("span","一致　"+result.hits[i].join(" ／ "),"hitText"));
+  if(memory(q,q.id).missing?.includes(s.value))desc.append(element("small","前回の復習ポイント"));
+  row.append(cb,desc);panel.append(row);
+ });
+ const edit=element("details","","lex");
+ edit.append(element("summary","許容解を追加・削除"));
+ edit.open=!!result.unknown.length;
+ const registered=element("div");
+ function listAliases(){
+  registered.replaceChildren();
+  for(const alias of dictionaryFor(q)){
+   const line=element("div","","aliasLine");
+   line.append(element("span",alias.text+" → "+alias.value),action("削除",()=>{
+    const m=memory(q,q.id);m.aliases=m.aliases.filter(v=>v!==alias);storeData("study",db);
+    delete q.checked;saveProgress();drawQuiz();
+   }));registered.append(line);
+  }
+ }
+ const field=element("input");field.type="text";field.maxLength=100;field.placeholder="次回から正解にする訳";
+ field.value=result.unknown[0]||"";
+ const select=element("select");select.setAttribute("aria-label","対応する意味");
+ select.add(new Option("対応する意味を選択",""));
+ sensesList.forEach((s,i)=>select.add(new Option(s.value,String(i))));
+ if(sensesList.length===1)select.value="0";
+ const msg=element("p","","hint");msg.setAttribute("role","status");
+ const add=action("この訳を登録",()=>{
+  const text=field.value.trim(),key=standard(text);
+  if(!key||select.value===""||splitAnswers(text).length!==1){msg.textContent="訳を1つ入力し、意味を選んでください。";return}
+  const index=+select.value,value=sensesList[index].value;
+  const m=memory(q,q.id),dict=dictionaryFor(q);
+  if(dict.some(x=>standard(x.text)===key&&x.value!==value)&&!confirm("この訳の登録先を変更しますか？"))return;
+  m.aliases=dict.filter(x=>standard(x.text)!==key);m.aliases.push({text,value});
+  db.cards[keyFor(q,q.id)]=m;storeData("study",db);
+  const after=matchJapanese(q);
+  q.checked=q.checked.map((checked,i)=>after.hits[i].length?true:result.hits[i].length?false:checked);
+  saveProgress();drawQuiz();
+ });
+ edit.append(element("p","このカードの指定した意味にだけ登録します。","hint"),field,select,add,msg,registered);
+ listAliases();panel.append(edit);box.append(panel);
+ const detail=element("details");detail.append(element("summary","例文・用法・メモ"));explain(detail,q,c);box.append(detail);
+ const row=element("div","","rating");row.append(commit);box.append(row);update();
+}
+let timing=null;
+function pauseClock(){
+ if(!timing)return;
+ const q=timing.q;
+ q.elapsed=(q.elapsed||0)+performance.now()-timing.start;timing=null;
+}
+function startClock(){
+ const q=quiz?.round[quiz.i];
+ if(!q||q.revealed||q.status||q.ms!=null||document.hidden||$("exam").hidden||document.querySelector("dialog[open]"))return;
+ if(!timing)timing={q,start:performance.now()};
+}
+function stopClock(q){
+ if(q.ms!=null)return;
+ pauseClock();q.ms=Math.round(q.elapsed||0);
+}
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){pauseClock();if(!$("exam").hidden)saveRound()}else startClock();
+});
+window.addEventListener("pagehide",()=>{pauseClock();if(!$("exam").hidden)saveRound()});
+window.addEventListener("pageshow",startClock);
+
 function inputStage(box,q){
  const values=meanings(q);
  const label=q.focus!=null?"この用例での意味を日本語で答えよう。":values.length>1?"この教材で覚える意味は "+values.length+" つ。思い出せるだけ答えよう。":"日本語で意味を思い浮かべよう。";
  box.append(element("p",label,"targetLine"));
  const reveal=action("答えを見る",()=>{
-  q.revealed=true;saveProgress();drawQuiz();
+  stopClock(q);q.revealed=true;saveProgress();drawQuiz();
  },"primary");
  if(q.mode==="written"){
   const field=element("textarea");
-  field.placeholder=values.length>1?"意味ごとに改行して入力":"日本語で意味を入力";
+  field.placeholder=values.length>1?"複数の訳は「、」か改行で区切る":"日本語で意味を入力";
   field.rows=Math.min(5,Math.max(2,values.length));
   field.setAttribute("aria-label","自分の日本語訳");
   field.maxLength=600;field.value=q.draft||"";
   reveal.disabled=!field.value.trim();
-  field.oninput=()=>{q.draft=field.value;reveal.disabled=!field.value.trim();saveRound()};
+  reveal.textContent="自動採点する";field.oninput=()=>{if(field.value.trim())stopClock(q);q.draft=field.value;reveal.disabled=!field.value.trim();saveRound()};
   box.append(field);
  }
  const skip=action("思い出せない",()=>{
-  q.skipped=true;q.revealed=true;saveProgress();drawQuiz();
+  q.skipped=true;stopClock(q);q.revealed=true;saveProgress();drawQuiz();
  });
  const controls=element("div","","revealRow");
  controls.append(reveal,skip);box.append(controls);
@@ -1522,7 +1718,7 @@ function compareStage(box,q,c){
  for(const text of [c.context,c.example,c.translation,c.usage,c.citation])if(text)detail.append(element("p",text));
  detail.append(note(q,c));box.append(detail,controls);
 }
-function chooseMeaning(q,value){
+function chooseMeaning(q,value){stopClock(q);
  q.selected=value;submitGrade(q,value===findCard(q).meaning?"yes":"no");
 }
 function choiceStage(box,q,c){
@@ -1560,7 +1756,7 @@ function finishQuiz(box,round){
  const row=element("div","","actions");
  if(wrong.length)row.append(action("要復習 "+wrong.length+" 枚を解き直す",()=>startTest(shuffleList(wrong),"retry"),"primary"));
  const recognized=round.filter(q=>q.mode==="choice"&&q.status==="yes");
- if(recognized.length)row.append(action("正解した語を頭で訳す",()=>startTest(shuffleList(recognized),"recall"),"primary"));
+ if(recognized.length)row.append(action("正解した語を自己採点",()=>startTest(shuffleList(recognized),"recall"),"primary"));
  row.append(action("全体分析",showOverall),action("別のテストを作る",()=>showHome()));
  box.append(row);
  for(const r of round){
@@ -1574,7 +1770,7 @@ function finishQuiz(box,round){
   if(r.checked&&r.status==="partial")d.open=true;
  }
 }
-function drawQuiz(){
+function drawQuiz(){pauseClock();
  saveRound();window.speechSynthesis?.cancel();
  const root=$("exam"),{round,i}=quiz,end=i===round.length,q=round[i];
  const head=element("div","","view-heading"),bar=element("progress"),box=element("article","","card");
@@ -1588,11 +1784,11 @@ function drawQuiz(){
   const word=element("h2",c.word,"question");word.lang="en";box.append(word);
   if(q.focus!=null)box.append(element("p",activeSenses(q)[0].example,"cueBox"));
   if(q.mode==="choice")choiceStage(box,q,c);
-  else if(q.revealed)compareStage(box,q,c);
+  else if(q.revealed&&q.mode==="written")manualReview(box,q,c);else if(q.revealed)compareStage(box,q,c);
   else inputStage(box,q);
  }
  root.scrollIntoView({block:"start"});
- if(!handheld())root.querySelector("textarea[aria-label]")?.focus({preventScroll:true});
+ if(!handheld())root.querySelector("textarea[aria-label]")?.focus({preventScroll:true});startClock();
 }
 document.addEventListener("keydown",e=>{
  if($("exam").hidden||e.repeat||e.ctrlKey||e.metaKey||e.altKey||document.querySelector("dialog[open]")||e.target.closest("input,textarea,select"))return;
