@@ -309,6 +309,7 @@ body:has(#exam:not([hidden])) .top{display:none}
 .hitText{display:block;color:#15725a;font-weight:600}
 .checkPanel,.aliasLine span{overflow-wrap:anywhere;min-width:0}
 .checkPanel .lex{margin:16px 0;padding:10px}
+#practice{display:flex;gap:8px;margin:12px 0}#practice>*{flex:1;min-height:46px;font-size:16px}#practiceStart{color:white;background:#193651}.definition.currentSense{border-left:4px solid #127354;background:#edf8f2;padding:10px;color:#123d31}.currentSense small{display:block;font-weight:700}
 </style>
 </head>
 <body>
@@ -323,12 +324,12 @@ body:has(#exam:not([hidden])) .top{display:none}
 <p id="message" role="status">教材を読み込んでいます…</p>
 <section id="home" hidden aria-labelledby="homeTitle">
 <div id="resumeBar" hidden></div>
-<section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
+<small>今日の学習・テスト共通の出題形式</small><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
 
 <section class="quick">
 <div class="intro"><div><div class="overline">英語 → 日本語</div><h2>テストを作る</h2>
 <p id="qstatus"></p></div><div id="qcount"></div></div>
-<div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div>
+
 <label class="studyLevel" id="levelWrap">練習する意味
 <select id="level"><option value="">見出しだけで全義を思い出す</option><option value="S">S　基本を用例で1つずつ</option><option value="A">A　重要な別義・熟語を用例で</option><option value="B">B　理工・学術の用例で</option><option value="C">C　発展の用例で</option><option value="miss">前回言えなかった意味だけ</option></select></label>
 <div class="qfilters">
@@ -356,7 +357,7 @@ body:has(#exam:not([hidden])) .top{display:none}
 <div id="app" hidden>
 <div class="home-nav"><a href="#" id="backHome">← 単語帳一覧</a></div>
 <div class="deck-head"><h2 id="deckTitle" tabindex="-1"></h2></div>
-<div class="controls">
+<div id="practice"><select id="method" aria-label="出題形式"><option value="choice">四択</option><option value="recall">自己採点</option><option value="written">自動採点</option></select><button id="practiceStart">この範囲で練習</button></div><div class="controls">
 <div class="modes" aria-label="学習モード">
 <button id="all" aria-pressed="true">学習</button>
 <button id="review" aria-pressed="false">復習</button>
@@ -409,7 +410,7 @@ body:has(#exam:not([hidden])) .top{display:none}
 </main><dialog id="settings"><form method="dialog"><button>閉じる</button></form><h2>学習設定</h2>
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
-<h3>自動採点</h3><p>複数の訳は「、」や改行で区切ります。教材と登録済みの言い換えに照合します。チェックで判定を直し、「許容解を追加・削除」で別の訳を保存できます。</p><h3>意味別の練習</h3><p>「今日の学習」では前回の誤答を優先し、用例を見て1つずつ訳します。「自己採点」「自動採点」では範囲を選べます。S は基本、A は重要な別義・用法、B は理工・学術、C は発展です。S〜C は学習の目安です。過去問での出現回数は示しません。四択には元の教材の訳を使います。</p><h3>複数の意味を覚える</h3><p>対象で「複数の意味・用法」を選べます。答えを見る前に言えた意味だけにチェックしてください。近い言い換えは一つにまとめています。一部だけ覚えた語は「覚え残しのある語」で再挑戦できます。</p><h3>復習の仕組み</h3><p>「あいまい」「もう一度」と四択の誤答はすぐに復習。正解すると翌日、次は3日後、7日後、14日後、以降30日後に出題します。復習日前の正解では間隔を延ばしません。</p>
+<h3>自動採点</h3><p>複数の訳は「、」や改行で区切ります。教材と登録済みの言い換えに照合します。チェックで判定を直し、「許容解を追加・削除」で別の訳を保存できます。</p><h3>意味別の練習</h3><p>「今日の学習」では前回の誤答を優先し、用例を見て1つずつ訳します。「自己採点」「自動採点」では範囲を選べます。S は基本、A は重要な別義・用法、B は理工・学術、C は発展です。S〜C は学習の目安です。過去問での出現回数は示しません。四択では用例に合う意味を選びます。</p><h3>複数の意味を覚える</h3><p>対象で「複数の意味・用法」を選べます。答えを見る前に言えた意味だけにチェックしてください。近い言い換えは一つにまとめています。一部だけ覚えた語は「覚え残しのある語」で再挑戦できます。</p><h3>復習の仕組み</h3><p>「あいまい」「もう一度」と四択の誤答はすぐに復習。四択の正解だけでは習得済みになりません。入力式は打ち始めまでの時間から3秒を引きます。自力で正解しても、補正後5秒超なら最長3日、10秒以上なら翌日までに復習します。正解すると翌日、次は3日後、7日後、14日後、以降30日後に出題します。復習日前の正解では間隔を延ばしません。</p>
 <h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
 <button id="backup" class="primary">バックアップを保存</button><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></dialog>
 <dialog id="librarySearch"><form method="dialog"><button>閉じる</button></form><h2>全教材を検索</h2><input id="query" type="search" placeholder="単語・和訳・例文・メモを検索"><p><label><input type="checkbox" id="starred"> お気に入りだけ</label>　<span id="hitCount"></span></p><div id="hits"></div></dialog>
@@ -776,6 +777,10 @@ function selectDeck() {
 function render() {
   for (const name of modes) $(name).setAttribute("aria-pressed", mode === name);
   const studying = mode === "all" || mode === "review";
+  $("practice").hidden=!studying;
+  $("method").value=format;
+  $("practiceStart").disabled=!deck.length;
+  $("practiceStart").textContent=mode==="review"?"苦手を練習":"この範囲で練習";
   $("study").hidden = !studying;
   $("catalog").hidden = mode !== "list";
   $("insights").hidden = mode !== "analysis";
@@ -896,8 +901,17 @@ function grade(mark) {
   record(activeBook,deck[index].id,mark,marks,learningHistory);
   advanceAfterMark();
 }
-function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistory=readHistory(activeBook)){
-  schedule(activeBook,id,mark);
+function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistory=readHistory(activeBook),attempt=null){
+  const info=memory(activeBook,id);
+  if(!attempt)delete info.lastReview;
+  if(!(attempt?.mode==="choice"&&attempt.status==="yes"&&mark==="known"))schedule(activeBook,id,mark);
+  if(attempt&&mark==="known"&&attempt.mode!=="choice"){
+   const band=Math.max(speedBand(attempt),...Object.values(info.results||{}).map(v=>v.day===todayKey()?v.speed||0:0));
+   const cap=dateAfter([30,14,3,1][band]);
+   if(info.due>cap)info.due=cap;
+   if(band>=2)info.stage=Math.min(info.stage||0,band===3?1:2);
+   storeData("study",db);
+  }
   const day = dayKey(new Date());
   const key = bookKey(activeBook);
   for (const [savedId, savedMark] of Object.entries(readProgress(activeBook))) marks[savedId] = savedMark;
@@ -906,7 +920,7 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
   for (const [savedDay, count] of Object.entries(latest.days)) learningHistory.days[savedDay] = Math.max(learningHistory.days[savedDay] || 0, count);
   for (const [savedId, count] of Object.entries(latest.retries)) learningHistory.retries[savedId] = Math.max(learningHistory.retries[savedId] || 0, count);
   learningHistory.days[day] = (learningHistory.days[day] || 0) + 1;
-  if (mark === "again") learningHistory.retries[id] = (learningHistory.retries[id] || 0) + 1;
+  if (mark === "again"&&attempt?.status!=="yes") learningHistory.retries[id] = (learningHistory.retries[id] || 0) + 1;
   try {
     localStorage.setItem(key, JSON.stringify(marks));
     localStorage.setItem(key + ":history", JSON.stringify(learningHistory));
@@ -1108,12 +1122,13 @@ function tag(tier){
  return element("span",tier+" "+tierNames[tier],"tier tag"+tier);
 }
 function notesFor(b,c){
- const details=element("details","","lex");
+ const details=element("section","","lex");
  const list=senses(b,c);
  if(list.length<2){details.hidden=true;return details}
- details.append(element("summary","意味・用法を見比べる（"+list.length+"）"));
+ details.append(element("h3","すべての意味・用法（"+list.length+"）"));
  for(const s of list){
   const row=element("div","","definition");
+  if(b.focus!=null&&list[b.focus]===s){row.classList.add("currentSense");row.append(element("small","今回の意味"))}
   row.append(tag(s.tier),element("strong",s.value),element("div",s.example,"phrase"));
   if(memory(b,c.id).missing?.includes(s.value))row.append(element("small","要復習","wrongMark"));
   details.append(row);
@@ -1144,9 +1159,9 @@ function saveSenses(q,m,ok){
   const success=q.checked?!!q.checked[i]:ok;
   const old=Object.hasOwn(m.results,value)?m.results[value]:{};
   Object.defineProperty(m.results,value,{enumerable:true,writable:true,configurable:true,value:{
-   total:(old.total||0)+1,right:(old.right||0)+Number(success),last:success,day:todayKey()
+   total:(old.total||0)+1,right:(old.right||0)+Number(success),last:success,day:todayKey(),speed:speedBand(q),mode:q.mode
   }});
-  if(success)missing.delete(value);else missing.add(value);
+  if(success){missing.delete(value);if(m.recognition)delete m.recognition[value]}else missing.add(value);
  });
  const all=senses(q,findCard(q));
  m.missing=all.map(s=>s.value).filter(v=>missing.has(v));
@@ -1188,6 +1203,32 @@ const todayKey=()=>dayKey(new Date());
 function dateAfter(n){
  const d=new Date();d.setDate(d.getDate()+n);return dayKey(d);
 }
+function adjusted(q){
+ if(!Number.isFinite(q.ms)||q.skipped)return null;
+ const extra=q.mode==="written"?3000:0;
+ const factor=q.mode==="choice"?1:1+0.35*(meanings(q).length-1);
+ return Math.max(0,q.ms-extra)/factor;
+}
+function speedBand(q){
+ const t=adjusted(q);
+ return t==null?1:t<=2000?0:t<=5000?1:t<10000?2:3;
+}
+function bestSense(q,m){
+ const options=senses(q,findCard(q)).map((s,focus)=>{
+ const v=m.results?.[s.value],p=m.recognition?.[s.value];
+ const score=m.missing?.includes(s.value)?0:p?.ok===false?1:p?.ok&&!v?.last?6.5:!v?.last?3+"SABC".indexOf(s.tier):v.speed===3?7:v.speed===2?8:10;
+ return {score,focus,day:v?.day||""};
+ });
+ return shuffleList(options).sort((a,b)=>a.score-b.score||a.day.localeCompare(b.day))[0].focus
+}
+function urgency(m,mark){
+ if(m.lastReview?.status==="no")return -5;
+ if(m.missing?.length)return -4;
+ if(mark==="again")return m.lastReview?.mode==="choice"?-2-(m.lastReview.speed||0)/5:-3;
+ if(mark==="new")return 2;
+ if(m.due&&m.due>todayKey())return 3;
+ return m.lastReview?.speed===3?-1:m.lastReview?.speed===2?0:1;
+}
 function schedule(b,id,mark){
  const m=memory(b,id);
  if(mark==="again"){m.stage=0;m.due=todayKey()}
@@ -1211,7 +1252,7 @@ function candidates(scope=$("scope").value,pool=$("pool").value,type=format){
   const marks=readProgress(b);
   for(const {id} of b.cards){
    const m=memory(b,id),mark=marks[id]||"new";
-   const rank=mark==="again"||m.missing?.length?0:mark==="new"?2:!m.due||m.due<=todayKey()?1:3;
+   const rank=urgency(m,mark);
    const q={file:b.file,id,mark,rank};
    if(pool==="many"&&meanings(q).length<2||pool==="missing"&&!(m.missing?.length&&meanings(q).length>1)||pool==="due"&&rank>1||pool==="star"&&!m.star||["again","new"].includes(pool)&&mark!==pool||pool==="pending"&&!unconfirmed(m))continue;
    out.push(q);
@@ -1236,7 +1277,7 @@ function refreshHome(){
  const count=days[todayKey()]||0;
  let streak=0,offset=count?0:1;
  while(days[dateAfter(-offset-streak)])streak++;
- $("run").textContent="今日の学習 · "+(format==="written"?"自動採点":"自己採点")+"　連続 "+streak+" 日";
+ $("run").textContent="今日の学習 · "+formats[format]+"　連続 "+streak+" 日";
  $("goal").textContent=count+" / "+db.target+" 問";
  $("due").textContent="今日の復習　"+candidates("","due","daily").length+" 枚";
  const size=count<db.target?db.target-count:db.target;
@@ -1245,15 +1286,7 @@ function refreshHome(){
   const pool=candidates("","","daily");
   const cards=planned(pool,size);
   const set=cards.map(q=>{
-   const list=senses(q,findCard(q));
-   const m=memory(q,q.id);
-   const options=list.map((s,focus)=>{
-    const status=m.results?.[s.value];
-    const score=m.missing?.includes(s.value)?0:status?.last?10:1+"SABC".indexOf(s.tier);
-    return {score,focus,day:status?.day||""};
-   });
-   const best=shuffleList(options).sort((a,b)=>a.score-b.score||a.day.localeCompare(b.day))[0];
-   return {...q,focus:best.focus};
+   return {...q,focus:bestSense(q,memory(q,q.id))};
   });
   startTest(set,"daily");
  };
@@ -1275,7 +1308,7 @@ function report(){
   panel.append(element("p",formats[mode]+"　"+(total?Math.round(100*right/total)+"%　"+right+"/"+total+"問":"未受験")+(hints?"　一部・あいまい "+hints+"回":"")));
   if(timed)panel.append(element("p","平均 "+(duration/timed/1000).toFixed(1)+" 秒（"+timed+"問）","hint"));
  }
- panel.append(element("p","四択は選ぶまで、自己採点は答えを開くまで、自動採点は入力開始まで。「思い出せない」は除外。","hint"));
+ panel.append(element("p","四択は選ぶまで、自己採点は答えを開くまで、自動採点は入力開始までの実測平均。「思い出せない」は除外。復習判定では入力式に3秒の余裕を設け、複数回答では時間基準を緩めます。","hint"));
  const all=candidates("","","daily"),due=all.filter(q=>q.rank<2);
  panel.append(element("h3","復習予定の枚数"));
  const grid=element("div","","week");
@@ -1370,6 +1403,11 @@ async function restoreStudy(e){
  }
 }
 function setup(){
+ $("method").onchange=()=>{format=$("method").value;storeData("directionMode",format)};
+ $("practiceStart").onclick=()=>{
+ const ids=new Set(deck.map(c=>c.id)),list=candidates(activeBook.file,"","daily").filter(q=>ids.has(q.id));
+ startTest(planned(list,list.length),format)
+ };
  $("settings").onclose=$("librarySearch").onclose=()=>{window.speechSynthesis?.cancel();startClock()};
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("home").hidden)refreshHome()});
  for(const id of ["scope","pool","size","level"])$(id).onchange=refreshHome;
@@ -1402,7 +1440,7 @@ function startTest(round,type=format){
  const bank=group("exam"),phrases=group("phrases"),words=group("words");
  if(!round.length)return showHome();
  quiz={version:5,stamp:Date.now(),type,round:round.map(q=>{
-    const mode=type==="retry"?q.mode:type==="daily"?(format==="written"?"written":"recall"):type;
+    const mode=type==="retry"?q.mode:type==="daily"?format:type;
     if(mode!=="choice")return {file:q.file,id:q.id,mode,focus:q.focus};
     const c=findCard(q),pos=kind(c),grp=sectionOf(q);
     const choices=grp==="phrases"?phrases:grp==="words"?words:bank;
@@ -1410,19 +1448,22 @@ function startTest(round,type=format){
     const rank=other=> (grp!=="phrases" && kind(other)!==pos?50:0)+Math.min(10,Math.abs(other.meaning.length-c.meaning.length))*0.26+Math.random()*3;
     const distractors=choices.filter(other=>optionText(other)!==optionText(c)&&other.id!==c.id&&!blacklist.has(other.id))
       .map(item=>({item,weight:rank(item)})).sort((a,b)=>a.weight-b.weight).map(x=>x.item);
-    const answers=Array.from(new Set(distractors.map(optionText))).slice(0,3);
-    return {file:q.file,id:c.id,mode,opts:shuffleList([...answers,c.meaning])};
+    const focus=q.focus??bestSense(q,memory(q,q.id));
+    const answer=senses(q,c)[focus].value;
+    const excluded=new Set(senses(q,c).map(s=>standard(s.value)));
+    const answers=Array.from(new Set(distractors.map(optionText))).filter(a=>!excluded.has(standard(a))).slice(0,3);
+    return {file:q.file,id:c.id,mode,focus,answer,opts:shuffleList([...answers,answer])};
  }),i:0};
  activeBook=undefined;setView("exam");rememberNavigation();drawQuiz();
 }
-$("begin").onclick=()=>startTest(planned(candidates(),+$("size").value,!$("pool").value));
+$("begin").onclick=()=>startTest(planned(candidates(),+$("size").value,!["new","many"].includes($("pool").value)));
 const normalize=s=>String(s||"").normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ").replace(/’/g,"'");
 function saveRound(){
  resume=quiz.i<quiz.round.length?quiz:null;storeData("round",resume)
 }
 function explain(box,b,c){
  for(const value of [c.meaning,c.example,c.translation,c.usage,c.citation])if(value)box.append(element("p",value,value===c.citation?"hint":"explain"));
- box.append(notesFor(b,c),note(b,c));
+ if(!box.classList.contains("extrasOnly"))box.append(notesFor(b,c));box.append(note(b,c));
 }
 function meanings(q){return activeSenses(q).map(s=>s.value)}
 function saveProgress(){
@@ -1443,10 +1484,14 @@ function submitGrade(q,status){
  }
  if(q.mode!=="choice"){
   saveSenses(q,m,ok);
+ }else if(q.focus!=null){
+  m.recognition||={};Object.defineProperty(m.recognition,meanings(q)[0],{value:{ok,speed:speedBand(q)},enumerable:true,configurable:true,writable:true});
  }
  db.cards[keyFor(q,q.id)]=m;
- const keepReview=m.recalled!==true||Boolean(m.missing?.length);
- record(books.find(b=>b.file===q.file),q.id,ok&&!keepReview?"known":"again");
+ m.lastReview={status,mode:q.mode,speed:speedBand(q)};
+ const keepReview=m.recalled!==true||Boolean(m.missing?.length)||Object.values(m.recognition||{}).some(v=>!v.ok);
+ storeData("study",db);
+ record(books.find(b=>b.file===q.file),q.id,ok&&!keepReview?"known":"again",undefined,undefined,q);
  if(q.mode!=="choice"){quiz.i++}
  saveProgress();
  drawQuiz();
@@ -1615,7 +1660,7 @@ function manualReview(box,q,c){
  });
  edit.append(element("p","このカードの指定した意味にだけ登録します。","hint"),field,select,add,msg,registered);
  listAliases();panel.append(edit);box.append(panel);
- const detail=element("details");detail.append(element("summary","例文・用法・メモ"));explain(detail,q,c);box.append(detail);
+ if(q.focus!=null)box.append(notesFor(q,c));const detail=element("details","","extrasOnly");detail.append(element("summary","例文・用法・メモ"));explain(detail,q,c);box.append(detail);
  const row=element("div","","rating");row.append(commit);box.append(row);update();
 }
 let timing=null;
@@ -1653,7 +1698,7 @@ function inputStage(box,q){
   field.setAttribute("aria-label","自分の日本語訳");
   field.maxLength=600;field.value=q.draft||"";
   reveal.disabled=!field.value.trim();
-  reveal.textContent="自動採点する";field.oninput=()=>{if(field.value.trim())stopClock(q);q.draft=field.value;reveal.disabled=!field.value.trim();saveRound()};
+  reveal.textContent="自動採点する";field.addEventListener("compositionstart",()=>stopClock(q),{once:true});field.oninput=()=>{if(field.value.trim())stopClock(q);q.draft=field.value;reveal.disabled=!field.value.trim();saveRound()};
   box.append(field);
  }
  const skip=action("思い出せない",()=>{
@@ -1719,11 +1764,11 @@ function compareStage(box,q,c){
  detail.append(note(q,c));box.append(detail,controls);
 }
 function chooseMeaning(q,value){stopClock(q);
- q.selected=value;submitGrade(q,value===findCard(q).meaning?"yes":"no");
+ q.selected=value;submitGrade(q,value===(q.answer??findCard(q).meaning)?"yes":"no");
 }
 function choiceStage(box,q,c){
  if(!q.status){
-  box.append(element("p",c.context||c.example,"example context"));
+  if(q.focus==null)box.append(element("p",c.context||c.example,"example context"));
   const opts=element("div","","opts");
   q.opts.forEach((v,i)=>{
    const btn=action("",()=>chooseMeaning(q,v));
@@ -1734,7 +1779,7 @@ function choiceStage(box,q,c){
  const part=element("div","","answer-area"),ok=q.status==="yes";
  part.append(element("div",ok?"正解":"不正解","meaning "+(ok?"rightMark":"wrongMark")));
  if(!ok)part.append(element("p","選んだ答え　"+q.selected,"wrongPick"));
- explain(part,q,c);
+ part.append(element("p","正解　"+(q.answer??c.meaning),"rightMark"));explain(part,q,c);
  if(ok&&unconfirmed(memory(q,q.id)))part.append(element("p","全体分析から選択肢なしで確認できます。","hint"));
  const row=element("div","","actions advance");
  const next=action(quiz.i===quiz.round.length-1?"結果を見る":"次の問題",()=>{
