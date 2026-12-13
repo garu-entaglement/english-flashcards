@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#192940">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192940'/%3E%3Cpath d='M5 7L15 10V26L5 23ZM27 7L17 10V26L27 23Z' fill='%23f3d790'/%3E%3C/svg%3E">
-<title>英語学習ノート v2.1</title>
+<title>英語学習ノート v2.3</title>
 <style>
 :root{font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#192940;background:#f7f4ed;--navy:#192940;--paper:#fffdfa;--line:#ddd8cb;--muted:#586476;--gold:#f3d790;--green:#1b624f}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button,input,select{color:inherit}button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.65rem .9rem;font-weight:700}button:hover,select:hover{border-color:#aa9e8a}button:disabled{opacity:.48;cursor:default}a{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a06d1a;outline-offset:3px}[hidden]{display:none!important}
@@ -317,10 +317,23 @@ body:has(#exam:not([hidden])) .top{display:none}
 #library .shelf .panel .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #library .shelf .panel .actions button{padding:7px;min-height:44px}
 #formats button[aria-pressed=true]{background:#106450;color:white}
+.switches{display:flex;gap:4px;background:#eef1ef;border-radius:12px;padding:4px;margin:0 0 14px}
+.switches button{flex:1;min-width:0;min-height:46px;border:0;padding:3px;font-size:14px;background:transparent;color:#16324a}
+.switches button[aria-pressed=true]{background:#106450;color:white}
+#exam .opts button,#formats button,.switches button{touch-action:manipulation;cursor:pointer}
+#exam .opts button:active{background:#d1ebdd}
+#library .deckControls{display:grid;gap:8px;margin-top:auto;min-width:0}
+.deckMethods,.deckRanges,.deckLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.deckRanges{grid-template-columns:repeat(2,minmax(0,1fr))}
+#library .deckControls button{min-width:0;width:100%;min-height:46px;padding:6px 1px;white-space:nowrap;font-size:clamp(12px,3.6vw,15px);touch-action:manipulation}
+#library .deckMethods button[aria-pressed=true]{background:#126452;color:white;border-color:#126452}
+#library .deckControls button:disabled{opacity:.5;cursor:default}
+#library .deckLinks{grid-template-columns:1.3fr 1.3fr .7fr;border-top:1px solid #e5e7e4}
+#library .deckLinks button{background:transparent;border:0;color:#43556b;font-size:12px;min-height:44px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.1</small></a></h1></div><div class="tools"><span id="total" class="total"></span><button id="lookup">検索</button><button id="prefs">設定</button></div></div></header>
+<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.3</small></a></h1></div><div class="tools"><span id="total" class="total"></span><button id="lookup">検索</button><button id="prefs">設定</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
 <button id="navHome" aria-current="page">教材一覧</button>
 <div class="picker" id="pickerSegment"><select id="bookPicker" aria-label="単語帳を開く"><option value="">単語帳を選ぶ</option></select></div>
@@ -331,10 +344,10 @@ body:has(#exam:not([hidden])) .top{display:none}
 <p id="message" role="status">教材を読み込んでいます…</p>
 <section id="home" hidden aria-labelledby="homeTitle">
 <div id="resumeBar" hidden></div>
-<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.1</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
+<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.3</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
 
 <div id="quickStudy"><button id="nowReview"></button><button id="nowStar"></button></div>
-<section class="quick">
+<p class="hint">今日の学習は復習を優先して選びます。各単語帳で出題形式を選び、下の「復習〇枚のみ」か「すべて」を押すと始まります。</p><section class="quick">
 <div class="intro"><div><div class="overline">英語 → 日本語</div><h2>テストを作る</h2>
 <p id="qstatus"></p></div><div id="qcount"></div></div>
 
@@ -634,13 +647,20 @@ function showHome(focus = true) {
     }
     const { known, review } = counts(book.cards, readProgress(book));
     panel.append(element("p", `全 ${book.cards.length} 枚・習得済み ${known} 枚・要復習 ${review} 枚`, "summary"));
-    const actions = element("div", "", "actions");
-    actions.append(
-      action(formats[format]+"で学習", () => playSelection(book.file,""), "primary launchFormat"),
-      action("カードを見る", () => openBook(book,"all")),
-      action("復習 "+review+"枚", () => playSelection(book.file,"again")),
-      action("分析", () => openBook(book, "analysis"))
-    );
+    const actions=element("div","","deckControls");
+    const methods=element("div","","deckMethods"),ranges=element("div","","deckRanges"),extra=element("div","","deckLinks");
+    methods.setAttribute("role","group");methods.setAttribute("aria-label","出題形式");
+    for(const [id,label] of Object.entries(formats)){
+      const button=action(label,()=>{format=id;storeData("directionMode",id);refreshHome()},"deckMethod");
+      button.dataset.mode=id;button.setAttribute("aria-pressed",String(format===id));methods.append(button);
+    }
+    const missed=action("復習"+review+"枚のみ",()=>playSelection(book.file,"again"));
+    missed.disabled=review===0;
+    ranges.append(missed,action("すべて",()=>playSelection(book.file,""),"primary"));
+    const fresh=action("未学習 "+(book.cards.length-known-review)+"枚",()=>playSelection(book.file,"new"));
+    fresh.disabled=known+review===book.cards.length;
+    extra.append(action("カードを見る",()=>openBook(book,"all")),fresh,action("分析",()=>openBook(book,"analysis")));
+    actions.append(methods,ranges,extra);
     const line=element("progress");line.max=book.cards.length||1;line.value=known;line.setAttribute("aria-label","習得状況");
     panel.append(line,actions);
     return panel;
@@ -968,7 +988,7 @@ $("navHome").addEventListener("click", () => showHome());
 $("navOverall").addEventListener("click", showOverall);
 $("bookPicker").addEventListener("change", () => {
   const book = books.find(({ file }) => file === $("bookPicker").value);
-  if (book) openBook(book, "all");
+  if (book) playSelection(book.file,"");
   else showHome();
 });
 $("compactHome").addEventListener("click", () => {
@@ -1281,7 +1301,7 @@ function planned(list,n,priority=true){
 }
 function refreshHome(){
  $("modeHelp").textContent={written:"日本語を入力して採点。復習判定では打ち始めまでの時間から3秒を引きます。変換や続きの入力時間は含みません。",choice:"用例に合う訳を選びます。四択で正解した後は、選択肢なしでも思い出せるか確認しよう。",recall:"頭で日本語訳を思い浮かべてから、答えを開いて採点します。"}[format];
- document.querySelectorAll(".launchFormat").forEach(b=>b.textContent=formats[format]+"で学習");
+ document.querySelectorAll(".deckMethod").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===format)));
  for(const [id,pool,label] of [["nowReview","due","今日の復習"],["nowStar","star","★ お気に入り"]]){
  const n=candidates("",pool,"daily").length;
  $(id).textContent=label+" "+n+"枚";$(id).disabled=!n;$(id).onclick=()=>playSelection("",pool)
@@ -1291,7 +1311,7 @@ function refreshHome(){
  $("qcount").textContent=n+(format!=="choice"&&$("level").value?" 語義":" 枚");$("begin").disabled=!n;
  $("qstatus").textContent=n?descriptions[format]:"対象がありません。条件を変えてください。";
  if(n&&format!=="choice"&&$("level").value)$("qstatus").textContent="英語の用例を見て、この文脈での日本語の意味を1つ答えます。";
- for(const id of Object.keys(formats))$(id).setAttribute("aria-pressed",id===format);
+ for(const id of Object.keys(formats)){$(id).setAttribute("aria-pressed",String(id===format));$(id).textContent=(id===format?"✓ ":"")+formats[id]}
  const days={};
  for(const b of books)for(const [d,v] of Object.entries(readHistory(b).days))days[d]=(days[d]||0)+v;
  const count=days[todayKey()]||0;
@@ -1455,11 +1475,11 @@ function kind(c){
 function optionText(c){
  return c.meaning.replace("（attribute A to B でAをBのせい・おかげと考える）","").replace("（despite＋名詞句、although＋節）","");
 }
-function startTest(round,type=format){
+function startTest(round,type=format,done=[]){
  const group=key=>defaults.filter(b=>sectionOf(b)===key).flatMap(b=>readCards(packaged[b.file]));
  const bank=group("exam"),phrases=group("phrases"),words=group("words");
  if(!round.length)return showHome();
- quiz={version:5,stamp:Date.now(),type,round:round.map(q=>{
+ quiz={version:5,stamp:Date.now(),type,round:done.concat(round.map(q=>{
     const mode=type==="retry"?q.mode:type==="daily"?format:type;
     if(mode!=="choice")return {file:q.file,id:q.id,mode,focus:q.focus};
     const c=findCard(q),pos=kind(c),grp=sectionOf(q);
@@ -1473,7 +1493,7 @@ function startTest(round,type=format){
     const excluded=new Set(senses(q,c).map(s=>standard(s.value)));
     const answers=Array.from(new Set(distractors.map(optionText))).filter(a=>!excluded.has(standard(a))).slice(0,3);
     return {file:q.file,id:c.id,mode,focus,answer,opts:shuffleList([...answers,answer])};
- }),i:0};
+ })),i:done.length};
  activeBook=undefined;setView("exam");rememberNavigation();drawQuiz();
 }
 $("begin").onclick=()=>startTest(planned(candidates(),+$("size").value,!["new","many"].includes($("pool").value)));
@@ -1791,7 +1811,7 @@ function choiceStage(box,q,c){
   if(q.focus==null)box.append(element("p",c.context||c.example,"example context"));
   const opts=element("div","","opts");
   q.opts.forEach((v,i)=>{
-   const btn=action("",()=>chooseMeaning(q,v));
+   const btn=action("",()=>chooseMeaning(q,v));btn.type="button";
    btn.append(element("span",String(i+1)),optionText({meaning:v}));opts.append(btn);
   });
   box.append(opts);return;
@@ -1811,7 +1831,7 @@ function finishQuiz(box,round){
  const wrong=round.filter(r=>r.status!=="yes");
  const multi=round.filter(r=>r.mode!=="choice"&&meanings(r).length>1);
  const partial=wrong.filter(r=>r.status==="partial").length;
- box.append(element("div",round[0].mode==="choice"?"四択の正解数":round[0].focus!=null?"用例から意味を言えた数":"意味をすべて言えたカード","overline"),element("h2",(round.length-wrong.length)+" / "+round.length,"question"));
+ box.append(element("div",round.some(x=>x.mode!==round[0].mode)?"正解数":round[0].mode==="choice"?"四択の正解数":round[0].focus!=null?"用例から意味を言えた数":"意味をすべて言えたカード","overline"),element("h2",(round.length-wrong.length)+" / "+round.length,"question"));
  if(multi.length){
   const total=multi.reduce((n,r)=>n+meanings(r).length,0);
   const got=multi.reduce((n,r)=>n+r.checked.filter(Boolean).length,0);
@@ -1846,6 +1866,20 @@ function drawQuiz(){pauseClock();
  root.replaceChildren(head,bar,box);
  if(end)finishQuiz(box,round);
  else{
+  if(!q.status&&!q.revealed){
+   const switches=element("div","","switches");
+   for(const [id,title] of Object.entries(formats)){
+    const chosen=id===q.mode;
+    const button=action((chosen?"✓ ":"")+title,()=>{
+     if(chosen||q!==quiz.round[quiz.i])return;
+     if(q.draft&&!confirm("入力中の訳を消して、この問題から形式を変えますか？"))return;
+     format=id;storeData("directionMode",id);
+     startTest(round.slice(i),id,round.slice(0,i));
+    });
+    button.type="button";button.setAttribute("aria-pressed",String(chosen));switches.append(button)
+   }
+   box.append(switches)
+  }
   const c=findCard(q),top=element("div","","toolrow");
   top.append(element("span",books.find(b=>b.file===q.file).name.split("｜")[0],"category"),toolsFor(q,c,q.status||q.revealed));box.append(top);
   const word=element("h2",c.word,"question");word.lang="en";box.append(word);
