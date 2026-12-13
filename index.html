@@ -231,18 +231,12 @@ dialog::backdrop{background:#142942aa}
 dialog form{float:right}
 dialog h2{font-size:1.2rem}
 dialog p,.memo,.stats,.card p{line-height:1.6;overflow-wrap:anywhere}
-#query,#restore,.memo textarea,.gapForm input{width:100%;font:16px/1.5 inherit;font-size:16px;padding:12px;border:1px solid #9aa9bb;border-radius:9px}
+#query,#restore,.memo textarea{width:100%;font:16px/1.5 inherit;font-size:16px;padding:12px;border:1px solid #9aa9bb;border-radius:9px}
 .memo textarea{font-family:inherit;min-height:90px}
 #hits{height:48dvh;overflow:auto}
 details.memo,#hits details,#exam details{margin:10px 0;padding:5px 10px;border:1px solid #deded6;border-radius:9px}
 .memo summary,#hits summary,#exam summary{padding:10px 0;cursor:pointer;overflow-wrap:anywhere}
-.gapForm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gapForm input,.gapForm p,.gapForm .primary{grid-column:1/-1;margin:0}
-.gapForm input{font-size:18px;min-height:54px}
-.gapForm button{min-height:50px}
-.blank{font:1.45rem/1.6 Georgia,serif}
-.diff{font-size:1.1rem;margin:5px 0}
-.diff mark{background:#ffdbbc;text-decoration:underline}
+
 .schedule{color:#18634f;font-weight:bold}
 .stats{margin-block:16px}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:14px}
@@ -261,7 +255,55 @@ body:has(#exam:not([hidden])) .top{display:none}
 .blank{font-size:1.24rem}
 #resumeBar{font-size:.85rem}
 }
-[hidden]{display:none!important}.tools button{color:#152c47;background:#fffefa}.tools [aria-pressed=true]{background:#ffedbb;color:#845006}.top .tools{flex-shrink:0}.week div{min-width:0}</style>
+[hidden]{display:none!important}.tools button{color:#152c47;background:#fffefa}.tools [aria-pressed=true]{background:#ffedbb;color:#845006}.top .tools{flex-shrink:0}.week div{min-width:0}#formats button{font-weight:650;white-space:nowrap;font-size:clamp(.8rem,3.6vw,1rem)}
+#formats [aria-pressed=true]{background:#193651;color:white}
+#exam .question{overflow-wrap:anywhere}
+#exam textarea[aria-label]{width:100%;resize:vertical;font:inherit;font-size:18px;line-height:1.6;padding:13px;border-radius:12px;background:white;color:inherit;border:1px solid #96a7b6}
+#exam .targetLine{font-size:.96rem;line-height:1.6;color:#475970}
+.revealRow,.rating{display:flex;gap:8px;margin-top:16px}
+.revealRow button,.rating button{flex:1;min-height:54px;padding:8px 4px}
+.revealRow .primary{flex:1.5}
+.myTranslation{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf1f5;color:#243952;padding:12px;border-radius:10px;margin:7px 0 14px}
+.translations{border-top:1px solid #dadbd5;padding:14px 0 3px}
+.scoreLine,.sense{display:flex;align-items:center;gap:12px}
+.scoreLine{justify-content:space-between;color:#204765}
+#exam .sense{padding:12px 10px;border:1px solid #d7dad7;min-height:54px;border-radius:10px;margin:8px 0;font-size:1rem;line-height:1.55;cursor:pointer;touch-action:manipulation}
+.sense input{width:23px;height:23px;flex-shrink:0;accent-color:#146548;margin:0}
+.sense:has(:checked){background:#e6f3ee;border-color:#84b5a0!important;color:#124534}
+.sense small{display:block;color:#954315;font-weight:600}
+.stats button{margin:4px 6px 6px 0}
+#today small{line-height:1.65}
+#daily{white-space:nowrap}
+#exam .rating{position:sticky;bottom:0;background:var(--paper,#fffefa);padding:9px 0}
+#exam .rating button{font-weight:700}
+#exam .tools{flex-shrink:0}
+#exam .toolrow .category{overflow-wrap:anywhere}
+@media(max-width:600px){
+ #exam .rating{bottom:var(--foot,58px)}
+ #exam .rating button{font-size:.92rem}
+ #exam .revealRow button{font-size:.94rem}
+ #formats{gap:2px;padding:3px}
+ #formats button{padding:4px 1px}
+ #exam .tools button{min-width:42px;padding-inline:5px}
+}
+.sense .cue{display:block;font:1.04rem/1.45 Georgia,serif;color:#465e76;margin-top:3px;overflow-wrap:anywhere}
+#exam .sense span{min-width:0}
+.rating button{min-width:0}
+#exam .card .overline{line-height:1.6}
+#formats button:focus-visible{outline-offset:1px}
+#exam .tools button{white-space:nowrap}
+@media(max-width:365px){#exam .tools button{font-size:12px;padding:4px}#exam .tools button[aria-label]{font-size:18px}}
+ .studyLevel{display:grid;gap:5px;margin:14px 0;font-size:.9rem;font-weight:bold}
+.studyLevel select{width:100%;min-width:0;font-size:16px;font-weight:400;padding:10px;background:#fffefa;border:1px solid #d4d7da;border-radius:9px}
+.tier{font:600 .76rem/1.6 system-ui;display:inline-block;padding:2px 7px;background:#e0f1ec;color:#175743;border-radius:6px;margin-right:7px;vertical-align:middle}
+.tagA{background:#fbeccb;color:#76491b}.tagB{background:#dfeafa;color:#214873}.tagC{background:#ece5f3;color:#553777}
+.coverage{margin:18px 0}.coverageBtn{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:1rem;min-height:48px}
+.cueBox,.phrase{font:1.12rem/1.6 Georgia,serif;overflow-wrap:anywhere;color:#254767}
+.cueBox{background:#edf3f7;padding:12px;border-radius:10px}
+.lex{padding:10px;margin:10px 0}.lex summary{cursor:pointer;line-height:1.6}
+.definition{border-top:1px solid #dbdfdf;padding:10px 0;line-height:1.65}.definition strong{font-size:.96rem}
+#exam .sense .cue{margin-top:5px}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート</a></h1></div><div class="tools"><span id="total" class="total"></span><button id="lookup">検索</button><button id="prefs">設定</button></div></div></header>
@@ -278,18 +320,21 @@ body:has(#exam:not([hidden])) .top{display:none}
 <section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
 
 <section class="quick">
-<div class="intro"><div><div class="overline">英単語・英熟語　／　過去問演習</div><h2>テストを作る</h2>
+<div class="intro"><div><div class="overline">英語 → 日本語</div><h2>テストを作る</h2>
 <p id="qstatus"></p></div><div id="qcount"></div></div>
-<div id="formats"><button id="choice">四択</button><button id="fill">穴埋め</button><button id="mix">交互に出題</button></div><div class="qfilters">
+<div id="formats"><button id="choice">四択</button><button id="recall">頭で訳す</button><button id="written">書いて訳す</button></div>
+<label class="studyLevel" id="levelWrap">練習する意味
+<select id="level"><option value="">見出しだけで全義を思い出す</option><option value="S">S　基本を用例で1つずつ</option><option value="A">A　重要な別義・熟語を用例で</option><option value="B">B　理工・学術の用例で</option><option value="C">C　発展の用例で</option><option value="miss">前回言えなかった意味だけ</option></select></label>
+<div class="qfilters">
 <label>出題範囲<select id="scope"><option value="">全教材ミックス</option><option value="core">英単語・英熟語 10冊</option><option value="words">英単語 ①〜⑤</option><option value="phrases">英熟語 ①〜⑤</option><option value="exam">過去問 3大学</option></select></label>
-<label>対象<select id="pool"><option value="">おまかせ</option><option value="due">復習日が来た語</option><option value="star">お気に入り</option><option value="again">要復習</option><option value="new">未学習</option><option value="random">ランダム</option></select></label>
+<label>対象<select id="pool"><option value="">おまかせ</option><option value="many">複数の意味・用法</option><option value="missing">覚え残しのある語</option><option value="pending">四択正解・自力未確認</option><option value="due">復習日が来た語</option><option value="star">お気に入り</option><option value="again">要復習</option><option value="new">未学習</option><option value="random">ランダム</option></select></label>
 <label>問題数<select id="size"><option value="10">10問</option><option value="5">5問</option><option value="20">20問</option><option value="99999">すべて</option></select></label>
 <button id="begin" class="primary">テスト開始</button></div></section>
 <div class="view-heading"><h2 id="homeTitle" class="section-title" tabindex="-1">単語帳を選ぶ</h2>
 <button id="compactHome" aria-pressed="false">見出しだけ</button></div>
 <nav id="jump" class="jump" aria-label="教材の種類"></nav><div id="library" class="home-grid"></div>
 <details class="readme"><summary>教材の出典とデータの追加</summary>
-<p>英単語・英熟語の10冊は各20枚です。別冊の3冊は2026年度の過去問から各校24語を選び、見出し語は原形・単数形にそろえました。複数年の頻度順ではありません。別冊の例文・和訳・解説と全教材の四択は学習用の新作です。4つの見出し語は元の教材にも登場し、教材ごとに違う例文で練習できます。</p>
+<p>全13冊・272枚の学習用に、教材間の重複を含めて675件の訳・用法を整理しました。用例は学習用の作例を含みます。大学別カードの出典は元の見出し語に対応します。追加の語義は入試対策の補足です。英単語・英熟語の10冊は各20枚です。別冊の3冊は2026年度の過去問から各校24語を選び、見出し語は原形・単数形にそろえました。複数年の頻度順ではありません。別冊の例文・和訳・解説と全教材の四択は学習用の新作です。4つの見出し語は元の教材にも登場し、教材ごとに違う例文で練習できます。</p>
 <p>早稲田大学 基幹・創造・先進理工学部 第Ⅰ問（本文と選択肢、pp.2–3）／ 慶應義塾大学 理工学部 第Ⅰ・Ⅱ問（本文、pp.2–4）。いずれも英語の問題冊子を参照。</p>
 <p>東京大学 前期は掲載本文を参照　<a href="https://movie.growth21.com/752/" target="_blank" rel="noopener">第1問 A</a> ・ <a href="https://movie.growth21.com/761/" target="_blank" rel="noopener">第5問</a></p>
 <hr><p>ほかの教材を追加するには、教材TSVを選んでください。decks.tsv を一緒に選ぶと教材名と説明も読み込めます。追加分はこのブラウザに保存します。</p>
@@ -358,7 +403,7 @@ body:has(#exam:not([hidden])) .top{display:none}
 </main><dialog id="settings"><form method="dialog"><button>閉じる</button></form><h2>学習設定</h2>
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
-<h3>復習の仕組み</h3><p>誤答とヒント使用はすぐに復習。正解すると翌日、次は3日後、7日後、14日後、以降30日後に出題します。復習日前の正解では間隔を延ばしません。</p>
+<h3>意味別の練習</h3><p>「今日の学習」では前回の誤答を優先し、用例を見て1つずつ訳します。「頭で訳す」「書いて訳す」では範囲を選べます。S は基本、A は重要な別義・用法、B は理工・学術、C は発展です。S〜C は学習の目安です。過去問での出現回数は示しません。四択には元の教材の訳を使います。</p><h3>複数の意味を覚える</h3><p>対象で「複数の意味・用法」を選べます。答えを見る前に言えた意味だけにチェックしてください。近い言い換えは一つにまとめています。一部だけ覚えた語は「覚え残しのある語」で再挑戦できます。</p><h3>復習の仕組み</h3><p>「あいまい」「もう一度」と四択の誤答はすぐに復習。正解すると翌日、次は3日後、7日後、14日後、以降30日後に出題します。復習日前の正解では間隔を延ばしません。</p>
 <h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
 <button id="backup" class="primary">バックアップを保存</button><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></dialog>
 <dialog id="librarySearch"><form method="dialog"><button>閉じる</button></form><h2>全教材を検索</h2><input id="query" type="search" placeholder="単語・和訳・例文・メモを検索"><p><label><input type="checkbox" id="starred"> お気に入りだけ</label>　<span id="hitCount"></span></p><div id="hits"></div></dialog>
@@ -458,7 +503,7 @@ function rememberNavigation(replace = false, previousCard = undefined) {
 function restoreNavigation(state) {
   restoringNavigation = true;
   try {
-    if (state?.view==="exam" && state.quiz?.round?.length && state.quiz.round.every(q=>findCard(q))) {
+    if (state?.view==="exam" && validSession(state.quiz)) {
       activeBook=undefined;quiz=resume?.stamp && resume.stamp===state.quiz.stamp ? resume : state.quiz;setView("exam");drawQuiz();return;
     }
     const book = books.find(({ file, error }) => file === state?.file && !error);
@@ -581,7 +626,7 @@ function showHome(focus = true) {
   }));
   groupBooks();refreshHome();
   if (focus) {
-    $("homeTitle").focus({preventScroll:handheld()});if(handheld())window.scrollTo(0,0);
+    $("daily").focus({preventScroll:true});window.scrollTo(0,0);
     rememberNavigation();
   }
 }
@@ -784,7 +829,7 @@ function render() {
 
 function renderList() {
   const query = $("search").value.trim().toLowerCase();
-  const matching = filteredCards().filter((item) => [item.word, item.meaning, item.category,item.citation,item.usage,item.example,item.translation].some((text) => text.toLowerCase().includes(query)));
+  const matching = filteredCards().filter((item) => [item.word, item.meaning, item.category,item.citation,item.usage,item.example,item.translation,senseText(activeBook,item)].some((text) => text.toLowerCase().includes(query)));
   $("results").textContent = `${matching.length} 件`;
   $("entries").replaceChildren(...matching.map((item) => {
     if ($("headingsOnly").checked) {
@@ -804,7 +849,7 @@ function renderList() {
       line.textContent = value;
       detail.append(line);
     }
-    return detail;
+    detail.append(notesFor(activeBook,item));return detail;
   }));
 }
 
@@ -819,7 +864,7 @@ function focusStudy() {
 function reveal() {
   if (!$("answer").hidden || $("card").hidden) return;
   $("answer").hidden = false;
-  $("extras").replaceChildren(toolsFor(activeBook,deck[index],true),note(activeBook,deck[index]));
+  $("extras").replaceChildren(toolsFor(activeBook,deck[index],true),notesFor(activeBook,deck[index]),note(activeBook,deck[index]));
   $("questionBody").hidden = true;
   $("reveal").setAttribute("aria-expanded", "true");
   $("meaning").focus({ preventScroll: true });
@@ -1031,7 +1076,7 @@ $("import").onchange=async e=>{
   }catch(err){$("importMsg").textContent=err.message}finally{e.target.value=""}
 };
 $("getHtml").onclick=()=>{
-  const a=element("a");a.download="English-Notebook.html";
+  const a=element("a");a.download="English-Notebook-Plus.html";
   a.href=URL.createObjectURL(new Blob([cleanSource.replace(/<html lang="ja" data-external(="")?>/,' <html lang="ja" data-external>')],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 function building(code){
@@ -1043,14 +1088,94 @@ function building(code){
 function shuffleList(list){
  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list;
 }
-const gaps={"exam26-w.tsv|mitigate": ["mitigate", "Trees can mitigate the effects of extreme heat."], "exam26-w.tsv|adverse": ["adverse", "The drug had no adverse effects on sleep."], "exam26-w.tsv|yield": ["yield", "The yield per hectare doubled in five years."], "exam26-w.tsv|enhance": ["enhance", "Regular practice can enhance your ability to focus."], "exam26-w.tsv|optimal": ["optimal", "We tested several designs to find the optimal shape."], "exam26-w.tsv|settlement": ["settlement", "A small settlement grew around the well."], "exam26-w.tsv|nutritious": ["nutritious", "Beans are a cheap and nutritious source of protein."], "exam26-w.tsv|density": ["density", "The population density is highest near the station."], "exam26-w.tsv|owing to": ["owing to", "The flight was delayed owing to thick fog."], "exam26-w.tsv|conventional": ["conventional", "This battery lasts longer than a conventional one."], "exam26-w.tsv|cultivation": ["cultivation", "Rice cultivation requires careful water management."], "exam26-w.tsv|arable": ["arable", "Only a small part of the island is arable land."], "exam26-w.tsv|legislation": ["legislation", "New legislation will limit factory emissions."], "exam26-w.tsv|hinder": ["hinder", "Heavy snow may hinder rescue efforts."], "exam26-w.tsv|implementation": ["implementation", "The plan won support, but its implementation was delayed."], "exam26-w.tsv|self-sufficiency": ["self-sufficiency", "The village aims for self-sufficiency in energy."], "exam26-w.tsv|residential": ["residential", "The factory moved away from a residential area."], "exam26-w.tsv|distinctive": ["distinctive", "Each bird has a distinctive call."], "exam26-w.tsv|initiation": ["initiation", "Funding is needed before the initiation of the study."], "exam26-w.tsv|eradicate": ["eradicate", "The campaign aims to eradicate the disease."], "exam26-w.tsv|intensify": ["intensify", "A shortage of water could intensify the conflict."], "exam26-w.tsv|comprise": ["comprise", "The committee will comprise six scientists."], "exam26-w.tsv|edible": ["edible", "The leaves are edible, but the seeds are not."], "exam26-w.tsv|burden": ["burden", "Free textbooks ease the financial burden on families."], "exam26-k.tsv|perception": ["perception", "Lighting can change our perception of color."], "exam26-k.tsv|acute": ["acute", "Owls have an acute sense of hearing."], "exam26-k.tsv|distinguish": ["distinguish", "Can you distinguish a fact from an opinion?"], "exam26-k.tsv|airborne": ["airborne", "The filter traps airborne particles."], "exam26-k.tsv|barrier": ["barrier", "Cost can be a barrier to higher education."], "exam26-k.tsv|composition": ["composition", "The chemical composition of the sample is unknown."], "exam26-k.tsv|orientation": ["orientation", "The signal depends on the orientation of the antenna."], "exam26-k.tsv|volatile": ["volatile", "A volatile liquid evaporates quickly."], "exam26-k.tsv|detect": ["detect", "The device can detect tiny changes in pressure."], "exam26-k.tsv|dominant": ["dominant", "Price was the dominant factor in their decision."], "exam26-k.tsv|subtlety": ["subtlety", "The translation loses some of the subtlety of the original."], "exam26-k.tsv|estimate": ["estimate", "We can estimate the distance from the time delay."], "exam26-k.tsv|idleness": ["idleness", "A little idleness can lead to a new idea."], "exam26-k.tsv|notion": ["notion", "We questioned the notion that speed always matters."], "exam26-k.tsv|departure": ["departure", "The new rule marks a departure from tradition."], "exam26-k.tsv|absence": ["absence", "The absence of evidence does not prove the claim false."], "exam26-k.tsv|compulsion": ["compulsion", "He felt a compulsion to check the door again."], "exam26-k.tsv|commitment": ["commitment", "A work commitment kept her from joining us."], "exam26-k.tsv|momentary": ["momentary", "A momentary pause broke the rhythm."], "exam26-k.tsv|irrational": ["irrational", "His fear seemed irrational to me."], "exam26-k.tsv|construe": ["construe", "Some readers may construe the remark as a joke."], "exam26-k.tsv|prejudice": ["prejudice", "Personal prejudice can distort judgment."], "exam26-k.tsv|glimpse": ["glimpse", "I caught a glimpse of the sea between the trees."], "exam26-k.tsv|prestige": ["prestige", "The award added to the prestige of the university."], "exam26-t.tsv|resentment": ["resentment", "The unfair decision caused lasting resentment."], "exam26-t.tsv|fuss": ["fuss", "Why make such a fuss over a small error?"], "exam26-t.tsv|grip": ["grip", "Fear slowly lost its grip on him."], "exam26-t.tsv|akin to": ["akin to", "Her reaction was akin to surprise."], "exam26-t.tsv|revelation": ["revelation", "The revelation that the map was fake shocked us."], "exam26-t.tsv|suspicion": ["suspicion", "I had a suspicion that something was missing."], "exam26-t.tsv|unmask": ["unmask", "The investigation helped unmask the impostor."], "exam26-t.tsv|excessive": ["excessive", "The delay led to excessive costs."], "exam26-t.tsv|ignorance": ["ignorance", "The error arose from ignorance of the rules."], "exam26-t.tsv|understatement": ["understatement", "Calling the storm a breeze was an understatement."], "exam26-t.tsv|paradox": ["paradox", "It is a paradox that more choices can make us less free."], "exam26-t.tsv|infectious": ["infectious", "Her enthusiasm was infectious."], "exam26-t.tsv|stain": ["stain", "The coffee left a dark stain on my shirt."], "exam26-t.tsv|leak": ["leak", "Water began to leak through the roof."], "exam26-t.tsv|buckle": ["buckle", "The heat made the rails buckle."], "exam26-t.tsv|wipe": ["wipe", "Please wipe your shoes on the mat."], "exam26-t.tsv|pry": ["pry", "I did not mean to pry into her private life."], "exam26-t.tsv|sympathy": ["sympathy", "We sent a card to express our sympathy after his loss."], "exam26-t.tsv|stack": ["stack", "A stack of notebooks lay on the desk."], "exam26-t.tsv|smooth out": ["smooth out", "She tried to smooth out the sheet by hand."], "exam26-t.tsv|stare": ["stare", "He continued to stare at the empty chair."], "exam26-t.tsv|water down": ["water down", "We had to water down the juice for the children."], "exam26-t.tsv|scrub": ["scrub", "He used a stiff brush to scrub the floor."], "exam26-t.tsv|foam": ["foam", "White foam formed on the waves."], "essential-words-01.tsv|assume": ["assumes", "The model assumes that delivery times are fixed."], "essential-words-01.tsv|hypothesis": ["hypothesis", "The researchers designed an experiment to test their hypothesis."], "essential-words-01.tsv|premise": ["premise", "The conclusion rests on a false premise."], "essential-words-01.tsv|imply": ["imply", "A lower price does not imply lower quality."], "essential-words-01.tsv|infer": ["inferred", "We inferred from the marks that the box had been moved."], "essential-words-01.tsv|indicate": ["indicate", "The readings indicate a leak, but we need another test."], "essential-words-01.tsv|suggest": ["suggest", "The figures suggest that the gap is narrowing."], "essential-words-01.tsv|claim": ["claims", "The report claims that the rule works, but it offers no evidence."], "essential-words-01.tsv|assert": ["asserted", "She asserted that the rule was unfair."], "essential-words-01.tsv|acknowledge": ["acknowledged", "He acknowledged that the figures were incomplete."], "essential-words-01.tsv|concede": ["concedes", "The author concedes that the plan is costly, then explains why it is worth trying."], "essential-words-01.tsv|qualify": ["qualified", "The author qualified her claim by limiting it to small firms."], "essential-words-01.tsv|challenge": ["challenges", "The survey challenges the assumption that all users want the same thing."], "essential-words-01.tsv|refute": ["refuted", "The experiment refuted the original hypothesis."], "essential-words-01.tsv|evidence": ["evidence", "The team found no evidence of a leak."], "essential-words-01.tsv|substantiate": ["substantiate", "The survey did not substantiate the claim that the policy reduced costs."], "essential-words-01.tsv|assess": ["assessed", "The study assessed the impact of noise on sleep."], "essential-words-01.tsv|valid": ["valid", "The comparison is valid only under certain conditions."], "essential-words-01.tsv|plausible": ["plausible", "He offered a plausible explanation for the change."], "essential-words-01.tsv|tentative": ["tentative", "These conclusions are still tentative."], "essential-words-02.tsv|address": ["address", "The director addressed the audience before explaining how the school would address the shortage."], "essential-words-02.tsv|shift": ["shifted", "As demand shifted online, the firm shifted delivery costs to sellers."], "essential-words-02.tsv|remove": ["removed", "Before sharing the photos, the editor removed location data from them."], "essential-words-02.tsv|replace": ["replaced", "The museum replaced paper tickets with digital passes."], "essential-words-02.tsv|retain": ["retains", "This material retains heat for longer than glass."], "essential-words-02.tsv|require": ["require", "The rules require members to sign in."], "essential-words-02.tsv|meet": ["meets", "The design meets the safety requirements, but the team missed the deadline for approval."], "essential-words-02.tsv|distinguish": ["distinguish", "The device can distinguish between similar sounds."], "essential-words-02.tsv|bear": ["bear", "The beam can bear the weight, but I can't bear the noise."], "essential-words-02.tsv|treat": ["treated", "The team treated the first reading as unreliable."], "essential-words-02.tsv|subject": ["subject", "Noise was the subject of a study that subjected volunteers to traffic sounds."], "essential-words-02.tsv|issue": ["issue", "After residents raised the issue, the city issued a warning."], "essential-words-02.tsv|reserve": ["reserves", "The town reserved extra water to add to its emergency reserves."], "essential-words-02.tsv|present": ["present", "All the members present listened as the chair presented the findings."], "essential-words-02.tsv|run": ["run", "The group that runs the centre will run another test tomorrow."], "essential-words-02.tsv|account": ["account", "Her account of the failure focused on the design process."], "essential-words-02.tsv|mean": ["meant", "I meant to arrive early, but the cancellation meant taking a later train."], "essential-words-02.tsv|resolve": ["resolve", "They resolved to resolve the dispute before Friday."], "essential-words-02.tsv|draw": ["draw", "It is too early to draw a conclusion from one trial."], "essential-words-02.tsv|reflect": ["reflect", "The figures may reflect changes in survey methods."], "essential-words-03.tsv|attribute": ["attributed", "Residents attributed the lower bills to better insulation rather than cheaper fuel."], "essential-words-03.tsv|relate": ["relates", "The report relates the decline to changes in travel habits."], "essential-words-03.tsv|correlate": ["correlate", "The scores correlate with time spent practicing."], "essential-words-03.tsv|affect": ["affect", "Noise can affect performance even when we barely notice it."], "essential-words-03.tsv|influence": ["influenced", "The wording influenced how people answered the question."], "essential-words-03.tsv|determine": ["determine", "The trial did not determine which method was safer."], "essential-words-03.tsv|arise": ["arose", "The difficulty arose from a change in the delivery schedule."], "essential-words-03.tsv|enable": ["enabled", "The new timetable enabled more workers to attend the course."], "essential-words-03.tsv|inhibit": ["inhibit", "Low temperatures inhibit the growth of some bacteria."], "essential-words-03.tsv|facilitate": ["facilitates", "The shared database facilitates collaboration between labs."], "essential-words-03.tsv|worsen": ["worsened", "The shortage worsened when the main supplier closed."], "essential-words-03.tsv|undermine": ["undermined", "Repeated errors undermined public trust."], "essential-words-03.tsv|strengthen": ["strengthened", "The new findings strengthened the case for a longer trial."], "essential-words-03.tsv|offset": ["offset", "The energy savings offset the cost of the new equipment."], "essential-words-03.tsv|adverse": ["adverse", "The team monitored the policy for adverse effects."], "essential-words-03.tsv|allocate": ["allocated", "The university allocated more funds to basic research."], "essential-words-03.tsv|implement": ["implemented", "The city implemented a new recycling policy."], "essential-words-03.tsv|enforce": ["enforce", "Local authorities enforce the parking rules."], "essential-words-03.tsv|impose": ["imposed", "The city imposed a limit on truck traffic."], "essential-words-03.tsv|incentive": ["incentives", "The city offers incentives to reduce waste."], "essential-words-04.tsv|sample": ["sample", "The researchers sampled several wells and took a water sample from each."], "essential-words-04.tsv|population": ["population", "The survey sample did not represent the whole population."], "essential-words-04.tsv|representative": ["representative", "The survey used a representative sample."], "essential-words-04.tsv|baseline": ["baseline", "The initial reading served as a baseline."], "essential-words-04.tsv|variable": ["variable", "Temperature was the only variable that changed during the test."], "essential-words-04.tsv|vary": ["varied", "The effects varied across regions, even when the same method was used."], "essential-words-04.tsv|limit": ["limit", "The time limit prevented the team from testing every option."], "essential-words-04.tsv|measure": ["measure", "The council introduced a safety measure and measured its effect over six months."], "essential-words-04.tsv|bias": ["bias", "The sampling method introduced a bias."], "essential-words-04.tsv|significant": ["significant", "The change was statistically significant, although the difference was small."], "essential-words-04.tsv|substantial": ["substantial", "The change led to a substantial reduction in waste."], "essential-words-04.tsv|approximate": ["approximate", "The table gives the approximate cost of each option."], "essential-words-04.tsv|detect": ["detect", "The sensor can detect minute changes in temperature."], "essential-words-04.tsv|reliable": ["reliable", "The old instrument is no longer reliable."], "essential-words-04.tsv|preliminary": ["preliminary", "Preliminary results suggest that the method works."], "essential-words-04.tsv|replicate": ["replicate", "Other laboratories were able to replicate the finding."], "essential-words-04.tsv|verify": ["verified", "An independent team verified the results."], "essential-words-04.tsv|yield": ["yielded", "The two methods yielded similar results."], "essential-words-04.tsv|generalize": ["generalize", "The result is informative, but we cannot generalize it to all age groups."], "essential-words-04.tsv|assumption": ["assumption", "The calculation rests on the assumption that demand will not change."], "essential-words-05.tsv|notice": ["notice", "At first I did not notice the empty frame beside the door."], "essential-words-05.tsv|recognize": ["recognize", "She recognized the tune but did not recognize that it was a warning."], "essential-words-05.tsv|aware": ["aware", "I was not aware that the shop had already closed."], "essential-words-05.tsv|suppose": ["suppose", "“I suppose you heard the news.” “No, what happened?”"], "essential-words-05.tsv|suspect": ["suspected", "I suspected that he knew more than he was letting on."], "essential-words-05.tsv|overlook": ["overlooked", "We overlooked the note on the back of the envelope."], "essential-words-05.tsv|regard": ["regarded", "She regarded the delay as a chance to check one more thing."], "essential-words-05.tsv|apparent": ["apparent", "His apparent indifference hid a real fear of making a mistake."], "essential-words-05.tsv|expect": ["expected", "I expected him to refuse, but he asked when he could start."], "essential-words-05.tsv|hesitate": ["hesitated", "Mina hesitated before handing him the letter."], "essential-words-05.tsv|relief": ["relief", "To her relief, the key was still in the drawer."], "essential-words-05.tsv|regret": ["regret", "I regret telling him the news before I checked it."], "essential-words-05.tsv|uneasy": ["uneasy", "The sudden silence made her uneasy."], "essential-words-05.tsv|disappointed": ["disappointed", "He was disappointed by her reply, though he tried not to show it."], "essential-words-05.tsv|doubt": ["doubt", "I doubt that he misunderstood the message."], "essential-words-05.tsv|intend": ["intended", "He intended to apologize, but in the end he said nothing."], "essential-words-05.tsv|deliberate": ["deliberate", "Leaving the light on was a deliberate choice."], "essential-words-05.tsv|willing": ["willing", "She was willing to wait, but no one asked her to."], "essential-words-05.tsv|admit": ["admitted", "He admitted that he had read the letter before asking permission."], "essential-words-05.tsv|assure": ["assured", "She assured him that there was still time to change his mind."], "essential-phrases-01.tsv|provided that": ["provided that", "The archive will lend the photographs provided that they are returned by Friday."], "essential-phrases-01.tsv|only if": ["only if", "The records can be shared only if all identifying details are deleted."], "essential-phrases-01.tsv|unless": ["unless", "The soil will dry out unless it rains."], "essential-phrases-01.tsv|as long as": ["as long as", "You can borrow as many books as you like as long as you return them on time."], "essential-phrases-01.tsv|regardless of": ["regardless of", "The fee is the same regardless of when you book."], "essential-phrases-01.tsv|whether or not": ["whether or not", "We will publish the results whether or not they support the theory."], "essential-phrases-01.tsv|in the absence of": ["in the absence of", "In the absence of clear evidence, the committee postponed its decision."], "essential-phrases-01.tsv|subject to approval": ["subject to approval", "The funds will be released subject to approval by the board."], "essential-phrases-01.tsv|given that": ["given that", "Given that the sample was small, we should interpret the results carefully."], "essential-phrases-01.tsv|even if": ["even if", "Even if the first test fails, we will keep working."], "essential-phrases-01.tsv|not necessarily": ["not necessarily", "A more detailed report is not necessarily a clearer one."], "essential-phrases-01.tsv|not both": ["not both", "We can fund either proposal, but not both."], "essential-phrases-01.tsv|not all": ["not all", "Not all of the shops stayed open after the festival ended."], "essential-phrases-01.tsv|not until": ["until", "We did not discover the mistake until the second review."], "essential-phrases-01.tsv|no longer": ["no longer", "The old entrance is no longer in use."], "essential-phrases-01.tsv|to some extent": ["to some extent", "The model explains the result to some extent."], "essential-phrases-01.tsv|tend to do": ["tend to", "People tend to remember unusual examples."], "essential-phrases-01.tsv|be likely to do": ["likely to", "Roads are likely to be icy after midnight."], "essential-phrases-01.tsv|strong enough to do": ["strong enough to", "The evidence was not strong enough to justify a final decision."], "essential-phrases-01.tsv|at most": ["at most", "The repairs will take three days at most."], "essential-phrases-02.tsv|consistent with": ["consistent with", "The timing of the outage is consistent with both accounts."], "essential-phrases-02.tsv|be associated with": ["associated with", "Longer commutes were associated with lower satisfaction in the survey."], "essential-phrases-02.tsv|fail to do": ["failed to", "The first inspection failed to detect the fault."], "essential-phrases-02.tsv|rule out": ["rule out", "We cannot rule out a measurement error."], "essential-phrases-02.tsv|there is no evidence that": ["there is no evidence that", "There is no evidence that the new route reduced travel times."], "essential-phrases-02.tsv|cast doubt on": ["cast doubt on", "The findings cast doubt on the theory."], "essential-phrases-02.tsv|lend support to": ["lend support to", "The additional data lend support to the proposed explanation."], "essential-phrases-02.tsv|shed light on": ["sheds light on", "The discovery sheds light on early migration."], "essential-phrases-02.tsv|distinguish a from b": ["from", "The available data cannot distinguish one explanation from the other."], "essential-phrases-02.tsv|attribute a to b": ["attributed", "The team attributed the delay to a faulty sensor."], "essential-phrases-02.tsv|this led a to do": ["led", "The shop received more orders but could not deliver them on time. This led the owner to change suppliers."], "essential-phrases-02.tsv|result in / result from": ["from", "The road closure resulted from flooding and resulted in severe delays."], "essential-phrases-02.tsv|due to": ["due to", "The survey ended early due to a shortage of staff."], "essential-phrases-02.tsv|be responsible for": ["responsible for", "The team responsible for maintenance found that a loose cable was responsible for the outage."], "essential-phrases-02.tsv|in response to": ["in response to", "The school changed its plans in response to complaints from parents."], "essential-phrases-02.tsv|bring about": ["brought about", "The reform brought about lasting change."], "essential-phrases-02.tsv|follow from": ["follow from", "That conclusion does not follow from the evidence."], "essential-phrases-02.tsv|by doing": ["by", "The centre addressed the long queues by changing its appointment system."], "essential-phrases-02.tsv|fall short of": ["fell short of", "The results fell short of expectations."], "essential-phrases-02.tsv|allow for": ["allow for", "Allow for delays when planning the journey."], "essential-phrases-03.tsv|refer to": ["refers to", "In this guide, “local” refers to anyone who lives within five kilometres of the station."], "essential-phrases-03.tsv|do so": ["did so", "The instructions asked visitors to sign in. Few did so on the first day."], "essential-phrases-03.tsv|so does a": ["so does", "One map shows old routes, and so does the other."], "essential-phrases-03.tsv|the former / the latter": ["the latter", "The first survey asked about price and the second about convenience. The latter drew more replies."], "essential-phrases-03.tsv|such a result": ["such a result", "The lights were dimmed to save energy, yet demand for electricity rose. Such a result surprised the engineers."], "essential-phrases-03.tsv|the same is true of": ["the same was true of", "Email worked for regular users. The same was true of text messages."], "essential-phrases-03.tsv|rather than": ["rather than", "The firm shifted the costs to suppliers rather than absorbing them itself."], "essential-phrases-03.tsv|despite / although": ["although", "Despite the rain, we left on time, although some roads were closed."], "essential-phrases-03.tsv|not so much a as b": ["not so much", "It was not so much a failure as a warning."], "essential-phrases-03.tsv|far from doing": ["far from", "Far from solving the problem, it made matters worse."], "essential-phrases-03.tsv|even so": ["even so", "The path was longer than expected. Even so, we chose it because it was safer."], "essential-phrases-03.tsv|at first glance": ["at first glance", "At first glance the methods look identical, yet they use different assumptions."], "essential-phrases-03.tsv|in other respects": ["in other respects", "The two plans cost the same, but in other respects they differ considerably."], "essential-phrases-03.tsv|otherwise": ["otherwise", "Record the date now. Otherwise, you may forget it."], "essential-phrases-03.tsv|in that": ["in that", "The two plans differ in that only one requires a permit."], "essential-phrases-03.tsv|what matters is": ["what matters is", "The map looks old, but what matters is whether it still gives accurate directions."], "essential-phrases-03.tsv|in light of": ["in light of", "The rules were revised in light of new evidence."], "essential-phrases-03.tsv|as a consequence": ["as a consequence", "The bridge was closed. As a consequence, buses took a longer route."], "essential-phrases-03.tsv|as a whole": ["as a whole", "The policy benefited the region as a whole."], "essential-phrases-03.tsv|the extent to which": ["the extent to which", "We examined the extent to which weather affected travel times."], "essential-phrases-04.tsv|shift a to b": ["shifted", "The new contract shifted some repair costs from owners to tenants."], "essential-phrases-04.tsv|remove a from b": ["removed", "Names must be removed from the file before it is shared."], "essential-phrases-04.tsv|retain / replace": ["replaced", "The editor retained the dates but replaced the names with reference numbers."], "essential-phrases-04.tsv|transfer a from b to c": ["transferred", "The new rule transferred responsibility from suppliers to retailers."], "essential-phrases-04.tsv|pass a on to b": ["on to", "Some shops passed the higher costs on to customers."], "essential-phrases-04.tsv|substitute a for b": ["for", "You can substitute water for milk in this recipe."], "essential-phrases-04.tsv|provide a with b": ["with", "The school provided students with maps of the area."], "essential-phrases-04.tsv|mistake a for b": ["mistook", "I mistook the warning light for a reflection from the window."], "essential-phrases-04.tsv|expose a to b": ["exposes", "The course exposes students to several ways of interpreting a text."], "essential-phrases-04.tsv|require a to do": ["require", "The rules require visitors to show identification."], "essential-phrases-04.tsv|draw a distinction": ["draws a distinction", "The report draws a distinction between cost and price."], "essential-phrases-04.tsv|keep a constant": ["constant", "We kept the room temperature constant during all three trials."], "essential-phrases-04.tsv|draw on": ["draws on", "The author draws on her experiences abroad."], "essential-phrases-04.tsv|take on": ["took on", "The debate took on a new urgency."], "essential-phrases-04.tsv|set aside": ["set aside", "She set aside an hour for reading."], "essential-phrases-04.tsv|make up for": ["make up for", "No apology can make up for the loss."], "essential-phrases-04.tsv|come up with": ["come up with", "Can you come up with a better explanation?"], "essential-phrases-04.tsv|reduce / eliminate": ["eliminate", "The changes reduced noise but did not eliminate it."], "essential-phrases-04.tsv|at the expense of": ["at the expense of", "They pursued growth at the expense of the environment."], "essential-phrases-04.tsv|rely on": ["relied on", "The team relied on records from three separate offices."], "essential-phrases-05.tsv|make out": ["make out", "I could barely make out the words."], "essential-phrases-05.tsv|bring up": ["brought up", "She brought up the issue at the meeting."], "essential-phrases-05.tsv|get across": ["across", "The chart gets the main point across quickly."], "essential-phrases-05.tsv|brush off": ["brushed off", "He brushed off my concerns about the schedule."], "essential-phrases-05.tsv|play along": ["played along", "“I knew the story wasn't true, but I played along so he would keep talking.”"], "essential-phrases-05.tsv|go along with": ["went along with", "I had my doubts, but I went along with her suggestion."], "essential-phrases-05.tsv|be up to a": ["up to", "It's up to the committee to decide when to publish the results."], "essential-phrases-05.tsv|have second thoughts": ["second thoughts", "“I said I would help, but I'm having second thoughts about it.”"], "essential-phrases-05.tsv|go through with": ["went through with", "They went through with the plan despite doubts."], "essential-phrases-05.tsv|back down": ["back down", "Neither side was willing to back down."], "essential-phrases-05.tsv|put off": ["put off", "They put off the meeting because two members were absent."], "essential-phrases-05.tsv|leave a out": ["out", "He left the final instruction out when he passed the message on."], "essential-phrases-05.tsv|stand by": ["stood by", "He stood by his colleague even when others criticized her decision."], "essential-phrases-05.tsv|come across": ["came across", "I came across an old letter in the attic."], "essential-phrases-05.tsv|put up with": ["put up with", "We cannot put up with the noise any longer."], "essential-phrases-05.tsv|live up to": ["lived up to", "The results lived up to our expectations."], "essential-phrases-05.tsv|hold back": ["held back", "He held back a comment when he saw her expression."], "essential-phrases-05.tsv|get over": ["get over", "It took him months to get over the disappointment."], "essential-phrases-05.tsv|let a down": ["down", "She stayed to finish the work because she did not want to let her team down."], "essential-phrases-05.tsv|give way to": ["gave way to", "Her initial unease gave way to relief when she saw the empty hall."]};
+const meaningGroups={"essential-phrases-01.tsv|provided that":{"source":"〜という条件で／ただし〜なら","values":["〜という条件で／ただし〜なら"],"examples":["The archive will lend the photographs provided that they are returned by Friday."],"tiers":["S"]},"essential-phrases-01.tsv|only if":{"source":"〜の場合に限り（…する）","values":["〜の場合に限り（…する）"],"examples":["The records can be shared only if all identifying details are deleted."],"tiers":["S"]},"essential-phrases-01.tsv|unless":{"source":"〜でない限り／〜しなければ","values":["〜でない限り／〜しなければ"],"examples":["The soil will dry out unless it rains."],"tiers":["S"]},"essential-phrases-01.tsv|as long as":{"source":"〜である限り／〜という条件で","values":["〜である限り／〜という条件で","〜している間ずっと","長さ・期間が〜にも及ぶ"],"examples":["You can borrow as many books as you like as long as you return them on time.","as long as I live","The wait can be as long as a year."],"tiers":["S","S","A"]},"essential-phrases-01.tsv|regardless of":{"source":"〜に関係なく／〜にかかわらず","values":["〜に関係なく／〜にかかわらず"],"examples":["The fee is the same regardless of when you book."],"tiers":["S"]},"essential-phrases-01.tsv|whether or not":{"source":"〜かどうか／〜であろうとなかろうと","values":["〜かどうか","〜であろうとなかろうと"],"examples":["ask whether or not …","whether or not you agree, …"],"tiers":["S","A"]},"essential-phrases-01.tsv|in the absence of":{"source":"〜がない場合には／〜がなければ","values":["〜がない場合には","人の不在中に"],"examples":["in the absence of evidence","in the absence of the director"],"tiers":["S","A"]},"essential-phrases-01.tsv|subject to approval":{"source":"承認を条件として／承認を得られれば","values":["承認を条件として／承認を得られれば"],"examples":["The funds will be released subject to approval by the board."],"tiers":["S"]},"essential-phrases-01.tsv|given that":{"source":"〜という事情を考えると","values":["〜という事情を考えると"],"examples":["Given that the sample was small, we should interpret the results carefully."],"tiers":["S"]},"essential-phrases-01.tsv|even if":{"source":"たとえ〜だとしても","values":["たとえ〜だとしても"],"examples":["Even if the first test fails, we will keep working."],"tiers":["S"]},"essential-phrases-01.tsv|not necessarily":{"source":"必ずしも〜とは限らない","values":["必ずしも〜とは限らない"],"examples":["A more detailed report is not necessarily a clearer one."],"tiers":["S"]},"essential-phrases-01.tsv|not both":{"source":"両方とも〜というわけではない","values":["両方とも〜というわけではない"],"examples":["We can fund either proposal, but not both."],"tiers":["S"]},"essential-phrases-01.tsv|not all":{"source":"すべてが〜というわけではない","values":["すべてが〜というわけではない"],"examples":["Not all of the shops stayed open after the festival ended."],"tiers":["S"]},"essential-phrases-01.tsv|not until":{"source":"〜になって初めて／〜まで…しない","values":["〜になって初めて／〜まで…しない"],"examples":["We did not discover the mistake until the second review."],"tiers":["S"]},"essential-phrases-01.tsv|no longer":{"source":"もはや〜しない／もう〜ではない","values":["もはや〜しない／もう〜ではない"],"examples":["The old entrance is no longer in use."],"tiers":["S"]},"essential-phrases-01.tsv|to some extent":{"source":"ある程度まで／部分的には","values":["ある程度まで／部分的には"],"examples":["The model explains the result to some extent."],"tiers":["S"]},"essential-phrases-01.tsv|tend to do":{"source":"〜する傾向がある／〜しがちだ","values":["〜する傾向がある／〜しがちだ","人などの世話をする・対処する（tend to＋名詞）"],"examples":["People tend to notice changes.","tend to a patient"],"tiers":["S","A"]},"essential-phrases-01.tsv|be likely to do":{"source":"〜する可能性が高い／〜しそうだ","values":["〜する可能性が高い／〜しそうだ"],"examples":["Roads are likely to be icy after midnight."],"tiers":["S"]},"essential-phrases-01.tsv|strong enough to do":{"source":"〜するのに十分強い／確かな","values":["〜するのに十分強い／確かな"],"examples":["The evidence was not strong enough to justify a final decision."],"tiers":["S"]},"essential-phrases-01.tsv|at most":{"source":"多くとも／最大で","values":["多くとも／最大で"],"examples":["The repairs will take three days at most."],"tiers":["S"]},"essential-phrases-02.tsv|consistent with":{"source":"〜と矛盾しない／〜と一致する","values":["〜と矛盾しない／〜と一致する"],"examples":["The timing of the outage is consistent with both accounts."],"tiers":["S"]},"essential-phrases-02.tsv|be associated with":{"source":"〜と関連がある／〜と結びついている","values":["〜と関連がある／〜と結びついている"],"examples":["Longer commutes were associated with lower satisfaction in the survey."],"tiers":["S"]},"essential-phrases-02.tsv|fail to do":{"source":"〜し損なう／〜できない・〜しない","values":["〜し損なう／〜できない・〜しない"],"examples":["The first inspection failed to detect the fault."],"tiers":["S"]},"essential-phrases-02.tsv|rule out":{"source":"（可能性・原因など）を除外する","values":["（可能性・原因など）を除外する"],"examples":["We cannot rule out a measurement error."],"tiers":["S"]},"essential-phrases-02.tsv|there is no evidence that":{"source":"〜という証拠はない","values":["〜という証拠はない"],"examples":["There is no evidence that the new route reduced travel times."],"tiers":["S"]},"essential-phrases-02.tsv|cast doubt on":{"source":"〜に疑いを投げかける","values":["〜に疑いを投げかける"],"examples":["The findings cast doubt on the theory."],"tiers":["S"]},"essential-phrases-02.tsv|lend support to":{"source":"〜を裏づける／〜を支持する材料になる","values":["〜を裏づける／〜を支持する材料になる"],"examples":["The additional data lend support to the proposed explanation."],"tiers":["S"]},"essential-phrases-02.tsv|shed light on":{"source":"〜を明らかにする／〜の理解を助ける","values":["〜を明らかにする／〜の理解を助ける"],"examples":["The discovery sheds light on early migration."],"tiers":["S"]},"essential-phrases-02.tsv|distinguish a from b":{"source":"AとBを見分ける／区別する","values":["AとBを見分ける／区別する"],"examples":["The available data cannot distinguish one explanation from the other."],"tiers":["S"]},"essential-phrases-02.tsv|attribute a to b":{"source":"AをBに起因すると考える／Aの原因をBに求める","values":["AをBに起因すると考える／Aの原因をBに求める"],"examples":["The team attributed the delay to a faulty sensor."],"tiers":["S"]},"essential-phrases-02.tsv|this led a to do":{"source":"このことがきっかけでAは〜した","values":["このことがきっかけでAは〜した"],"examples":["The shop received more orders but could not deliver them on time. This led the owner to change suppliers."],"tiers":["S"]},"essential-phrases-02.tsv|result in / result from":{"source":"〜という結果をもたらす／〜に起因する","values":["result in ＝ 結果をもたらす","result from ＝ 〜に起因する"],"examples":["rain results in flooding","flooding results from rain"],"tiers":["S","S"]},"essential-phrases-02.tsv|due to":{"source":"〜が原因で／〜のために","values":["〜が原因で／〜のために","〜する予定である（due to do）"],"examples":["a delay due to snow","The train is due to arrive at noon."],"tiers":["S","A"]},"essential-phrases-02.tsv|be responsible for":{"source":"〜の責任を負う／〜の原因である","values":["責任を負う","原因である"],"examples":["be responsible for a team","be responsible for the damage"],"tiers":["S","A"]},"essential-phrases-02.tsv|in response to":{"source":"〜に応じて／〜を受けて","values":["〜に応じて／〜を受けて","〜への返答として"],"examples":["in response to rising costs","in response to a question"],"tiers":["S","A"]},"essential-phrases-02.tsv|bring about":{"source":"（変化など）を引き起こす","values":["（変化など）を引き起こす"],"examples":["The reform brought about lasting change."],"tiers":["S"]},"essential-phrases-02.tsv|follow from":{"source":"〜から論理的に導かれる／〜の結果として生じる","values":["〜から論理的に導かれる／〜の結果として生じる"],"examples":["That conclusion does not follow from the evidence."],"tiers":["S"]},"essential-phrases-02.tsv|by doing":{"source":"〜することで／〜という方法で","values":["〜することで／〜という方法で"],"examples":["The centre addressed the long queues by changing its appointment system."],"tiers":["S"]},"essential-phrases-02.tsv|fall short of":{"source":"（基準・期待など）に届かない","values":["（基準・期待など）に届かない"],"examples":["The results fell short of expectations."],"tiers":["S"]},"essential-phrases-02.tsv|allow for":{"source":"〜を見込む／〜を考慮に入れる","values":["〜を見込む／〜を考慮に入れる","可能にする・余地を与える"],"examples":["Allow for delays when planning the journey.","The plan allows for future growth."],"tiers":["S","A"]},"essential-phrases-03.tsv|refer to":{"source":"〜を指す／〜に言及する／〜を参照する","values":["指す","言及する","参照する","〜を…と呼ぶ","人を専門家に紹介する"],"examples":["What does this pronoun refer to?","refer to a recent event","refer to a dictionary","refer to the process as adaptation","refer a patient to a specialist"],"tiers":["S","A","A","A","A"]},"essential-phrases-03.tsv|do so":{"source":"そうする／前に述べた動作をする","values":["そうする／前に述べた動作をする"],"examples":["The instructions asked visitors to sign in. Few did so on the first day."],"tiers":["S"]},"essential-phrases-03.tsv|so does a":{"source":"Aもそうだ／Aも同じことをする","values":["Aもそうだ／Aも同じことをする"],"examples":["One map shows old routes, and so does the other."],"tiers":["S"]},"essential-phrases-03.tsv|the former / the latter":{"source":"（直前に挙げた二つのうち）前者／後者","values":["the former ＝ 前者","the latter ＝ 後者"],"examples":["the former","the latter"],"tiers":["S","A"]},"essential-phrases-03.tsv|such a result":{"source":"そのような結果","values":["そのような結果"],"examples":["The lights were dimmed to save energy, yet demand for electricity rose. Such a result surprised the engineers."],"tiers":["S"]},"essential-phrases-03.tsv|the same is true of":{"source":"同じことが〜にも当てはまる","values":["同じことが〜にも当てはまる"],"examples":["Email worked for regular users. The same was true of text messages."],"tiers":["S"]},"essential-phrases-03.tsv|rather than":{"source":"〜ではなく／〜するよりも","values":["〜ではなく／〜するよりも"],"examples":["The firm shifted the costs to suppliers rather than absorbing them itself."],"tiers":["S"]},"essential-phrases-03.tsv|despite / although":{"source":"〜にもかかわらず（despite＋名詞句、although＋節）","values":["〜にもかかわらず（despite＋名詞句、although＋節）"],"examples":["Despite the rain, we left on time, although some roads were closed."],"tiers":["S"]},"essential-phrases-03.tsv|not so much a as b":{"source":"AというよりむしろB","values":["AというよりむしろB"],"examples":["It was not so much a failure as a warning."],"tiers":["S"]},"essential-phrases-03.tsv|far from doing":{"source":"〜するどころか","values":["〜するどころか","決して〜でない"],"examples":["Far from solving the problem, it made matters worse.","far from perfect"],"tiers":["S","A"]},"essential-phrases-03.tsv|even so":{"source":"それでも／そうだとしても","values":["それでも／そうだとしても"],"examples":["The path was longer than expected. Even so, we chose it because it was safer."],"tiers":["S"]},"essential-phrases-03.tsv|at first glance":{"source":"一見すると","values":["一見すると"],"examples":["At first glance the methods look identical, yet they use different assumptions."],"tiers":["S"]},"essential-phrases-03.tsv|in other respects":{"source":"ほかの点では","values":["ほかの点では"],"examples":["The two plans cost the same, but in other respects they differ considerably."],"tiers":["S"]},"essential-phrases-03.tsv|otherwise":{"source":"そうでなければ／別の点では","values":["そうでなければ","別の点では","別の方法で・違う内容を"],"examples":["Hurry. Otherwise, we will be late.","otherwise healthy","The facts suggest otherwise."],"tiers":["S","A","A"]},"essential-phrases-03.tsv|in that":{"source":"〜という点で／〜なので","values":["〜という点で／〜なので"],"examples":["The two plans differ in that only one requires a permit."],"tiers":["S"]},"essential-phrases-03.tsv|what matters is":{"source":"重要なのは〜ということだ","values":["重要なのは〜ということだ"],"examples":["The map looks old, but what matters is whether it still gives accurate directions."],"tiers":["S"]},"essential-phrases-03.tsv|in light of":{"source":"〜を踏まえて／〜を考慮して","values":["〜を踏まえて／〜を考慮して"],"examples":["The rules were revised in light of new evidence."],"tiers":["S"]},"essential-phrases-03.tsv|as a consequence":{"source":"その結果として","values":["その結果として"],"examples":["The bridge was closed. As a consequence, buses took a longer route."],"tiers":["S"]},"essential-phrases-03.tsv|as a whole":{"source":"全体として","values":["全体として"],"examples":["The policy benefited the region as a whole."],"tiers":["S"]},"essential-phrases-03.tsv|the extent to which":{"source":"〜の程度／どの程度〜か","values":["〜の程度／どの程度〜か"],"examples":["We examined the extent to which weather affected travel times."],"tiers":["S"]},"essential-phrases-04.tsv|shift a to b":{"source":"AをBへ移す／（費用・負担など）をBに転嫁する","values":["AをBへ移す","費用・負担などをBに転嫁する"],"examples":["shift attention to B","shift costs to B"],"tiers":["S","A"]},"essential-phrases-04.tsv|remove a from b":{"source":"BからAを取り除く／削除する","values":["BからAを取り除く／削除する"],"examples":["Names must be removed from the file before it is shared."],"tiers":["S"]},"essential-phrases-04.tsv|retain / replace":{"source":"保持する・残す／取り替える・置き換える","values":["retain ＝ 保持する・残す","replace ＝ 取り替える・置き換える","元の位置に戻す（replace）"],"examples":["retain information","replace a part","replace the lid"],"tiers":["S","A","A"]},"essential-phrases-04.tsv|transfer a from b to c":{"source":"AをBからCへ移す","values":["AをBからCへ移す"],"examples":["The new rule transferred responsibility from suppliers to retailers."],"tiers":["S"]},"essential-phrases-04.tsv|pass a on to b":{"source":"AをBに回す／（費用など）をBに転嫁する","values":["AをBに回す","費用などをBに転嫁する","病気などをうつす"],"examples":["pass a message on to B","pass costs on to B","pass a cold on to a friend"],"tiers":["S","A","A"]},"essential-phrases-04.tsv|substitute a for b":{"source":"Bの代わりにAを使う","values":["Bの代わりにAを使う"],"examples":["You can substitute water for milk in this recipe."],"tiers":["S"]},"essential-phrases-04.tsv|provide a with b":{"source":"AにBを提供する／与える","values":["AにBを提供する／与える"],"examples":["The school provided students with maps of the area."],"tiers":["S"]},"essential-phrases-04.tsv|mistake a for b":{"source":"AをBと取り違える","values":["AをBだと思い違いする"],"examples":["I mistook the warning light for a reflection from the window."],"tiers":["S"]},"essential-phrases-04.tsv|expose a to b":{"source":"AをBにさらす／AがBに触れる機会を与える","values":["AをBにさらす","AがBに触れる機会を与える"],"examples":["expose A to danger","expose A to new ideas"],"tiers":["S","A"]},"essential-phrases-04.tsv|require a to do":{"source":"Aに〜することを要求する／義務づける","values":["Aに〜することを要求する／義務づける"],"examples":["The rules require visitors to show identification."],"tiers":["S"]},"essential-phrases-04.tsv|draw a distinction":{"source":"区別する／違いを明確にする","values":["区別する／違いを明確にする"],"examples":["The report draws a distinction between cost and price."],"tiers":["S"]},"essential-phrases-04.tsv|keep a constant":{"source":"Aを一定に保つ","values":["Aを一定に保つ"],"examples":["We kept the room temperature constant during all three trials."],"tiers":["S"]},"essential-phrases-04.tsv|draw on":{"source":"（知識・経験など）を活用する","values":["知識・経験などを活用する","時間が経つ","身につける・引っ張って着る"],"examples":["draw on experience","as the evening drew on","draw on a pair of gloves"],"tiers":["S","A","C"]},"essential-phrases-04.tsv|take on":{"source":"（責任など）を引き受ける／（性質など）を帯びる","values":["責任などを引き受ける","性質などを帯びる","雇う","対戦する・立ち向かう"],"examples":["take on a new responsibility","take on a new meaning","take on more staff","take on a rival"],"tiers":["S","A","A","A"]},"essential-phrases-04.tsv|set aside":{"source":"（時間・お金など）を取っておく／〜を脇に置く","values":["時間・お金などを取っておく","脇に置く","判決などを取り消す"],"examples":["set aside time","set aside differences","set aside a ruling"],"tiers":["S","A","C"]},"essential-phrases-04.tsv|make up for":{"source":"〜を埋め合わせる","values":["〜を埋め合わせる"],"examples":["No apology can make up for the loss."],"tiers":["S"]},"essential-phrases-04.tsv|come up with":{"source":"（案・解決策など）を思いつく","values":["（案・解決策など）を思いつく","必要なものを用意する"],"examples":["Can you come up with a better explanation?","come up with the money"],"tiers":["S","A"]},"essential-phrases-04.tsv|reduce / eliminate":{"source":"減らす／取り除く・なくす","values":["reduce ＝ 減らす","eliminate ＝ 取り除く・なくす"],"examples":["reduce waste","eliminate waste"],"tiers":["S","A"]},"essential-phrases-04.tsv|at the expense of":{"source":"〜を犠牲にして","values":["〜を犠牲にして","〜の費用負担で"],"examples":["They pursued growth at the expense of the environment.","at the expense of the state"],"tiers":["S","A"]},"essential-phrases-04.tsv|rely on":{"source":"〜に頼る／〜を当てにする","values":["〜に頼る／〜を当てにする"],"examples":["The team relied on records from three separate offices."],"tiers":["S"]},"essential-phrases-05.tsv|make out":{"source":"〜を何とか見分ける／聞き取る","values":["何とか見分ける","何とか聞き取る","理解する・真意を読み取る","〜だと見せかける","書類などを作成する"],"examples":["make out a shape in the fog","make out a voice","make out what she meant","make it out to be easy","make out a check"],"tiers":["S","A","A","A","C"]},"essential-phrases-05.tsv|bring up":{"source":"（話題など）を持ち出す／（子ども）を育てる","values":["話題などを持ち出す","子どもを育てる","吐き戻す"],"examples":["bring up an issue","bring up a child","bring up food"],"tiers":["S","A","C"]},"essential-phrases-05.tsv|get across":{"source":"（考え・意味など）を伝える／理解してもらう","values":["（考え・意味など）を伝える／理解してもらう","向こう側へ渡る"],"examples":["The chart gets the main point across quickly.","get across the river"],"tiers":["S","S"]},"essential-phrases-05.tsv|brush off":{"source":"軽くあしらう／（批判など）を取り合わない","values":["軽くあしらう／（批判など）を取り合わない","払い落とす"],"examples":["He brushed off my concerns about the schedule.","brush off the dust"],"tiers":["S","S"]},"essential-phrases-05.tsv|play along":{"source":"話に合わせる／事情を察して付き合う","values":["話に合わせる／事情を察して付き合う"],"examples":["“I knew the story wasn't true, but I played along so he would keep talking.”"],"tiers":["S"]},"essential-phrases-05.tsv|go along with":{"source":"〜に賛成する／〜に従う・話を合わせる","values":["賛成する","従う・話を合わせる"],"examples":["go along with a proposal","go along with the joke"],"tiers":["S","A"]},"essential-phrases-05.tsv|be up to a":{"source":"A次第である／Aに任されている","values":["A次第である／Aに任されている","〜をする力がある","何かを企んでいる","〜まで・最大〜（数量の前）"],"examples":["It's up to the committee to decide when to publish the results.","be up to the task","What are they up to?","up to ten people"],"tiers":["S","A","A","A"]},"essential-phrases-05.tsv|have second thoughts":{"source":"考え直す／決めたことに迷いが出る","values":["考え直す／決めたことに迷いが出る"],"examples":["“I said I would help, but I'm having second thoughts about it.”"],"tiers":["S"]},"essential-phrases-05.tsv|go through with":{"source":"（決めたこと）を最後までやり遂げる","values":["（決めたこと）を最後までやり遂げる"],"examples":["They went through with the plan despite doubts."],"tiers":["S"]},"essential-phrases-05.tsv|back down":{"source":"主張を引っ込める／譲歩する","values":["主張を引っ込める／譲歩する"],"examples":["Neither side was willing to back down."],"tiers":["S"]},"essential-phrases-05.tsv|put off":{"source":"〜を延期する／〜の気をそぐ","values":["延期する","気をそぐ・嫌にさせる","集中を乱す","人を待たせる・はぐらかす"],"examples":["put off the meeting","put someone off the idea","The noise put me off.","put him off with an excuse"],"tiers":["S","A","A","A"]},"essential-phrases-05.tsv|leave a out":{"source":"Aを除く／Aを省く／Aを仲間外れにする","values":["Aを除く・省く","Aを仲間外れにする"],"examples":["leave out a detail","leave a child out of a game"],"tiers":["S","A"]},"essential-phrases-05.tsv|stand by":{"source":"（人・約束など）を支える・守る／待機する・傍観する","values":["人を支える","待機する","傍観する","主張・約束を守る"],"examples":["stand by a friend","stand by for orders","stand by and do nothing","stand by a promise"],"tiers":["S","A","A","A"]},"essential-phrases-05.tsv|come across":{"source":"〜に偶然出会う／〜を偶然見つける","values":["〜に偶然出会う／〜を偶然見つける","〜という印象を与える","考えが伝わる"],"examples":["come across an old letter","come across as confident","Her message came across clearly."],"tiers":["S","A","A"]},"essential-phrases-05.tsv|put up with":{"source":"〜を我慢する","values":["〜を我慢する"],"examples":["We cannot put up with the noise any longer."],"tiers":["S"]},"essential-phrases-05.tsv|live up to":{"source":"（期待・評判など）に応える","values":["（期待・評判など）に応える"],"examples":["The results lived up to our expectations."],"tiers":["S"]},"essential-phrases-05.tsv|hold back":{"source":"抑える・こらえる／（情報など）を出さずにおく／後ずさる","values":["抑える・こらえる","情報などを出さずにおく","ためらって前に出ない・後ろに下がる","進歩・成長を妨げる","前進を阻む・食い止める"],"examples":["hold back tears","hold back information","The crowd held back as the car approached.","hold back economic growth","hold back the water"],"tiers":["S","A","A","A","A"]},"essential-phrases-05.tsv|get over":{"source":"〜を乗り越える／（病気・ショックなど）から立ち直る","values":["乗り越える","病気・ショックなどから立ち直る"],"examples":["get over a difficulty","get over a cold"],"tiers":["S","A"]},"essential-phrases-05.tsv|let a down":{"source":"Aをがっかりさせる／Aの期待を裏切る","values":["Aをがっかりさせる／Aの期待を裏切る","ゆっくり下ろす"],"examples":["I promised not to let her down.","let the rope down slowly"],"tiers":["S","S"]},"essential-phrases-05.tsv|give way to":{"source":"〜に取って代わられる／〜に道を譲る","values":["取って代わられる","通行を譲る","感情に負ける","支えきれずに崩れる（give way）"],"examples":["winter gives way to spring","give way to pedestrians","give way to despair","The bridge gave way."],"tiers":["S","S","A","A"]},"essential-words-01.tsv|assume":{"source":"〜と仮定する／（役割・責任など）を引き受ける","values":["〜と仮定する","役割・責任を引き受ける","ある形・性質を帯びる","ふりをする・装う"],"examples":["assume that the cost is fixed","assume responsibility","assume a new form","assume an air of surprise"],"tiers":["S","S","A","A"]},"essential-words-01.tsv|hypothesis":{"source":"仮説","values":["仮説"],"examples":["The researchers designed an experiment to test their hypothesis."],"tiers":["B"]},"essential-words-01.tsv|premise":{"source":"（推論の）前提","values":["（推論の）前提","建物・敷地（複数形）"],"examples":["The conclusion rests on a false premise.","on school premises"],"tiers":["S","A"]},"essential-words-01.tsv|imply":{"source":"〜を暗に示す／（論理的に）〜を意味する","values":["暗に示す","論理的に意味する・含意する"],"examples":["imply criticism","A implies B"],"tiers":["S","A"]},"essential-words-01.tsv|infer":{"source":"（証拠から）〜を推測する／推論する","values":["（証拠から）〜を推測する／推論する"],"examples":["We inferred from the marks that the box had been moved."],"tiers":["S"]},"essential-words-01.tsv|indicate":{"source":"〜を示す／示唆する","values":["〜を示す／示唆する","指し示す・表示する","意向を伝える"],"examples":["The readings indicate a leak, but we need another test.","indicate the exit","indicate a preference"],"tiers":["S","A","A"]},"essential-words-01.tsv|suggest":{"source":"示唆する／提案する","values":["示唆する","提案する","連想させる"],"examples":["suggest a link","suggest a plan","The melody suggests spring."],"tiers":["S","A","A"]},"essential-words-01.tsv|claim":{"source":"主張する／主張・請求","values":["主張する・主張","請求する・請求","人命を奪う","権利・資格","引き取る・受け取る"],"examples":["claim that …","an insurance claim","The flood claimed ten lives.","a claim to the throne","claim your luggage"],"tiers":["S","A","A","A","A"]},"essential-words-01.tsv|assert":{"source":"〜を断言する／強く主張する","values":["〜を断言する／強く主張する","権利を主張する・行使する","自分の意見をはっきり言う"],"examples":["She asserted that the rule was unfair.","assert one's rights","assert oneself"],"tiers":["S","A","A"]},"essential-words-01.tsv|acknowledge":{"source":"（事実・問題など）を認める","values":["（事実・問題など）を認める","感謝を表す","受領を知らせる","会釈などで気づいたことを示す"],"examples":["acknowledge a mistake","acknowledge their support","acknowledge receipt","acknowledge her with a nod"],"tiers":["S","A","A","A"]},"essential-words-01.tsv|concede":{"source":"（しぶしぶ）認める／譲歩する","values":["しぶしぶ認める","譲歩する","敗北を認める"],"examples":["concede a point","concede ground in negotiations","concede defeat"],"tiers":["S","A","A"]},"essential-words-01.tsv|qualify":{"source":"（主張など）に条件やただし書きを付ける／資格を得る","values":["主張に条件・ただし書きを付ける","資格を得る","人に資格を与える","語を修飾する"],"examples":["qualify a statement","qualify for the finals","qualify her to teach","An adverb can qualify an adjective."],"tiers":["S","A","A","B"]},"essential-words-01.tsv|challenge":{"source":"異議を唱える／課題","values":["異議を唱える","課題","能力を試す・難題を突き付ける","挑戦する・勝負を挑む"],"examples":["challenge a view","face a challenge","challenge students to think","challenge him to a race"],"tiers":["S","A","S","A"]},"essential-words-01.tsv|refute":{"source":"〜を論駁する／誤りだと証明する","values":["〜を論駁する／誤りだと証明する"],"examples":["The experiment refuted the original hypothesis."],"tiers":["S"]},"essential-words-01.tsv|evidence":{"source":"証拠／根拠","values":["証拠／根拠","証明する・裏付ける（動詞）"],"examples":["The team found no evidence of a leak.","as evidenced by the data"],"tiers":["S","A"]},"essential-words-01.tsv|substantiate":{"source":"（主張など）を証拠で裏づける","values":["（主張など）を証拠で裏づける"],"examples":["The survey did not substantiate the claim that the policy reduced costs."],"tiers":["S"]},"essential-words-01.tsv|assess":{"source":"〜の程度・質などを評価する","values":["〜の程度・質などを評価する","金額や価値を査定する"],"examples":["The study assessed the impact of noise on sleep.","assess the damage"],"tiers":["S","A"]},"essential-words-01.tsv|valid":{"source":"妥当な／有効な","values":["議論などが妥当な","切符などが有効な"],"examples":["a valid argument","a valid ticket"],"tiers":["S","A"]},"essential-words-01.tsv|plausible":{"source":"もっともらしい／妥当と思われる","values":["もっともらしい／妥当と思われる"],"examples":["He offered a plausible explanation for the change."],"tiers":["S"]},"essential-words-01.tsv|tentative":{"source":"暫定的な／確定していない","values":["暫定的な／確定していない","ためらいがちな"],"examples":["These conclusions are still tentative.","a tentative smile"],"tiers":["S","A"]},"essential-words-02.tsv|address":{"source":"（問題に）対処する／（聴衆に）話しかける","values":["問題に対処する","聴衆に話しかける","住所・宛先","演説・挨拶","質問・発言などを向ける","記憶装置の番地","宛名を書く"],"examples":["address a problem","address an audience","an email address","a graduation address","address a question to the audience","a memory address","address an envelope"],"tiers":["S","S","S","A","A","B","A"]},"essential-words-02.tsv|shift":{"source":"移す／変化する／交代勤務","values":["移す","変化する","交代勤務","変化・転換（名詞）","責任を転嫁する","ずれ・移動量"],"examples":["shift the focus","opinions shift","work the night shift","a shift in attitudes","shift the blame onto others","a frequency shift"],"tiers":["S","S","A","S","A","B"]},"essential-words-02.tsv|remove":{"source":"取り除く／削除する","values":["取り除く／削除する","脱ぐ・外す","解任する","隔たっている"],"examples":["Before sharing the photos, the editor removed location data from them.","remove your shoes","remove him from office","far removed from reality"],"tiers":["S","A","A","A"]},"essential-words-02.tsv|replace":{"source":"取り替える／〜に取って代わる","values":["取り替える","〜に取って代わる","元の位置に戻す"],"examples":["replace a battery","machines replace workers","replace the book on the shelf"],"tiers":["S","A","A"]},"essential-words-02.tsv|retain":{"source":"〜を保持する／維持する","values":["〜を保持する／維持する","記憶にとどめる","専門家を雇っておく"],"examples":["This material retains heat for longer than glass.","retain new information","retain a lawyer"],"tiers":["S","A","C"]},"essential-words-02.tsv|require":{"source":"要求する／必要とする","values":["要求する","必要とする"],"examples":["require students to register","require attention"],"tiers":["S","A"]},"essential-words-02.tsv|meet":{"source":"〜に会う／（基準・必要・期限など）を満たす","values":["人に会う","基準・期限などを満たす","集まる・会合を開く","直面する・遭う","接する・合流する","費用を負担する"],"examples":["meet a friend","meet a deadline","The committee meets monthly.","meet with resistance","where two rivers meet","meet the cost"],"tiers":["S","A","S","A","A","A"]},"essential-words-02.tsv|distinguish":{"source":"〜を区別する／見分ける","values":["〜を区別する／見分ける","特徴づける・違いを生む","抜きん出る"],"examples":["distinguish fact from opinion","What distinguishes humans from other animals?","distinguish oneself in science"],"tiers":["S","A","A"]},"essential-words-02.tsv|bear":{"source":"〜に耐える／（重みなど）を支える・負う","values":["耐える","重みなどを支える・責任を負う","クマ","子を産む","印や特徴を持つ","心に留める","関係する・影響する","方向を取る","実を結ぶ・成果を生む"],"examples":["bear the pain","bear the weight / bear the cost","a polar bear","bear a child","bear a resemblance to his father","bear in mind that …","bear on the question","bear left at the fork","Their efforts bore fruit."],"tiers":["S","S","S","A","A","A","A","C","A"]},"essential-words-02.tsv|treat":{"source":"〜を扱う・見なす／〜を治療する／おごる","values":["扱う・見なす","治療する","おごる","楽しみ・ごほうび","処理を施す","題材を扱う"],"examples":["treat A as B","treat a patient","treat a friend to lunch","a special treat","treat wastewater","The article treats the problem in detail."],"tiers":["S","S","A","S","B","A"]},"essential-words-02.tsv|subject":{"source":"主題・科目／〜を…にさらす","values":["主題","科目","〜を…にさらす","主語","被験者・研究対象","影響を受けやすい・変更されうる","〜の対象となる・〜に従う","臣民・国民","〜を条件とする"],"examples":["the subject of the debate","a school subject","subject A to pressure","the subject of a sentence","research subjects","subject to change","subject to the law","a British subject","subject to approval"],"tiers":["S","S","A","S","B","A","A","C","A"]},"essential-words-02.tsv|issue":{"source":"問題・論点／（命令・文書など）を出す","values":["問題・論点","命令・文書などを出す","雑誌などの号","流れ出る・発する","異議を唱える","争点となっている","発行物を配布する・支給する"],"examples":["a social issue","issue a warning","the latest issue","Smoke issued from the vent.","take issue with a claim","at issue","issue students with ID cards"],"tiers":["S","S","A","A","A","A","A"]},"essential-words-02.tsv|reserve":{"source":"〜を予約する・取っておく／備蓄","values":["予約する","取っておく","備蓄","遠慮・控えめな態度","保護区","予備の・控えの","判断を保留する"],"examples":["reserve a seat","reserve time for study","oil reserves","speak with reserve","a nature reserve","reserve players","reserve judgment"],"tiers":["S","A","A","A","A","A","A"]},"essential-words-02.tsv|present":{"source":"示す・提示する／その場にいる・現在の／贈り物","values":["示す・提示する","その場にいる","現在の","贈り物","現在（名詞）","課題などをもたらす","贈呈する","姿を現す・生じる"],"examples":["present evidence","be present at a meeting","the present situation","a birthday present","at present","present a serious risk","present her with a prize","when an opportunity presents itself"],"tiers":["S","S","S","S","S","A","A","A"]},"essential-words-02.tsv|run":{"source":"走る・流れる／（組織など）を運営する／（機器・試験など）を動かす・行う","values":["走る","流れる","組織などを運営する","機器を動かす・試験などを行う","運行する・通っている","続く・及ぶ","立候補する","危険を冒す","尽きる・使い果たす","長い目で見て","偶然出会う・直面する","作動する","一続きの期間・連続（名詞）","残り少なくなる"],"examples":["run a race","water runs downhill","run a company","run an experiment / run a machine","Buses run every hour.","The exhibition runs until May.","run for office","run the risk of failure","run out of time","in the long run","run into difficulties","The engine runs smoothly.","a run of good luck","Supplies are running low."],"tiers":["S","S","S","A","S","A","A","A","A","A","A","B","A","A"]},"essential-words-02.tsv|account":{"source":"説明・記述／口座","values":["説明・記述","口座","割合を占める","説明する・原因となる","考慮に入れる","〜のために・〜が原因で","決して〜ない","取引先・顧客","説明責任を問う"],"examples":["an account of the event","a bank account","account for a third of sales","account for the difference","take costs into account","on account of the rain","on no account should you …","manage a major account","hold someone to account"],"tiers":["S","A","S","A","A","A","A","C","A"]},"essential-words-02.tsv|mean":{"source":"意味する／〜するつもりでいる／平均","values":["意味する","〜するつもりでいる","平均・平均値","意地悪な","けちな","必然的に伴う","〜することになっている・想定される","平均の（形容詞）","手段・方法（名詞 means）","重要な意味を持つ"],"examples":["What does this word mean?","I meant to call you.","the arithmetic mean","be mean to a friend","be mean with money","Success means working hard.","be meant to last","mean temperature","a means of transport","Your support means a lot to me."],"tiers":["S","S","B","S","A","A","A","B","A","A"]},"essential-words-02.tsv|resolve":{"source":"（問題など）を解決する／〜しようと決意する","values":["問題を解決する","〜しようと決意する","決意（名詞）","成分に分解する","細部を識別する"],"examples":["resolve a dispute","resolve to try again","strengthen one's resolve","resolve a force into components","resolve two nearby stars"],"tiers":["S","A","A","B","B"]},"essential-words-02.tsv|draw":{"source":"引く／（結論など）を導く／（注意など）を引く","values":["引く","結論を導く","注意を引く","絵・図を描く","人を引き寄せる","取り出す・引き出す","近づく","引き分け","比較する","経験などを生かす","境界を設ける"],"examples":["draw the curtains","draw a conclusion","draw attention","draw a diagram","draw a crowd","draw water from a well","as evening draws near","a draw","draw a comparison","draw on experience","draw a line between fact and opinion"],"tiers":["S","S","A","S","A","A","A","A","A","A","A"]},"essential-words-02.tsv|reflect":{"source":"反映する／反射する／よく考える","values":["反映する","反射する","よく考える","光や音が反射する","評価・印象につながる"],"examples":["reflect a trend","reflect light","reflect on the past","Light reflects off water.","reflect well on the school"],"tiers":["S","A","A","A","A"]},"essential-words-03.tsv|attribute":{"source":"〜の原因を…に求める（attribute A to B でAをBのせい・おかげと考える）","values":["原因を〜に帰する","属性・特質（名詞）","作品などを人のものとする"],"examples":["attribute the delay to fog","a distinctive attribute","a painting attributed to Monet"],"tiers":["S","S","A"]},"essential-words-03.tsv|relate":{"source":"関連づける／関係する／語る","values":["関連づける・関係する","語る","共感する・自分に引きつけて理解する"],"examples":["relate A to B","relate a story","relate to the main character"],"tiers":["S","A","A"]},"essential-words-03.tsv|correlate":{"source":"相関する／〜を関連づける","values":["相関する","関連づける"],"examples":["A correlates with B","correlate the two observations"],"tiers":["B","B"]},"essential-words-03.tsv|affect":{"source":"〜に影響を与える","values":["〜に影響を与える","心を動かす","感情・情動（心理学の名詞）","装う"],"examples":["Noise can affect performance even when we barely notice it.","deeply affected by the news","positive affect","affect an air of confidence"],"tiers":["S","A","B","C"]},"essential-words-03.tsv|influence":{"source":"影響を及ぼす／影響","values":["影響を与える","影響・影響力","影響を与える人・もの"],"examples":["influence a decision","the influence of the media","a major influence on her"],"tiers":["S","S","A"]},"essential-words-03.tsv|determine":{"source":"決定する／突き止める","values":["決定する","突き止める","固く決意している"],"examples":["determine the outcome","determine the cause","be determined to succeed"],"tiers":["S","S","S"]},"essential-words-03.tsv|arise":{"source":"生じる／（問題・疑問などが）起こる","values":["生じる・起こる","〜に起因する","立ち上がる"],"examples":["a problem arises","arise from a misunderstanding","arise from a chair"],"tiers":["S","A","C"]},"essential-words-03.tsv|enable":{"source":"〜を可能にする／Aが〜できるようにする","values":["〜を可能にする／Aが〜できるようにする","機能を有効にする"],"examples":["enable students to learn independently","enable notifications"],"tiers":["S","B"]},"essential-words-03.tsv|inhibit":{"source":"〜を抑制する／妨げる","values":["〜を抑制する／妨げる","人を萎縮させる"],"examples":["inhibit growth","Fear inhibited her from speaking."],"tiers":["B","A"]},"essential-words-03.tsv|facilitate":{"source":"〜を容易にする／促進する","values":["〜を容易にする／促進する"],"examples":["The shared database facilitates collaboration between labs."],"tiers":["B"]},"essential-words-03.tsv|worsen":{"source":"悪化する／〜を悪化させる","values":["悪化する／〜を悪化させる"],"examples":["The shortage worsened when the main supplier closed."],"tiers":["S"]},"essential-words-03.tsv|undermine":{"source":"（信頼・権威など）を徐々に弱める","values":["（信頼・権威など）を徐々に弱める","土台を侵食する"],"examples":["Repeated errors undermined public trust.","Floods undermined the foundations."],"tiers":["S","C"]},"essential-words-03.tsv|strengthen":{"source":"〜を強める／強くなる","values":["〜を強める／強くなる"],"examples":["The new findings strengthened the case for a longer trial."],"tiers":["S"]},"essential-words-03.tsv|offset":{"source":"（費用・悪影響など）を相殺する／埋め合わせる","values":["（費用・悪影響など）を相殺する／埋め合わせる","ずれ・差（名詞）"],"examples":["The energy savings offset the cost of the new equipment.","a time offset"],"tiers":["B","B"]},"essential-words-03.tsv|adverse":{"source":"不利な／悪い","values":["不利な／悪い"],"examples":["The team monitored the policy for adverse effects."],"tiers":["S"]},"essential-words-03.tsv|allocate":{"source":"（資源・時間など）を割り当てる","values":["（資源・時間など）を割り当てる"],"examples":["The university allocated more funds to basic research."],"tiers":["B"]},"essential-words-03.tsv|implement":{"source":"（計画・政策など）を実行する／導入する","values":["（計画・政策など）を実行する／導入する","道具・器具（名詞）"],"examples":["The city implemented a new recycling policy.","farming implements"],"tiers":["S","A"]},"essential-words-03.tsv|enforce":{"source":"（法律など）を施行する／守らせる","values":["法律などを執行する・守らせる"],"examples":["enforce the law"],"tiers":["S"]},"essential-words-03.tsv|impose":{"source":"（税・規制など）を課す／押しつける","values":["税・規制などを課す","押しつける","人の好意につけこむ"],"examples":["impose a tax","impose a view on others","impose on a friend"],"tiers":["S","A","A"]},"essential-words-03.tsv|incentive":{"source":"動機づけとなるもの／奨励策","values":["動機づけとなるもの／奨励策"],"examples":["The city offers incentives to reduce waste."],"tiers":["S"]},"essential-words-04.tsv|sample":{"source":"標本・試料／〜を抽出して調べる","values":["標本・試料","抽出して調べる","試しに味わう・体験する"],"examples":["a blood sample","sample the water","sample local food"],"tiers":["S","A","S"]},"essential-words-04.tsv|population":{"source":"母集団／人口","values":["統計の母集団","人口","生物の個体群・個体数"],"examples":["a sample from a population","the population of Japan","a population of insects"],"tiers":["B","S","B"]},"essential-words-04.tsv|representative":{"source":"代表的な／代表者","values":["代表的な","代表者","〜をよく表す"],"examples":["a representative case","a union representative","representative of the whole group"],"tiers":["S","A","A"]},"essential-words-04.tsv|baseline":{"source":"（比較のための）基準値・基準状態","values":["（比較のための）基準値・基準状態"],"examples":["The initial reading served as a baseline."],"tiers":["B"]},"essential-words-04.tsv|variable":{"source":"変数／変わりやすい","values":["変数","変わりやすい"],"examples":["an independent variable","variable weather"],"tiers":["B","S"]},"essential-words-04.tsv|vary":{"source":"変わる・異なる／〜を変える","values":["変わる・異なる","〜を変える"],"examples":["prices vary","vary the temperature"],"tiers":["S","B"]},"essential-words-04.tsv|limit":{"source":"制限・上限／〜を制限する","values":["制限・上限","〜を制限する","極限"],"examples":["a speed limit","limit access","the limit of a sequence"],"tiers":["S","A","B"]},"essential-words-04.tsv|measure":{"source":"〜を測る／尺度・対策","values":["測る","尺度・指標","対策","程度・一定量","寸法が〜ある","音楽の小節","基準に達する（measure up to）"],"examples":["measure the distance","a measure of progress","take measures","a measure of comfort","The room measures five meters across.","the first measure","measure up to expectations"],"tiers":["S","B","A","A","A","C","A"]},"essential-words-04.tsv|bias":{"source":"偏り／先入観","values":["偏り","先入観","判断を偏らせる"],"examples":["sampling bias","personal bias","bias the results"],"tiers":["S","A","A"]},"essential-words-04.tsv|significant":{"source":"重要な／統計的に有意な","values":["重要な","統計的に有意な","意味ありげな","かなりの量・程度の"],"examples":["a significant role","a statistically significant difference","a significant look","a significant increase"],"tiers":["S","B","A","A"]},"essential-words-04.tsv|substantial":{"source":"かなりの／大幅な","values":["かなりの／大幅な","実質的な・中身のある","財産のある・裕福な"],"examples":["The change led to a substantial reduction in waste.","substantial evidence","a person of substantial means"],"tiers":["S","A","A"]},"essential-words-04.tsv|approximate":{"source":"おおよその／〜に近い","values":["おおよその","〜に近い","近似値を求める"],"examples":["an approximate value","approximate the true value","approximate the solution numerically"],"tiers":["S","A","B"]},"essential-words-04.tsv|detect":{"source":"（見えにくいもの・異常など）を検出する／感知する","values":["（見えにくいもの・異常など）を検出する／感知する","感覚でかすかに気づく"],"examples":["detect a weak signal","detect a trace of irony"],"tiers":["B","A"]},"essential-words-04.tsv|reliable":{"source":"信頼できる／安定して使える","values":["信頼できる・頼りになる","測定などの結果が安定している"],"examples":["a reliable source","a reliable measurement"],"tiers":["S","B"]},"essential-words-04.tsv|preliminary":{"source":"予備的な／本格実施に先立つ","values":["予備的な／本格実施に先立つ","予備段階・予選（名詞）"],"examples":["Preliminary results suggest that the method works.","the preliminaries"],"tiers":["B","A"]},"essential-words-04.tsv|replicate":{"source":"（実験・結果など）を再現する／〜を複製する","values":["実験・結果などを再現する","複製する","自己複製する"],"examples":["replicate the findings","replicate DNA","DNA replicates"],"tiers":["B","A","B"]},"essential-words-04.tsv|verify":{"source":"〜が正しいことを確認する","values":["〜が正しいことを確認する"],"examples":["verify the prediction"],"tiers":["B"]},"essential-words-04.tsv|yield":{"source":"（結果・利益など）を生み出す／収量・産出量","values":["結果・利益を生み出す","収量・産出量","圧力に屈する・譲歩する","通行を譲る","力を受けて永久変形し始める（降伏する）","利回り","収率（化学）"],"examples":["yield results","crop yield","yield to pressure","yield to pedestrians","The material begins to yield.","bond yields","a reaction yield of 80 percent"],"tiers":["S","B","A","A","B","B","B"]},"essential-words-04.tsv|generalize":{"source":"一般化する／ある結論をより広い範囲に当てはめる","values":["一般化する／ある結論をより広い範囲に当てはめる","一部から全体を決めつける"],"examples":["generalize the result to all adults","generalize about a whole generation"],"tiers":["B","A"]},"essential-words-04.tsv|assumption":{"source":"仮定／前提","values":["仮定／前提","役職・責任を引き受けること"],"examples":["The calculation rests on the assumption that demand will not change.","the assumption of office"],"tiers":["B","A"]},"essential-words-05.tsv|notice":{"source":"〜に気づく／通知・掲示","values":["気づく","通知・掲示","予告・事前の知らせ","注目・注意","退職や契約終了の通告"],"examples":["notice a change","read a notice","at short notice","take notice of a change","give two weeks’ notice"],"tiers":["S","S","A","A","A"]},"essential-words-05.tsv|recognize":{"source":"（見聞きして）〜と分かる／（事実など）を認める","values":["見聞きして分かる","事実などを認める","正式に承認する","功績を評価する"],"examples":["recognize a face","recognize the need","recognize a new government","recognize her achievements"],"tiers":["S","A","A","A"]},"essential-words-05.tsv|aware":{"source":"〜に気づいている／〜を承知している","values":["〜に気づいている／〜を承知している"],"examples":["I was not aware that the shop had already closed."],"tiers":["S"]},"essential-words-05.tsv|suppose":{"source":"〜だと思う／〜と仮定する","values":["〜だと思う","〜と仮定する","〜することになっている","〜と考えられている"],"examples":["I suppose so.","Suppose that …","be supposed to arrive at six","The book is supposed to be rare."],"tiers":["S","A","S","A"]},"essential-words-05.tsv|suspect":{"source":"〜ではないかと思う・疑う／容疑者","values":["〜ではないかと思う・疑う","容疑者","信用できない・疑わしい（形容詞）"],"examples":["suspect a mistake","a suspect","suspect data"],"tiers":["S","A","A"]},"essential-words-05.tsv|overlook":{"source":"〜を見落とす／（場所を）見渡す","values":["見落とす","場所を見渡す","大目に見る"],"examples":["overlook an error","overlook the sea","overlook a minor fault"],"tiers":["S","A","A"]},"essential-words-05.tsv|regard":{"source":"〜を…と見なす／考慮・関心","values":["〜を…と見なす","考慮・関心","〜に関して","尊敬・高い評価","よろしくという挨拶（複数形）","じっと見る"],"examples":["regard A as B","show regard for others","with regard to health","hold her in high regard","give him my regards","She regarded him in silence."],"tiers":["S","A","A","A","C","C"]},"essential-words-05.tsv|apparent":{"source":"見かけ上の／明らかな","values":["見かけ上の","明らかな"],"examples":["an apparent contradiction","become apparent"],"tiers":["S","A"]},"essential-words-05.tsv|expect":{"source":"〜と予想する／〜を当然と思う・期待する","values":["予想する","当然と思う・期待する","出産を控えている"],"examples":["expect rain","expect help from others","expect a baby"],"tiers":["S","A","A"]},"essential-words-05.tsv|hesitate":{"source":"ためらう／ためらってすぐには〜しない","values":["ためらう・ちゅうちょする","気兼ねする・遠慮する"],"examples":["Mina hesitated before handing him the letter.","Please do not hesitate to contact me."],"tiers":["S","A"]},"essential-words-05.tsv|relief":{"source":"安堵／苦痛や負担の軽減","values":["安堵","苦痛や負担の軽減","救援・援助","地形の起伏","浮き彫り","違いなどを際立たせる"],"examples":["a sigh of relief","pain relief","disaster relief","the relief of the land","a marble relief","bring the contrast into sharp relief"],"tiers":["S","A","A","B","C","A"]},"essential-words-05.tsv|regret":{"source":"〜を後悔する／残念に思う、後悔","values":["後悔する・後悔（名詞）","残念ながらこれから〜する"],"examples":["regret saying it","We regret to inform you …"],"tiers":["S","A"]},"essential-words-05.tsv|uneasy":{"source":"不安な／落ち着かない","values":["不安な／落ち着かない","不安定でぎくしゃくした"],"examples":["The sudden silence made her uneasy.","an uneasy peace"],"tiers":["S","A"]},"essential-words-05.tsv|disappointed":{"source":"がっかりした／期待外れに感じた","values":["がっかりした／期待外れに感じた"],"examples":["He was disappointed by her reply, though he tried not to show it."],"tiers":["S"]},"essential-words-05.tsv|doubt":{"source":"疑う／疑い","values":["疑い・疑問","〜ではないと思う","疑いの余地なく"],"examples":["raise doubts about the evidence","I doubt that he will agree.","beyond doubt"],"tiers":["S","A","A"]},"essential-words-05.tsv|intend":{"source":"〜するつもりでいる／〜を意図する","values":["〜するつもりでいる／〜を意図する","人や目的のために用意する"],"examples":["He intended to apologize, but in the end he said nothing.","be intended for children"],"tiers":["S","A"]},"essential-words-05.tsv|deliberate":{"source":"意図的な／慎重な、よく考える","values":["意図的な","慎重に考えた（形容詞）","熟考する・審議する（動詞）"],"examples":["a deliberate act","a deliberate decision","deliberate over a decision"],"tiers":["S","A","A"]},"essential-words-05.tsv|willing":{"source":"進んで〜する／〜する気がある","values":["進んで〜する／〜する気がある"],"examples":["She was willing to wait, but no one asked her to."],"tiers":["S"]},"essential-words-05.tsv|admit":{"source":"（事実・非など）を認める／入場・入学などを認める","values":["事実や非を認める","入場・入学などを許す","光や空気を通す","余地がある"],"examples":["admit a mistake","admit students","admit light","admit of several interpretations"],"tiers":["S","S","A","C"]},"essential-words-05.tsv|assure":{"source":"〜に確約する／安心させる","values":["確約する","安心させる","確実にする"],"examples":["assure someone that …","assure a worried child","assure access to education"],"tiers":["S","A","A"]},"exam26-k.tsv|perception":{"source":"知覚・認識","values":["知覚・認識","物事の捉え方・見方"],"examples":["Lighting can change our perception of color.","public perception of risk"],"tiers":["S","A"]},"exam26-k.tsv|acute":{"source":"鋭敏な","values":["鋭敏な","深刻な・切迫した","急性の","鋭角の","感情・痛みが激しい"],"examples":["acute hearing","an acute shortage of food","acute illness","an acute angle","acute embarrassment"],"tiers":["S","S","B","B","A"]},"exam26-k.tsv|distinguish":{"source":"〜を見分ける","values":["〜を見分ける","特徴づける・違いを生む","抜きん出る"],"examples":["distinguish fact from opinion","What distinguishes humans from other animals?","distinguish oneself in science"],"tiers":["S","A","A"]},"exam26-k.tsv|airborne":{"source":"空気中を漂う","values":["空中を漂う・空気で運ばれる","離陸して空中にある"],"examples":["airborne particles","The plane became airborne."],"tiers":["S","S"]},"exam26-k.tsv|barrier":{"source":"障壁","values":["柵・仕切り","妨げ・壁"],"examples":["a safety barrier","a language barrier"],"tiers":["S","S"]},"exam26-k.tsv|composition":{"source":"構成・組成","values":["構成・組成","作文・文章を書くこと","作曲・楽曲","絵や写真の構図"],"examples":["the chemical composition of air","write a composition","a piano composition","the composition of a photograph"],"tiers":["B","S","A","A"]},"exam26-k.tsv|orientation":{"source":"向き・方向","values":["向き・方向","志向・方向性","新入生などへの説明会","方向感覚"],"examples":["The signal depends on the orientation of the antenna.","a practical orientation","student orientation","lose one's sense of orientation"],"tiers":["S","A","S","B"]},"exam26-k.tsv|volatile":{"source":"揮発しやすい","values":["揮発しやすい","変動が激しい・不安定な","感情が急変しやすい"],"examples":["a volatile liquid","volatile prices","a volatile temper"],"tiers":["B","S","A"]},"exam26-k.tsv|detect":{"source":"〜を検出する","values":["〜を検出する","感覚でかすかに気づく"],"examples":["detect a weak signal","detect a trace of irony"],"tiers":["B","A"]},"exam26-k.tsv|dominant":{"source":"支配的な","values":["支配的な・優勢な","顕性の（遺伝学）"],"examples":["the dominant view","a dominant allele"],"tiers":["S","B"]},"exam26-k.tsv|subtlety":{"source":"微妙なニュアンス","values":["微妙なニュアンス","巧妙さ・繊細さ"],"examples":["The translation loses some of the subtlety of the original.","the subtlety of the argument"],"tiers":["S","A"]},"exam26-k.tsv|estimate":{"source":"〜を推定する","values":["推定する・見積もる","推定値・概算（名詞）","費用の見積もり"],"examples":["estimate the distance","a rough estimate","a repair estimate"],"tiers":["S","S","A"]},"exam26-k.tsv|idleness":{"source":"何もせずにいること","values":["何もせずにいること","機械などが稼働していないこと"],"examples":["A little idleness can lead to a new idea.","months of factory idleness"],"tiers":["S","A"]},"exam26-k.tsv|notion":{"source":"考え・概念","values":["考え・概念","思いつき・ふとした考え"],"examples":["the notion of freedom","take a notion to travel"],"tiers":["S","A"]},"exam26-k.tsv|departure":{"source":"逸脱・転換","values":["逸脱・転換","出発・出発時刻","退職・辞任"],"examples":["a departure from tradition","a delayed departure","her departure from the company"],"tiers":["A","S","A"]},"exam26-k.tsv|absence":{"source":"欠如・不在","values":["不在・欠席","欠如・存在しないこと"],"examples":["absence from school","the absence of evidence"],"tiers":["S","S"]},"exam26-k.tsv|compulsion":{"source":"強い衝動・強制","values":["強い衝動","強制"],"examples":["a compulsion to check","under compulsion"],"tiers":["S","A"]},"exam26-k.tsv|commitment":{"source":"責任を伴う約束","values":["責任を伴う約束","献身・熱意","予定・義務","時間・資源を投じること"],"examples":["make a commitment","commitment to research","family commitments","a commitment of funds"],"tiers":["S","A","S","A"]},"exam26-k.tsv|momentary":{"source":"ほんの一瞬の","values":["ほんの一瞬の"],"examples":["A momentary pause broke the rhythm."],"tiers":["S"]},"exam26-k.tsv|irrational":{"source":"理にかなわない","values":["理にかなわない","無理数の・無理数"],"examples":["His fear seemed irrational to me.","an irrational number such as √2"],"tiers":["S","B"]},"exam26-k.tsv|construe":{"source":"〜と解釈する","values":["〜と解釈する","文法構造を分析して読む"],"examples":["Some readers may construe the remark as a joke.","construe a sentence"],"tiers":["S","A"]},"exam26-k.tsv|prejudice":{"source":"偏見","values":["偏見","先入観を抱かせる","不利益を与える"],"examples":["Personal prejudice can distort judgment.","prejudice the jury against him","prejudice one's chances"],"tiers":["S","A","A"]},"exam26-k.tsv|glimpse":{"source":"ちらりと見ること","values":["ちらりと見ること","ちらりと見る（動詞）","一端を垣間見る機会"],"examples":["I caught a glimpse of the sea between the trees.","glimpse a face","a glimpse into the past"],"tiers":["S","S","A"]},"exam26-k.tsv|prestige":{"source":"威信・名声","values":["威信・名声"],"examples":["The award added to the prestige of the university."],"tiers":["S"]},"exam26-t.tsv|resentment":{"source":"恨み・憤り","values":["恨み・憤り"],"examples":["The unfair decision caused lasting resentment."],"tiers":["S"]},"exam26-t.tsv|fuss":{"source":"大騒ぎ","values":["大騒ぎ","騒ぎ立てる・やきもきする","過度に世話を焼く"],"examples":["Why make such a fuss over a small error?","fuss over small details","make a fuss of the child"],"tiers":["S","A","A"]},"exam26-t.tsv|grip":{"source":"強い支配力","values":["強い支配力","しっかり握る","握る力・握り方","理解・把握","心を捉える","路面などを捉える力"],"examples":["in the grip of fear","grip the handle","a firm grip","get a grip on the problem","The story gripped me.","tyres with good grip"],"tiers":["A","S","S","A","A","B"]},"exam26-t.tsv|akin to":{"source":"〜に似ている","values":["〜に似ている"],"examples":["Her reaction was akin to surprise."],"tiers":["S"]},"exam26-t.tsv|revelation":{"source":"新事実の発覚","values":["新事実の発覚","意外な発見・目からうろこの体験","神のお告げ・啓示"],"examples":["The revelation that the map was fake shocked us.","The visit was a revelation.","divine revelation"],"tiers":["S","A","C"]},"exam26-t.tsv|suspicion":{"source":"疑い","values":["疑念・容疑","薄々そうだと感じること","ほんの少し"],"examples":["under suspicion of theft","a suspicion that he knew","a suspicion of a smile"],"tiers":["S","A","C"]},"exam26-t.tsv|unmask":{"source":"〜の正体を暴く","values":["〜の正体を暴く","覆面を外す"],"examples":["The investigation helped unmask the impostor.","unmask the stranger"],"tiers":["S","S"]},"exam26-t.tsv|excessive":{"source":"過度の","values":["過度の"],"examples":["The delay led to excessive costs."],"tiers":["S"]},"exam26-t.tsv|ignorance":{"source":"無知・知識の欠如","values":["無知・知識の欠如"],"examples":["The error arose from ignorance of the rules."],"tiers":["S"]},"exam26-t.tsv|understatement":{"source":"控えめな表現","values":["控えめな表現","実際より控えめな見積もり"],"examples":["Calling the storm a breeze was an understatement.","an understatement of costs"],"tiers":["S","A"]},"exam26-t.tsv|paradox":{"source":"逆説","values":["逆説"],"examples":["It is a paradox that more choices can make us less free."],"tiers":["S"]},"exam26-t.tsv|infectious":{"source":"人に伝わりやすい","values":["人に伝わりやすい","感染性の・伝染する"],"examples":["Her enthusiasm was infectious.","an infectious disease"],"tiers":["S","S"]},"exam26-t.tsv|stain":{"source":"染み・汚れ","values":["染み・汚れ","染みをつける","名誉を汚す・汚点","顕微鏡観察用に染色する"],"examples":["The coffee left a dark stain on my shirt.","stain a shirt","a stain on his reputation","stain the cells"],"tiers":["S","S","A","B"]},"exam26-t.tsv|leak":{"source":"漏れる","values":["漏れる","漏れ・漏れ口（名詞）","秘密が漏れる・情報を漏らす"],"examples":["Water began to leak through the roof.","a gas leak","leak a report to the press"],"tiers":["S","S","A"]},"exam26-t.tsv|buckle":{"source":"ゆがむ・たわむ","values":["ゆがむ・たわむ","バックル・留め金","ベルトを締める","膝ががくっと折れる","圧力に屈する"],"examples":["Metal rails can buckle in the heat.","a belt buckle","buckle up","Her knees buckled.","buckle under pressure"],"tiers":["S","S","S","A","A"]},"exam26-t.tsv|wipe":{"source":"〜を拭く","values":["〜を拭く","消去する","全滅させる・一掃する"],"examples":["Please wipe your shoes on the mat.","wipe data from a drive","wipe out a species"],"tiers":["S","A","A"]},"exam26-t.tsv|pry":{"source":"詮索する","values":["詮索する","こじ開ける"],"examples":["pry into private matters","pry open a lid"],"tiers":["S","A"]},"exam26-t.tsv|sympathy":{"source":"お悔やみ・同情","values":["お悔やみ","同情・共感","賛同・支持"],"examples":["express sympathy for a loss","feel sympathy for someone","have sympathy for an idea"],"tiers":["A","S","A"]},"exam26-t.tsv|stack":{"source":"積み重ねた山","values":["積み重ねた山","積み重ねる","不利に偏っている","後入れ先出しのデータ構造"],"examples":["A stack of notebooks lay on the desk.","stack the boxes","The odds are stacked against us.","a stack of function calls"],"tiers":["S","S","A","B"]},"exam26-t.tsv|smooth out":{"source":"〜のしわを伸ばす","values":["〜のしわを伸ばす","問題を解消する","変動をならす"],"examples":["She tried to smooth out the sheet by hand.","smooth out difficulties","smooth out fluctuations"],"tiers":["S","A","B"]},"exam26-t.tsv|stare":{"source":"じっと見つめる","values":["じっと見つめる","凝視・じっと見る視線"],"examples":["He continued to stare at the empty chair.","a blank stare"],"tiers":["S","S"]},"exam26-t.tsv|water down":{"source":"〜を薄める","values":["〜を薄める","内容や効力を弱める"],"examples":["We had to water down the juice for the children.","water down a proposal"],"tiers":["S","A"]},"exam26-t.tsv|scrub":{"source":"〜をごしごしこする","values":["〜をごしごしこする","予定を取りやめる"],"examples":["He used a stiff brush to scrub the floor.","scrub the launch"],"tiers":["S","C"]},"exam26-t.tsv|foam":{"source":"泡のかたまり","values":["泡のかたまり","泡立つ","発泡素材"],"examples":["White foam formed on the waves.","The waves foamed.","foam insulation"],"tiers":["S","S","B"]},"exam26-w.tsv|mitigate":{"source":"〜を和らげる","values":["〜を和らげる"],"examples":["Trees can mitigate the effects of extreme heat."],"tiers":["S"]},"exam26-w.tsv|adverse":{"source":"好ましくない","values":["好ましくない"],"examples":["The drug had no adverse effects on sleep."],"tiers":["S"]},"exam26-w.tsv|yield":{"source":"収穫量","values":["収穫量・産出量","結果・利益を生み出す","圧力に屈する・譲歩する","通行を譲る","力を受けて永久変形し始める（降伏する）","利回り","収率（化学）"],"examples":["crop yield","yield results","yield to pressure","yield to pedestrians","The material begins to yield.","bond yields","a reaction yield of 80 percent"],"tiers":["B","S","A","A","B","B","B"]},"exam26-w.tsv|enhance":{"source":"〜を高める","values":["〜を高める"],"examples":["Regular practice can enhance your ability to focus."],"tiers":["B"]},"exam26-w.tsv|optimal":{"source":"最適な","values":["最適な"],"examples":["We tested several designs to find the optimal shape."],"tiers":["B"]},"exam26-w.tsv|settlement":{"source":"集落・居住地","values":["集落・居住地","紛争の解決・和解","移住・定住","支払い・決済","地盤の沈下","和解金・示談金"],"examples":["a coastal settlement","reach a settlement","human settlement","settlement of a debt","ground settlement","receive a large settlement"],"tiers":["S","S","A","A","B","C"]},"exam26-w.tsv|nutritious":{"source":"栄養価の高い","values":["栄養価の高い"],"examples":["Beans are a cheap and nutritious source of protein."],"tiers":["B"]},"exam26-w.tsv|density":{"source":"密度","values":["単位体積あたりの質量","人口などの密集度"],"examples":["the density of water","population density"],"tiers":["B","S"]},"exam26-w.tsv|owing to":{"source":"〜が原因で","values":["〜が原因で"],"examples":["The flight was delayed owing to thick fog."],"tiers":["S"]},"exam26-w.tsv|conventional":{"source":"従来の","values":["従来型の・一般的な","慣例で決まる"],"examples":["conventional methods","conventional symbols"],"tiers":["S","A"]},"exam26-w.tsv|cultivation":{"source":"栽培","values":["栽培","能力や人間関係の育成"],"examples":["Rice cultivation requires careful water management.","the cultivation of curiosity"],"tiers":["B","A"]},"exam26-w.tsv|arable":{"source":"耕作に適した","values":["耕作に適した"],"examples":["Only a small part of the island is arable land."],"tiers":["B"]},"exam26-w.tsv|legislation":{"source":"法律・法令","values":["法律・法令","法律を作る行為・立法"],"examples":["pass new legislation","the process of legislation"],"tiers":["S","A"]},"exam26-w.tsv|hinder":{"source":"〜を妨げる","values":["〜を妨げる"],"examples":["Heavy snow may hinder rescue efforts."],"tiers":["S"]},"exam26-w.tsv|implementation":{"source":"実施・実行","values":["実施・実行","仕様・手法の実装"],"examples":["the implementation of a policy","a software implementation"],"tiers":["S","B"]},"exam26-w.tsv|self-sufficiency":{"source":"自給自足","values":["自給自足"],"examples":["The village aims for self-sufficiency in energy."],"tiers":["B"]},"exam26-w.tsv|residential":{"source":"住宅用の","values":["住宅用の","宿泊を伴う・寄宿制の"],"examples":["The factory moved away from a residential area.","a residential course"],"tiers":["S","A"]},"exam26-w.tsv|distinctive":{"source":"特徴的な","values":["特徴的な"],"examples":["Each bird has a distinctive call."],"tiers":["S"]},"exam26-w.tsv|initiation":{"source":"開始・着手","values":["開始・着手","入会・入門の儀式"],"examples":["Funding is needed before the initiation of the study.","an initiation ceremony"],"tiers":["B","A"]},"exam26-w.tsv|eradicate":{"source":"〜を根絶する","values":["〜を根絶する"],"examples":["The campaign aims to eradicate the disease."],"tiers":["B"]},"exam26-w.tsv|intensify":{"source":"〜を激しくする","values":["〜を激しくする"],"examples":["A shortage of water could intensify the conflict."],"tiers":["B"]},"exam26-w.tsv|comprise":{"source":"〜から成る","values":["〜から成る","部分が全体を構成する"],"examples":["The committee will comprise six scientists.","Five chapters comprise the book."],"tiers":["S","A"]},"exam26-w.tsv|edible":{"source":"食べられる","values":["食べられる"],"examples":["The leaves are edible, but the seeds are not."],"tiers":["B"]},"exam26-w.tsv|burden":{"source":"負担","values":["負担","負担をかける（動詞）","立証する責任"],"examples":["Free textbooks ease the financial burden on families.","burden families with debt","the burden of proof"],"tiers":["S","A","A"]}};
+const tierNames={S:"基本",A:"重要",B:"理工・学術",C:"発展"};
+function senses(b,c){
+ const g=meaningGroups[keyFor(b,c.id)];
+ if(g?.source===c.meaning)return g.values.map((value,i)=>({value,example:g.examples[i],tier:g.tiers[i]}));
+ return [{value:c.meaning,example:c.example,tier:"S"}];
+}
+function senseText(b,c){
+ return senses(b,c).map(s=>s.value+" "+s.example).join(" ");
+}
+function tag(tier){
+ return element("span",tier+" "+tierNames[tier],"tier tag"+tier);
+}
+function notesFor(b,c){
+ const details=element("details","","lex");
+ const list=senses(b,c);
+ if(list.length<2){details.hidden=true;return details}
+ details.append(element("summary","意味・用法を見比べる（"+list.length+"）"));
+ for(const s of list){
+  const row=element("div","","definition");
+  row.append(tag(s.tier),element("strong",s.value),element("div",s.example,"phrase"));
+  if(memory(b,c.id).missing?.includes(s.value))row.append(element("small","要復習","wrongMark"));
+  details.append(row);
+ }
+ return details;
+}
+function focusItems(items,level){
+ const result=[];
+ for(const q of items){
+  const m=memory(q,q.id);
+  senses(q,findCard(q)).forEach((s,index)=>{
+   if(level==="miss"?!m.missing?.includes(s.value):level!==s.tier)return;
+   const stat=m.results?.[s.value];
+   const rank=m.missing?.includes(s.value)||stat?.last===false?0:stat?.last===true?3:1;
+   result.push({...q,focus:index,rank});
+  });
+ }
+ return result;
+}
+function activeSenses(q){
+ const list=senses(q,findCard(q));
+ return q.focus==null?list:[list[q.focus]];
+}
+function saveSenses(q,m,ok){
+ m.results||={};
+ const missing=new Set(m.missing||[]);
+ activeSenses(q).forEach(({value},i)=>{
+  const success=q.checked?!!q.checked[i]:ok;
+  const old=Object.hasOwn(m.results,value)?m.results[value]:{};
+  Object.defineProperty(m.results,value,{enumerable:true,writable:true,configurable:true,value:{
+   total:(old.total||0)+1,right:(old.right||0)+Number(success),last:success,day:todayKey()
+  }});
+  if(success)missing.delete(value);else missing.add(value);
+ });
+ const all=senses(q,findCard(q));
+ m.missing=all.map(s=>s.value).filter(v=>missing.has(v));
+ m.recalled=all.every(s=>m.results[s.value]?.last===true)?true:m.missing.length?false:null;
+}
+function drawCoverage(panel,all){
+ const section=element("div","","coverage");
+ section.append(element("h3","意味別の習得状況"),element("p","直近の自己採点で言えた意味の数。各行から未確認・苦手を優先して最大10問を出題します。","hint"));
+ for(const [code,label] of Object.entries(tierNames)){
+  const items=focusItems(all,code);
+  const known=items.filter(q=>q.rank===3).length;
+  const btn=action("",()=>startTest(planned(items,10),"recall"),"coverageBtn");
+  btn.append(tag(code),element("span",known+" / "+items.length+"　›"));
+  btn.disabled=!items.length;
+  section.append(btn);
+ }
+ panel.append(section);
+}
+
+const formats = {choice:"四択", recall:"頭で訳す", written:"書いて訳す"};
+const descriptions = {
+ choice:"英語と例文を見て、日本語の意味を選びます。",
+ recall:"英語を見て意味を思い出してから、自己採点します。",
+ written:"日本語で意味を書き、解答例と見比べて自己採点します。"
+};
 const prefix=bookKey({file:"decks.tsv"})+":v2:";
 function readData(k){try{return JSON.parse(localStorage.getItem(prefix+k))}catch{return null}}
 function storeData(k,v){
  try{localStorage.setItem(prefix+k,JSON.stringify(v))}
  catch{$("message").hidden=false;$("message").textContent="保存できません。設定からバックアップを保存してください。"}
 }
-let db=readData("study")||{cards:{},daily:{},target:10,rate:.9},resume=readData("round"),format="choice";
+let db=readData("study")||{cards:{},daily:{},target:10,rate:.9},resume=readData("round"),format=readData("directionMode");
+if(!Object.hasOwn(formats,format))format="recall";
+if(!validSessionData(resume))resume=null;
+function validSessionData(value){return value?.version===4 && Array.isArray(value.round)}
 const keyFor=(b,id)=>b.file+"|"+id;
 const memory=(b,id)=>db.cards[keyFor(b,id)]||{};
 const todayKey=()=>dayKey(new Date());
@@ -1066,9 +1191,11 @@ function schedule(b,id,mark){
  }
  db.cards[keyFor(b,id)]=m;storeData("study",db);
 }
-function gapFor(q){
- const g=gaps[keyFor(q,q.id)];
- return g&&g[1]===findCard(q)?.example?g[0]:null;
+function validSession(session){
+ return session?.version===4 && session.round?.length && session.round.every(q=>findCard(q)&&Object.hasOwn(formats,q.mode));
+}
+function unconfirmed(m){
+ return m.choice?.right>0 && m.recalled!==true;
 }
 function candidates(scope=$("scope").value,pool=$("pool").value,type=format){
  const out=[];
@@ -1078,13 +1205,13 @@ function candidates(scope=$("scope").value,pool=$("pool").value,type=format){
   const marks=readProgress(b);
   for(const {id} of b.cards){
    const m=memory(b,id),mark=marks[id]||"new";
-   const rank=mark==="again"?0:mark==="new"?2:!m.due||m.due<=todayKey()?1:3;
+   const rank=mark==="again"||m.missing?.length?0:mark==="new"?2:!m.due||m.due<=todayKey()?1:3;
    const q={file:b.file,id,mark,rank};
-   if(pool==="due"&&rank>1||pool==="star"&&!m.star||["again","new"].includes(pool)&&mark!==pool||type==="fill"&&!gapFor(q))continue;
+   if(pool==="many"&&meanings(q).length<2||pool==="missing"&&!(m.missing?.length&&meanings(q).length>1)||pool==="due"&&rank>1||pool==="star"&&!m.star||["again","new"].includes(pool)&&mark!==pool||pool==="pending"&&!unconfirmed(m))continue;
    out.push(q);
   }
  }
- return out;
+ return type!=="choice"&&type!=="daily"&&$("level").value?focusItems(out,$("level").value):out;
 }
 function planned(list,n,priority=true){
  const items=shuffleList(list),seen=new Set();
@@ -1092,10 +1219,12 @@ function planned(list,n,priority=true){
  return items.sort((a,b)=>(priority?a.rank-b.rank:0)||a.repeat-b.repeat).slice(0,n);
 }
 function refreshHome(){
+ $("levelWrap").hidden=format==="choice";
  const n=candidates().length;
- $("qcount").textContent=n+" 枚";$("begin").disabled=!n;
- $("qstatus").textContent=n?{choice:"例文を読んで意味を選ぼう。",fill:"和訳を手がかりに例文の語形で入力。",mix:"四択と穴埋めを交互に出題。"}[format]:"対象がありません。条件を変えてください。";
- for(const id of ["choice","fill","mix"])$(id).setAttribute("aria-pressed",id===format);
+ $("qcount").textContent=n+(format!=="choice"&&$("level").value?" 語義":" 枚");$("begin").disabled=!n;
+ $("qstatus").textContent=n?descriptions[format]:"対象がありません。条件を変えてください。";
+ if(n&&format!=="choice"&&$("level").value)$("qstatus").textContent="英語の用例を見て、この文脈での日本語の意味を1つ答えます。";
+ for(const id of Object.keys(formats))$(id).setAttribute("aria-pressed",id===format);
  const days={};
  for(const b of books)for(const [d,v] of Object.entries(readHistory(b).days))days[d]=(days[d]||0)+v;
  const count=days[todayKey()]||0;
@@ -1106,9 +1235,24 @@ function refreshHome(){
  $("due").textContent="今日の復習　"+candidates("","due","daily").length+" 枚";
  const size=count<db.target?db.target-count:db.target;
  $("daily").textContent=(count>=db.target?"もう":"")+size+"問解く";
- $("daily").onclick=()=>startTest(planned(candidates("","","daily"),size),"daily");
+ $("daily").onclick=()=>{
+  const pool=candidates("","","daily");
+  const cards=planned(pool,size);
+  const set=cards.map(q=>{
+   const list=senses(q,findCard(q));
+   const m=memory(q,q.id);
+   const options=list.map((s,focus)=>{
+    const status=m.results?.[s.value];
+    const score=m.missing?.includes(s.value)?0:status?.last?10:1+"SABC".indexOf(s.tier);
+    return {score,focus,day:status?.day||""};
+   });
+   const best=shuffleList(options).sort((a,b)=>a.score-b.score||a.day.localeCompare(b.day))[0];
+   return {...q,focus:best.focus};
+  });
+  startTest(set,"daily");
+ };
  const bar=$("resumeBar");bar.replaceChildren();
- bar.hidden=!(resume?.round?.length&&resume.i<resume.round.length&&resume.round.every(q=>findCard(q)&&(!q.gap||gapFor(q)===q.gap)));
+ bar.hidden=!(validSession(resume)&&resume.i<resume.round.length);
  if(!bar.hidden)bar.append(element("strong","中断中　"+resume.round.filter(q=>q.pick!=null).length+"/"+resume.round.length+"問"),action("続きから",()=>{
   quiz=resume;activeBook=undefined;setView("exam");rememberNavigation();drawQuiz();
  },"primary"));
@@ -1116,13 +1260,13 @@ function refreshHome(){
 function report(){
  const panel=element("section","","panel stats");
  panel.append(element("h3","直近7日間のテスト"));
- for(const mode of ["choice","fill"]){
+ for(const mode of Object.keys(formats)){
   let total=0,right=0,hints=0;
   for(let i=0;i<7;i++){
    const d=db.daily[dateAfter(-i)]?.[mode];
-   if(d){total+=d.total;right+=d.right;hints+=d.hints}
+   if(d){total+=d.total;right+=d.right;hints+=d.partial||0}
   }
-  panel.append(element("p",(mode==="choice"?"四択":"穴埋め")+"　"+(total?Math.round(100*right/total)+"%　"+right+"/"+total+"問":"未受験")+(hints?"　ヒント "+hints+"回":"")));
+  panel.append(element("p",formats[mode]+"　"+(total?Math.round(100*right/total)+"%　"+right+"/"+total+"問":"未受験")+(hints?"　一部・あいまい "+hints+"回":"")));
  }
  const all=candidates("","","daily"),due=all.filter(q=>q.rank<2);
  panel.append(element("h3","復習予定の枚数"));
@@ -1134,9 +1278,21 @@ function report(){
  }
  panel.append(grid);
  if(due.length)panel.append(action("復習日が来た語を解く",()=>startTest(planned(due,due.length),"daily")));
- const weak=all.filter(q=>{const m=memory(q,q.id);return m.choice?.right&&m.needsRecall&&gapFor(q)});
- panel.append(element("h3","四択で正解し、穴埋めでつまずいた語"),element("p",weak.length?weak.slice(0,12).map(q=>findCard(q).word).join("　"):"該当する語はありません。"));
- if(weak.length)panel.append(action(weak.length+" 枚を穴埋めで復習",()=>startTest(shuffleList(weak),"fill"),"primary"));
+ drawCoverage(panel,all);
+ const missed=all.filter(q=>meanings(q).length>1&&memory(q,q.id).missing?.length);
+ if(missed.length){
+  const n=missed.reduce((sum,q)=>sum+memory(q,q.id).missing.length,0);
+  panel.append(element("h3","覚え残し　"+missed.length+"枚・"+n+"語義"));
+  panel.append(action("言えなかった意味だけを用例で復習",()=>startTest(shuffleList(focusItems(missed,"miss")),"recall"),"primary"));
+ }
+ const pending=all.filter(q=>unconfirmed(memory(q,q.id)));
+ panel.append(element("h3","四択正解・自力未確認　"+pending.length+"枚"));
+ panel.append(element("p","四択で正解した語は、選択肢なしで「言えた」と採点するまでここに残ります。","hint"));
+ if(pending.length){
+  panel.append(element("p",pending.slice(0,10).map(q=>findCard(q).word).join("　")));
+  panel.append(action("頭で訳す（最大10問）",()=>startTest(planned(pending,10),"recall"),"primary"));
+  panel.append(action("書いて訳す（最大10問）",()=>startTest(planned(pending,10),"written")));
+ }
  return panel;
 }
 function note(b,c){
@@ -1170,7 +1326,7 @@ function lookupAll(){
  const items=$("hits");items.replaceChildren();let n=0;
  for(const b of books)for(const c of b.cards){
   const m=memory(b,c.id);
-  if($("starred").checked&&!m.star||!normalize([...Object.values(c),m.note,b.name].join(" ")).includes(normalize($("query").value)))continue;
+  if($("starred").checked&&!m.star||!normalize([...Object.values(c),m.note,b.name,senseText(b,c)].join(" ")).includes(normalize($("query").value)))continue;
   n++;const d=element("details");d.append(element("summary",c.word+"　"+b.name.split("｜")[0]));
   d.ontoggle=()=>{if(d.open&&d.children.length===1){d.append(toolsFor(b,c,true));explain(d,b,c)}};
   items.append(d);
@@ -1208,8 +1364,8 @@ async function restoreStudy(e){
 function setup(){
  $("settings").onclose=$("librarySearch").onclose=()=>window.speechSynthesis?.cancel();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("home").hidden)refreshHome()});
- for(const id of ["scope","pool","size"])$(id).onchange=refreshHome;
- for(const id of ["choice","fill","mix"])$(id).onclick=()=>{format=id;refreshHome()};
+ for(const id of ["scope","pool","size","level"])$(id).onchange=refreshHome;
+ for(const id of Object.keys(formats))$(id).onclick=()=>{format=id;storeData("directionMode",format);refreshHome()};
  for(const id of ["rate","target"]){$(id).value=db[id];$(id).onchange=()=>{db[id]=+$(id).value;storeData("study",db);refreshHome()}}
  $("prefs").onclick=()=>$("settings").showModal();
  $("lookup").onclick=()=>{lookupAll();$("librarySearch").showModal();$("query").focus()};
@@ -1236,7 +1392,10 @@ function optionText(c){
 function startTest(round,type=format){
  const group=key=>defaults.filter(b=>sectionOf(b)===key).flatMap(b=>readCards(packaged[b.file]));
  const bank=group("exam"),phrases=group("phrases"),words=group("words");
- quiz={stamp:Date.now(),type,round:round.map((q,i)=>{
+ if(!round.length)return showHome();
+ quiz={version:4,stamp:Date.now(),type,round:round.map(q=>{
+    const mode=type==="retry"?q.mode:type==="daily"?"recall":type;
+    if(mode!=="choice")return {file:q.file,id:q.id,mode,focus:q.focus};
     const c=findCard(q),pos=kind(c),grp=sectionOf(q);
     const choices=grp==="phrases"?phrases:grp==="words"?words:bank;
     const blacklist=new Set(avoidGroups.filter(p=>p.includes(c.id)).flat());
@@ -1244,9 +1403,7 @@ function startTest(round,type=format){
     const distractors=choices.filter(other=>optionText(other)!==optionText(c)&&other.id!==c.id&&!blacklist.has(other.id))
       .map(item=>({item,weight:rank(item)})).sort((a,b)=>a.weight-b.weight).map(x=>x.item);
     const answers=Array.from(new Set(distractors.map(optionText))).slice(0,3);
-    const gap=gapFor(q);
-    const useGap=type==="fill"||type==="daily"&&q.mark!=="new"||type==="mix"&&i%2||type==="retry"&&q.gap;
-    return {file:q.file,id:c.id,gap:useGap?gap:null,opts:shuffleList([...answers,c.meaning])};
+    return {file:q.file,id:c.id,mode,opts:shuffleList([...answers,c.meaning])};
  }),i:0};
  activeBook=undefined;setView("exam");rememberNavigation();drawQuiz();
 }
@@ -1257,106 +1414,201 @@ function saveRound(){
 }
 function explain(box,b,c){
  for(const value of [c.meaning,c.example,c.translation,c.usage,c.citation])if(value)box.append(element("p",value,value===c.citation?"hint":"explain"));
- box.append(note(b,c));
+ box.append(notesFor(b,c),note(b,c));
 }
-function difference(box,q){
- const a=normalize(q.draft),b=normalize(q.gap);
- let i=0,j=0;
- while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;
- while(j<Math.min(a.length,b.length)-i&&a.at(-1-j)===b.at(-1-j))j++;
- for(const [title,s] of [["自分の答え",a],["解答例",b]]){
-  const line=element("p",title+"　","diff");
-  line.append(s.slice(0,i),element("mark",s.slice(i,s.length-j)||"·"),s.slice(s.length-j));box.append(line);
- }
+function meanings(q){return activeSenses(q).map(s=>s.value)}
+function saveProgress(){
+ saveRound();
+ rememberNavigation(true);
 }
-function fillForm(box,c,q){
- const form=element("form","","gapForm"),field=element("input"),info=element("p","","hint");
- field.placeholder="英語を入力";field.autocomplete="off";field.spellcheck=false;field.autocapitalize="none";field.value=q.draft||"";field.maxLength=160;field.enterKeyHint="done";
- const check=element("button","答え合わせ","primary");
- const hint=action("ヒント",()=>{q.hint=true;update();field.focus()}),skip=action("わからない",()=>gradeQuiz(q,""));
- hint.type=skip.type="button";
- function update(){
-  q.draft=field.value;check.disabled=!normalize(q.draft);hint.disabled=!!q.hint;
-  if(q.hint)info.textContent=q.gap.replace(/\B[a-z]/gi,"·")+"　要復習に記録";
-  saveRound();
- }
- field.oninput=update;update();
- form.onsubmit=e=>{e.preventDefault();update();if(!check.disabled)gradeQuiz(q,normalize(q.draft)===normalize(q.gap)?c.meaning:"")};
- box.append(element("p",c.example.replace(new RegExp("\\b"+q.gap+"\\b","ig")," ______ "),"blank"),element("p",c.translation),element("p",q.gap.split(" ").length+"語で入力（例文の語形）","hint"));
- form.append(field,info,check,hint,skip);box.append(form);
-}
-function gradeQuiz(q,pick){
- if(q.pick!=null||quiz.round[quiz.i]!==q)return;
- const ok=pick===findCard(q).meaning&&!q.hint;
- q.pick=pick;
- const b=books.find(b=>b.file===q.file),m=memory(b,q.id),mode=q.gap?"fill":"choice";
+function submitGrade(q,status){
+ if(q!==quiz.round[quiz.i]||q.status)return;
+ const m=memory(q,q.id),ok=status==="yes";
+ q.status=status;
+ q.pick=ok?findCard(q).meaning:"";
  const day=db.daily[todayKey()]||={};
  for(const bucket of [m,day]){
-  const s=bucket[mode]||={total:0,right:0,hints:0};
-  s.total++;if(q.hint)s.hints++;if(ok)s.right++;
+  const stat=bucket[q.mode]||={total:0,right:0,hints:0};
+  stat.total++;
+  if(ok)stat.right++;
+  if(status==="partial")stat.partial=(stat.partial||0)+1;
  }
- if(q.gap)m.needsRecall=!ok;
+ if(q.mode!=="choice"){
+  saveSenses(q,m,ok);
+ }
  db.cards[keyFor(q,q.id)]=m;
- record(b,q.id,ok?"known":"again");rememberNavigation(true);drawQuiz();
+ const keepReview=m.recalled===false||Boolean(m.missing?.length);
+ record(books.find(b=>b.file===q.file),q.id,ok&&!keepReview?"known":"again");
+ if(q.mode!=="choice"){quiz.i++}
+ saveProgress();
+ drawQuiz();
+}
+function inputStage(box,q){
+ const values=meanings(q);
+ const label=q.focus!=null?"この用例での意味を日本語で答えよう。":values.length>1?"この教材で覚える意味は "+values.length+" つ。思い出せるだけ答えよう。":"日本語で意味を思い浮かべよう。";
+ box.append(element("p",label,"targetLine"));
+ const reveal=action("答えを見る",()=>{
+  q.revealed=true;saveProgress();drawQuiz();
+ },"primary");
+ if(q.mode==="written"){
+  const field=element("textarea");
+  field.placeholder=values.length>1?"意味ごとに改行して入力":"日本語で意味を入力";
+  field.rows=Math.min(5,Math.max(2,values.length));
+  field.setAttribute("aria-label","自分の日本語訳");
+  field.maxLength=600;field.value=q.draft||"";
+  reveal.disabled=!field.value.trim();
+  field.oninput=()=>{q.draft=field.value;reveal.disabled=!field.value.trim();saveRound()};
+  box.append(field);
+ }
+ const skip=action("思い出せない",()=>{
+  q.skipped=true;q.revealed=true;saveProgress();drawQuiz();
+ });
+ const controls=element("div","","revealRow");
+ controls.append(reveal,skip);box.append(controls);
+}
+function compareStage(box,q,c){
+ const values=meanings(q),multiple=values.length>1;
+ const previous=memory(q,q.id).missing||[];
+ if(q.draft)box.append(element("p","自分の訳","overline"),element("div",q.draft,"myTranslation"));
+ const answer=element("section","","translations");
+ const row=element("div","","scoreLine");
+ const counter=element("strong");
+ row.append(element("strong","解答例"),counter);answer.append(row);
+ const controls=element("div","","rating");
+ if(sectionOf(q)==="exam"&&multiple)answer.append(element("p","過去問カードの訳　"+c.meaning,"hint"));
+ if(multiple){
+  q.checked??=values.map(()=>false);
+  answer.append(element("p","答えを見る前に言えた意味にチェック。言い換えもOK。","hint"));
+  const grade=action("",()=>{
+   const n=q.checked.filter(Boolean).length;
+   submitGrade(q,n===values.length?"yes":n?"partial":"no");
+  },"primary");
+  function update(){
+   const n=q.checked.filter(Boolean).length;
+   counter.textContent=n+" / "+values.length;
+   grade.textContent=n===values.length?"全部言えた　✓":n?"一部言えた・残りを復習":"もう一度";
+   grade.className=n===values.length?"good":"retry";
+  }
+  values.forEach((v,i)=>{
+   const label=element("label","","sense");
+   const cb=element("input");cb.type="checkbox";cb.checked=q.checked[i];
+   cb.onchange=()=>{q.checked[i]=cb.checked;update();saveRound()};
+   const title=element("span",v);
+   const sense=activeSenses(q)[i];
+   title.prepend(tag(sense.tier));
+   const cue=element("span",sense.example,"cue");
+   cue.lang="en";title.append(cue);
+   if(previous.includes(v))title.append(element("small","前回言えなかった意味"));
+   label.append(cb,title);answer.append(label);
+  });
+  update();controls.append(grade);
+ }else{
+  answer.append(tag(activeSenses(q)[0].tier),element("p",values[0],"meaning"));
+  if(q.focus!=null){
+   if(previous.includes(values[0]))answer.append(element("p","前回言えなかった意味","wrongMark"));
+   answer.append(notesFor(q,c));
+  }
+  if(q.skipped)controls.append(action("もう一度",()=>submitGrade(q,"no"),"retry"));
+  else{
+   answer.append(element("p","言い換えでも意味が合っていれば「言えた」。","hint"));
+   for(const [status,title,style] of [["no","もう一度","retry"],["partial","あいまい",""],["yes","言えた","good"]]){
+    controls.append(action(title,()=>submitGrade(q,status),style));
+   }
+  }
+ }
+ box.append(answer);
+ const detail=element("details","","contextDetail");
+ detail.append(element("summary","例文・用法・メモ"));
+ for(const text of [c.context,c.example,c.translation,c.usage,c.citation])if(text)detail.append(element("p",text));
+ detail.append(note(q,c));box.append(detail,controls);
+}
+function chooseMeaning(q,value){
+ q.selected=value;submitGrade(q,value===findCard(q).meaning?"yes":"no");
+}
+function choiceStage(box,q,c){
+ if(!q.status){
+  box.append(element("p",c.context||c.example,"example context"));
+  const opts=element("div","","opts");
+  q.opts.forEach((v,i)=>{
+   const btn=action("",()=>chooseMeaning(q,v));
+   btn.append(element("span",String(i+1)),optionText({meaning:v}));opts.append(btn);
+  });
+  box.append(opts);return;
+ }
+ const part=element("div","","answer-area"),ok=q.status==="yes";
+ part.append(element("div",ok?"正解":"不正解","meaning "+(ok?"rightMark":"wrongMark")));
+ if(!ok)part.append(element("p","選んだ答え　"+q.selected,"wrongPick"));
+ explain(part,q,c);
+ if(ok&&unconfirmed(memory(q,q.id)))part.append(element("p","全体分析から選択肢なしで確認できます。","hint"));
+ const row=element("div","","actions advance");
+ const next=action(quiz.i===quiz.round.length-1?"結果を見る":"次の問題",()=>{
+  quiz.i++;saveProgress();drawQuiz();
+ },"primary");
+ next.id="qnext";row.append(next);part.append(row);box.append(part);next.focus({preventScroll:true});
+}
+function finishQuiz(box,round){
+ const wrong=round.filter(r=>r.status!=="yes");
+ const multi=round.filter(r=>r.mode!=="choice"&&meanings(r).length>1);
+ const partial=wrong.filter(r=>r.status==="partial").length;
+ box.append(element("div",round[0].mode==="choice"?"四択の正解数":round[0].focus!=null?"用例から意味を言えた数":"意味をすべて言えたカード","overline"),element("h2",(round.length-wrong.length)+" / "+round.length,"question"));
+ if(multi.length){
+  const total=multi.reduce((n,r)=>n+meanings(r).length,0);
+  const got=multi.reduce((n,r)=>n+r.checked.filter(Boolean).length,0);
+  box.append(element("p","複数の意味を持つカード　"+got+" / "+total+" 個の意味を言えた"));
+ }
+ if(partial)box.append(element("p","一部正解・あいまい　"+partial+"枚"));
+ const row=element("div","","actions");
+ if(wrong.length)row.append(action("要復習 "+wrong.length+" 枚を解き直す",()=>startTest(shuffleList(wrong),"retry"),"primary"));
+ const recognized=round.filter(q=>q.mode==="choice"&&q.status==="yes");
+ if(recognized.length)row.append(action("正解した語を頭で訳す",()=>startTest(shuffleList(recognized),"recall"),"primary"));
+ row.append(action("全体分析",showOverall),action("別のテストを作る",()=>showHome()));
+ box.append(row);
+ for(const r of round){
+  const c=findCard(r),d=element("details");
+  d.append(element("summary",({yes:"○ ",partial:"△ ",no:"× "})[r.status]+c.word));
+  if(r.focus!=null)d.append(element("p",activeSenses(r)[0].example+"　→　"+meanings(r)[0],"cueBox"));
+  if(r.draft)d.append(element("p","自分の訳　"+r.draft,"myTranslation"));
+  if(r.mode==="choice"&&r.status==="no")d.append(element("p","選んだ答え　"+r.selected));
+  if(r.checked)meanings(r).forEach((v,i)=>d.append(element("p",(r.checked[i]?"✓ ":"要復習　")+v,r.checked[i]?"rightMark":"wrongMark")));
+  d.append(toolsFor(r,c,true));explain(d,r,c);box.append(d);
+  if(r.checked&&r.status==="partial")d.open=true;
+ }
 }
 function drawQuiz(){
  saveRound();window.speechSynthesis?.cancel();
  const root=$("exam"),{round,i}=quiz,end=i===round.length,q=round[i];
  const head=element("div","","view-heading"),bar=element("progress"),box=element("article","","card");
- head.append(element("strong",end?"テスト結果":(q.gap?"例文穴埋め":"四択テスト")+"　"+(i+1)+" / "+round.length),action(end?"教材一覧に戻る":"中断する",()=>showHome()));
- bar.max=round.length;bar.value=round.filter(r=>r.pick!=null).length;
+ head.append(element("strong",end?"テスト結果":formats[q.mode]+"　"+(i+1)+" / "+round.length),action(end?"教材一覧に戻る":"中断する",()=>showHome()));
+ bar.max=round.length;bar.value=round.filter(r=>r.status).length;
  root.replaceChildren(head,bar,box);
- if(end){
-  const wrong=round.filter(r=>r.hint||r.pick!==findCard(r).meaning);
-  box.append(element("div","ヒントなしで正解","overline"),element("h2",(round.length-wrong.length)+" / "+round.length,"question"));
-  const row=element("div","","actions");
-  if(wrong.length)row.append(action("要復習 "+wrong.length+"問を解き直す",()=>startTest(shuffleList(wrong),"retry"),"primary"));
-  row.append(action("次のセット",()=>{if(quiz.type==="daily"){refreshHome();$("daily").click()}else if(candidates().length)$("begin").click();else showHome()}),action("全体分析",showOverall));box.append(row);
-  for(const r of round){
-   const c=findCard(r),d=element("details");
-   d.append(element("summary",(r.hint?"△ ":r.pick===c.meaning?"○ ":"× ")+c.word+"　"+c.meaning));
-   if(r.gap)d.append(element("p","自分の答え　"+(r.draft||"未入力")+"　解答例　"+r.gap));
-   else if(r.pick!==c.meaning)d.append(element("p","選んだ答え　"+r.pick));
-   d.append(toolsFor(r,c,true));explain(d,r,c);box.append(d);
-  }
- }else{
-  const c=findCard(q),answered=q.pick!=null,top=element("div","","toolrow");
-  top.append(element("span",books.find(b=>b.file===q.file).name.split("｜")[0],"category"),toolsFor(q,c,answered));box.append(top);
-  if(q.gap&&!answered)fillForm(box,c,q);
-  else{
-   box.append(element("h2",c.word,"question"));
-   if(!answered){
-    box.append(element("p",c.context||c.example,"example context"));
-    const opts=element("div","","opts");
-    q.opts.forEach((v,n)=>{const btn=action("",()=>gradeQuiz(q,v));btn.append(element("span",String(n+1)),optionText({meaning:v}));opts.append(btn)});
-    box.append(opts);
-   }else{
-    const part=element("div","","answer-area"),ok=q.pick===c.meaning&&!q.hint;
-    part.append(element("div",(q.hint?"ヒント使用":ok?"正解":q.gap?"解答例":"不正解")+"　"+(q.gap||c.meaning),"meaning "+(ok?"rightMark":"wrongMark")));
-    if(q.gap&&q.draft&&q.pick!==c.meaning)difference(part,q);
-    if(!q.gap&&!ok)part.append(element("p","選んだ答え　"+q.pick,"wrongPick"));
-    if(c.context)part.append(element("p",c.context));
-    explain(part,q,c);
-    const due=memory(q,q.id).due;
-    part.append(element("p",ok?"次の復習　"+(due===dateAfter(1)?"明日":due||""):"要復習に追加","schedule"));
-    const row=element("div","","actions advance"),next=action(i===round.length-1?"結果を見る":"次の問題",()=>{quiz.i++;rememberNavigation(true);drawQuiz()},"primary");
-    next.id="qnext";row.append(next);part.append(row);box.append(part);
-    next.focus({preventScroll:true});
-   }
-  }
+ if(end)finishQuiz(box,round);
+ else{
+  const c=findCard(q),top=element("div","","toolrow");
+  top.append(element("span",books.find(b=>b.file===q.file).name.split("｜")[0],"category"),toolsFor(q,c,q.status||q.revealed));box.append(top);
+  const word=element("h2",c.word,"question");word.lang="en";box.append(word);
+  if(q.focus!=null)box.append(element("p",activeSenses(q)[0].example,"cueBox"));
+  if(q.mode==="choice")choiceStage(box,q,c);
+  else if(q.revealed)compareStage(box,q,c);
+  else inputStage(box,q);
  }
  root.scrollIntoView({block:"start"});
- if(!handheld())root.querySelector("input")?.focus({preventScroll:true});
+ if(!handheld())root.querySelector("textarea[aria-label]")?.focus({preventScroll:true});
 }
 document.addEventListener("keydown",e=>{
  if($("exam").hidden||e.repeat||e.ctrlKey||e.metaKey||e.altKey||document.querySelector("dialog[open]")||e.target.closest("input,textarea,select"))return;
  const q=quiz?.round[quiz.i];
- if(q&&!q.gap&&/^[1-4]$/.test(e.key))gradeQuiz(q,q.opts[+e.key-1]);
+ if(q?.mode==="choice"&&!q.status&&/^[1-4]$/.test(e.key))chooseMeaning(q,q.opts[+e.key-1]);
 });
 
 async function start() {
   try {
-    await initBooks();setup();
+    await initBooks();
+    for(const b of books)for(const c of b.cards){
+      const m=memory(b,c.id);
+      if(m.recalled===true&&!m.results&&senses(b,c).length>1)m.recalled=null;
+      if(Array.isArray(m.missing))m.missing=m.missing.filter(v=>senses(b,c).some(s=>s.value===v));
+    }
+    setup();
     $("appNav").hidden = false;
     updateNavProgress();
     $("message").hidden = $("message").textContent.includes("教材を読み込んでいます");
