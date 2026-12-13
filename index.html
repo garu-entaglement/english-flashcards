@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#192940">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192940'/%3E%3Cpath d='M5 7L15 10V26L5 23ZM27 7L17 10V26L27 23Z' fill='%23f3d790'/%3E%3C/svg%3E">
-<title>英語学習ノート v2.3</title>
+<title>英語学習ノート v2.4</title>
 <style>
 :root{font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#192940;background:#f7f4ed;--navy:#192940;--paper:#fffdfa;--line:#ddd8cb;--muted:#586476;--gold:#f3d790;--green:#1b624f}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button,input,select{color:inherit}button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.65rem .9rem;font-weight:700}button:hover,select:hover{border-color:#aa9e8a}button:disabled{opacity:.48;cursor:default}a{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a06d1a;outline-offset:3px}[hidden]{display:none!important}
@@ -330,10 +330,21 @@ body:has(#exam:not([hidden])) .top{display:none}
 #library .deckControls button:disabled{opacity:.5;cursor:default}
 #library .deckLinks{grid-template-columns:1.3fr 1.3fr .7fr;border-top:1px solid #e5e7e4}
 #library .deckLinks button{background:transparent;border:0;color:#43556b;font-size:12px;min-height:44px}
+#wordFinder{display:block;margin:12px 0;padding:16px}
+.findRow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+#findWord{flex:1;min-width:0;width:100%;font-size:16px;padding:10px;border:1px solid #9aafa9;border-radius:10px;min-height:46px;background:white;color:#17324a}
+#wordFinder button{min-height:44px;padding:7px 11px}
+#findCount{color:#436658;font-size:.9rem}
+#foundWords>details{border-top:1px solid #deded6;padding:8px 0;overflow-wrap:anywhere}
+#foundWords summary{padding:8px 0;cursor:pointer}
+#foundWords summary strong{color:#165d4e;font-size:1.12rem}
+#foundWords summary span{display:block;padding:4px 0 0 18px;font-size:.95rem}
+#foundWords .tools{flex-wrap:wrap}
+#foundWords>button{width:100%}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.3</small></a></h1></div><div class="tools"><span id="total" class="total"></span><button id="lookup">検索</button><button id="prefs">設定</button></div></div></header>
+<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.4</small></a></h1></div><div class="tools"><span id="total" class="total"></span><button id="lookup">検索</button><button id="prefs">設定</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
 <button id="navHome" aria-current="page">教材一覧</button>
 <div class="picker" id="pickerSegment"><select id="bookPicker" aria-label="単語帳を開く"><option value="">単語帳を選ぶ</option></select></div>
@@ -344,7 +355,7 @@ body:has(#exam:not([hidden])) .top{display:none}
 <p id="message" role="status">教材を読み込んでいます…</p>
 <section id="home" hidden aria-labelledby="homeTitle">
 <div id="resumeBar" hidden></div>
-<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.3</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
+<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.4</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
 
 <div id="quickStudy"><button id="nowReview"></button><button id="nowStar"></button></div>
 <p class="hint">今日の学習は復習を優先して選びます。各単語帳で出題形式を選び、下の「復習〇枚のみ」か「すべて」を押すと始まります。</p><section class="quick">
@@ -372,6 +383,11 @@ body:has(#exam:not([hidden])) .top{display:none}
 <section id="exam" hidden aria-label="確認テスト"></section>
 <section id="overall" aria-labelledby="overallTitle" hidden>
 <h2 id="overallTitle" class="section-title overall-heading" tabindex="-1">全体分析</h2>
+<section class="panel" id="wordFinder">
+<label for="findWord"><strong>単語・熟語を検索</strong></label>
+<div class="findRow"><input type="search" id="findWord" placeholder="英語・日本語で検索　例：住所" autocomplete="off" autocapitalize="none" spellcheck="false"><button id="findClear">消去</button></div>
+<div class="findRow"><span id="findCount" role="status"></span><button id="findToggle" aria-controls="foundWords" aria-expanded="false">一覧を開く</button></div>
+<div id="foundWords" hidden></div></section>
 <p class="hint">登録されている単語帳の学習状況を集計しています。</p>
 <div id="overallReport"></div>
 </section>
@@ -613,6 +629,7 @@ function showOverall() {
       element("span", `習得済み ${known} / ${book.cards.length} 枚 · 要復習 ${review} 枚`));
     perBook.append(row);
   }
+  findWords();
   $("overallReport").replaceChildren(renderMetrics(summary), report(), renderActivity(days), perBook);
   $("overallTitle").focus({preventScroll:handheld()});if(handheld())$("overallTitle").scrollIntoView({block:"start"});
   rememberNavigation();
@@ -1403,6 +1420,51 @@ function toolsFor(b,c,audio){
  }
  paint();row.append(star);return row;
 }
+function findWords(){
+ const query=normalize($("findWord").value),terms=query.split(" ").filter(Boolean);
+ const matches=[];
+ for(const b of books)for(const c of b.cards||[]){
+  const word=normalize(c.word),m=memory(b,c.id);
+  const values=senses(b,c).map(s=>s.value);
+  const labels=[...values,...(m.aliases||[]).map(a=>a.text),c.meaning];
+  const haystack=normalize([c.word,...labels].join(" "));
+  if(!terms.every(t=>haystack.includes(t)))continue;
+  const hit=labels.find(v=>query&&normalize(v)===query)||labels.find(v=>terms.some(t=>normalize(v).includes(t)));
+  const score=!query?0:word===query||normalize(hit)===query?0:word.startsWith(query)?1:word.includes(query)?2:3;
+  matches.push({b,c,score,meaning:hit||values[0]});
+ }
+ matches.sort((a,b)=>a.score-b.score||a.c.word.localeCompare(b.c.word,"en"));
+ const box=$("foundWords"),toggle=$("findToggle");
+ $("findCount").textContent=matches.length+" 件"+(query?"":" · 全教材");
+ toggle.textContent=box.hidden?"一覧を開く":"一覧を閉じる";
+ toggle.setAttribute("aria-expanded",String(!box.hidden));
+ box.replaceChildren();
+ if(box.hidden)return;
+ if(!matches.length)box.append(element("p","見つかりません。短い語句でもう一度検索してみてください。","hint"));
+ let cursor=0;
+ function more(){
+  const end=Math.min(cursor+10,matches.length);
+  for(;cursor<end;cursor++){
+   const {b,c,meaning}=matches[cursor],d=element("details"),head=element("summary");
+   head.append(element("strong",c.word),element("span",meaning));
+   d.append(head);
+   d.ontoggle=()=>{if(d.open&&d.children.length===1){
+    d.append(element("p",b.name,"hint"),toolsFor(b,c,true));explain(d,b,c);
+    const aliases=memory(b,c.id).aliases||[];
+    if(aliases.length)d.append(element("p","登録した訳　"+aliases.map(a=>a.text).join("、"),"hint"));
+   }};
+   box.append(d);
+  }
+  if(cursor<matches.length){
+   const next=action("さらに表示　"+cursor+" / "+matches.length,()=>{next.remove();more()});
+   box.append(next)
+  }
+ }
+ more()
+}
+$("findWord").oninput=()=>{$("foundWords").hidden=false;findWords()};
+$("findToggle").onclick=()=>{$("foundWords").hidden=!$("foundWords").hidden;findWords()};
+$("findClear").onclick=()=>{$("findWord").value="";$("foundWords").hidden=false;findWords();$("findWord").focus()};
 function lookupAll(){
  const items=$("hits");items.replaceChildren();let n=0;
  for(const b of books)for(const c of b.cards){
