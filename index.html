@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#192940">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192940'/%3E%3Cpath d='M5 7L15 10V26L5 23ZM27 7L17 10V26L27 23Z' fill='%23f3d790'/%3E%3C/svg%3E">
-<title>英語学習ノート v2.8</title>
+<title>英語学習ノート v2.12.0</title>
 <style>
 :root{font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:var(--c192940,#192940);background:var(--bf7f4ed,#f7f4ed);--navy:#192940;--paper:#fffdfa;--line:#ddd8cb;--muted:#586476;--gold:#f3d790;--green:#1b624f}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button,input,select{color:inherit}button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.65rem .9rem;font-weight:700}button:hover,select:hover{border-color:#aa9e8a}button:disabled{opacity:.48;cursor:default}a{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a06d1a;outline-offset:3px}[hidden]{display:none!important}
@@ -354,21 +354,21 @@ body:has(#exam:not([hidden])) .top{display:none}
 .dark :focus-visible{outline-color:#ffd48d}
 @media(max-width:440px){.top .wrap{flex-wrap:wrap}.top h1{font-size:clamp(15px,4.5vw,19px);letter-spacing:0;white-space:nowrap}.top .kicker{display:none}.top .tools{margin-left:auto}.top .tools button{min-width:44px;padding:3px}.top h1 small{display:block}}
 .cueBox mark{background:transparent;font-weight:bold;color:inherit;text-decoration:none;border-bottom:2px solid #b87919;padding-bottom:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.dark .cueBox mark{border-color:#f3cf86}.definition small{display:block;margin-top:4px}
-button.unsure{display:block;width:100%;min-height:50px;margin:14px 0 4px;border:1px dashed currentColor;color:var(--muted,#506466);background:transparent;font-size:16px;touch-action:manipulation}.dark button.unsure{color:#cedcea}button.unsure:active{opacity:.72}</style>
+button.unsure{display:block;width:100%;min-height:50px;margin:14px 0 4px;border:1px dashed currentColor;color:var(--muted,#506466);background:transparent;font-size:16px;touch-action:manipulation}.dark button.unsure{color:#cedcea}button.unsure:active{opacity:.72}.app-nav .wrap{grid-template-columns:auto minmax(0,17rem) auto auto minmax(0,1fr)}#navNews{border-inline-start:1px solid #4d6179}#news article{margin:14px 0}#news li, #help li{line-height:1.8}#help details{margin:12px 0}#help h2{margin-top:0}.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}.tools button{min-height:44px} @media(max-width:600px){.app-nav .wrap{grid-template-columns:auto minmax(0,1fr) auto auto}.app-nav button,.app-nav select{padding-inline:8px;font-size:12px}.top .wrap{flex-wrap:wrap;gap:12px}.top .tools{width:100%;justify-content:flex-end}#navProgress{display:none}h1{font-size:clamp(24px,7vw,36px)}}#navNews{position:relative}#navNews[data-unread]::after{content:"";position:absolute;top:calc(50% - 15px);left:calc(50% + 15px);width:9px;height:9px;border-radius:50%;background:#ff6565;box-shadow:0 0 0 1px #fff;pointer-events:none}</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.8</small></a></h1></div><div class="tools"><span id="total" class="total"></span><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button><button id="lookup">検索</button><button id="prefs">設定</button></div></div></header>
+<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.12.0</small></a></h1></div><div class="tools"><span id="total" class="total"></span><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button><button id="lookup">検索</button><button id="helpOpen" aria-haspopup="dialog">使い方</button><button id="prefs">設定</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
 <button id="navHome" aria-current="page">教材一覧</button>
 <div class="picker" id="pickerSegment"><select id="bookPicker" aria-label="単語帳を開く"><option value="">単語帳を選ぶ</option></select></div>
 <button id="navOverall">全体分析<span id="mobileProgress" class="mobile-progress"></span></button>
-<span class="nav-progress" id="navProgress"></span>
+<button id="navNews" data-release="2.12.0">News</button><span class="nav-progress" id="navProgress"></span>
 </div></nav>
 <main class="wrap">
-<p id="message" role="status">教材を読み込んでいます…</p>
+<section id="news" hidden aria-labelledby="newsTitle"><h2 id="newsTitle" tabindex="-1">News</h2><p class="hint">更新内容を新しい順に掲載しています。</p><article class="panel"><small>2026-12-15</small><h3>v2.12.0　Newsに未読マークを追加</h3><p>未読の更新があると、Newsに赤い丸が付きます。開くと消え、次の更新で再び表示されます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.11.0（旧表記 2.10.1）　復習する意味の順番を調整</h3><ul><li>自動採点で同じ単語に複数の意味があるときは、誤答した意味、復習日が来た意味、未確認の意味の順に優先します。</li><li>復習日前に正解しても、その意味の復習段階と次回予定が先に進まないようにしました。</li><li>バージョン番号を3段階に統一しました。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.10.0　Newsと使い方</h3><ul><li>ナビゲーションにNewsを追加。</li><li>右上に使い方を追加。学習形式・達成度・復習・保存を説明。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.9.0　語義ごとの達成度</h3><ul><li>意味を1つ覚えるたびに達成度と進捗バーが増える表示に変更。</li><li>全義習得のカード数と四択で確認した語義数を補助表示。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.8.0　単語と熟語の整理</h3><ul><li>account forやrun intoなどを独立した熟語カードへ移動。</li><li>移した語義の正誤履歴を引き継ぐ処理を追加。</li></ul></article></section><p id="message" role="status">教材を読み込んでいます…</p>
 <section id="home" hidden aria-labelledby="homeTitle">
 <div id="resumeBar" hidden></div>
-<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.8</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
+<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.12.0</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
 
 <div id="quickStudy"><button id="nowReview"></button><button id="nowStar"></button></div>
 <p class="hint">今日の学習は復習を優先して選びます。各単語帳で出題形式を選び、下の「復習〇枚のみ」か「すべて」を押すと始まります。</p><section class="quick">
@@ -460,10 +460,9 @@ button.unsure{display:block;width:100%;min-height:50px;margin:14px 0 4px;border:
 </main><dialog id="settings"><form method="dialog"><button>閉じる</button></form><h2>学習設定</h2>
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
-<h3>自動採点</h3><p>英文の中での意味を1つ入力します。確定すると今回の語義だけに正誤・復習日が記録されます。教材と登録済みの言い換えに照合します。チェックで判定を直し、「許容解を追加・削除」で別の訳を保存できます。</p><h3>意味別の練習</h3><p>「今日の学習」でも選んだ形式で出題します。自己採点は見出しだけで全語義、自動採点は下線の文脈に合う1語義を答えます。S は基本、A は重要な別義・用法、B は理工・学術、C は発展です。S〜C は学習の目安です。過去問での出現回数は示しません。四択では見出しに合う意味を選びます。</p><h3>複数の意味を覚える</h3><p>対象で「複数の意味・用法」を選べます。答えを見る前に言えた意味だけにチェックしてください。近い言い換えは一つにまとめています。一部だけ覚えた語は「覚え残しのある語」で再挑戦できます。</p><h3>復習の仕組み</h3><p>「あいまい」「もう一度」と四択の誤答はすぐに復習。四択の正解だけでは習得済みになりません。入力式は打ち始めまでの時間から3秒を引きます。自力で正解しても、補正後5秒超なら最長3日、10秒以上なら翌日までに復習します。正解すると翌日、次は3日後、7日後、14日後、以降30日後に出題します。復習日前の正解では間隔を延ばしません。</p>
-<h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
+<p>学習方法は右上の「使い方」で確認できます。</p><h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
 <button id="backup" class="primary">バックアップを保存</button><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></dialog>
-<dialog id="librarySearch"><form method="dialog"><button>閉じる</button></form><h2>全教材を検索</h2><input id="query" type="search" placeholder="単語・和訳・例文・メモを検索"><p><label><input type="checkbox" id="starred"> お気に入りだけ</label>　<span id="hitCount"></span></p><div id="hits"></div></dialog>
+<dialog id="help" aria-labelledby="helpTitle"><form method="dialog"><button>閉じる</button></form><h2 id="helpTitle">使い方</h2><p>出題形式を選び、教材の「すべて」または「復習○枚のみ」から始めます。</p><details open><summary>3つの出題形式</summary><ul><li>四択 — 見出しに合う意味を選びます。「分からない」でも回答できます。</li><li>自己採点 — 見出しだけを見て全ての意味を思い出し、答えを開いて言えた意味にチェックします。</li><li>自動採点 — 例文の下線部を日本語で1つ答えます。熟語は下線部全体の意味を答えます。その語義だけに結果が記録されます。</li></ul></details><details><summary>達成度と復習</summary><p>6つの意味のうち2つを覚えたら2／6語義と数えます。直近の自己採点・自動採点の正解が習得数になります。四択の正解は「四択で確認」に別表示します。「全義習得」は全ての意味を覚えたカード数です。教材間の重複を含みます。</p><p>「復習○枚のみ」は要復習のカードだけ。「すべて」は全範囲です。「今日の復習」には復習日が来たカードも含みます。</p></details><details><summary>自動採点が別解を認めないとき</summary><p>採点は登録済みの訳との照合です。正しい訳が未登録なら解説を確かめ、チェックで判定を直すか「許容解を追加・削除」で登録できます。</p></details><details><summary>単語を調べる・ヒントを見る</summary><p>右上の「検索」または「全体分析」の検索で英語・日本語から探せます。解説ではそのカードの全語義と例文を確認できます。出題画面のヒントは表示される場合に利用できます。</p></details><details><summary>記録の保存・アップデート</summary><p>記録はこのブラウザに自動保存します。同じ公開先に上書き更新すると引き継ぎます。別端末や別ブラウザへの移動は「設定」でバックアップを保存し、移動先で読み込みます。</p></details><button type="button" class="primary" id="helpSettings">学習設定・バックアップを開く</button></dialog><dialog id="librarySearch"><form method="dialog"><button>閉じる</button></form><h2>全教材を検索</h2><input id="query" type="search" placeholder="単語・和訳・例文・メモを検索"><p><label><input type="checkbox" id="starred"> お気に入りだけ</label>　<span id="hitCount"></span></p><div id="hits"></div></dialog>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
@@ -545,7 +544,7 @@ function navigationState() {
       order: deck.map(({ id }) => id), index, completed
     };
   }
-  return { view: $("overall").hidden ? "home" : "overall" };
+  return { view: !$("news").hidden ? "news" : $("overall").hidden ? "home" : "overall" };
 }
 
 function rememberNavigation(replace = false, previousCard = undefined) {
@@ -577,7 +576,8 @@ function restoreNavigation(state) {
         render();
       } else selectDeck();
       if (mode === "all" || mode === "review") focusStudy();
-    } else if (state?.view === "overall") showOverall();
+    } else if (state?.view === "news") showNews();
+    else if (state?.view === "overall") showOverall();
     else showHome(false);
   } finally {
     restoringNavigation = false;
@@ -594,7 +594,8 @@ function setView(view) {pauseClock();
   $("home").hidden = view !== "home";
   $("app").hidden = view !== "book";
   $("overall").hidden = view !== "overall";
-  for (const [id, target] of [["navHome", "home"], ["navOverall", "overall"]]) {
+  $("news").hidden = view !== "news";
+  for (const [id, target] of [["navHome", "home"], ["navOverall", "overall"], ["navNews", "news"]]) {
     if (view === target) $(id).setAttribute("aria-current", "page");
     else $(id).removeAttribute("aria-current");
   }
@@ -602,10 +603,26 @@ function setView(view) {pauseClock();
   $("pickerSegment").toggleAttribute("data-current", view === "book");
 }
 
+function senseProgress(book,items=book.cards){
+ const out={known:0,review:0,fresh:0,recognized:0};
+ for(const c of items){
+  const m=memory(book,c.id);
+  for(const s of senses(book,c)){
+   const r=m.results?.[s.value],choice=m.recognition?.[s.value];
+   if(m.missing?.includes(s.value)||r?.last===false)out.review++;
+   else if(r?.last===true)out.known++;
+   else {out.fresh++;if(choice?.ok===true)out.recognized++}
+  }
+ }
+ out.total=out.known+out.review+out.fresh;return out;
+}
+function senseSummary(p){return `語義 ${p.known} / ${p.total} 習得（${p.total?Math.round(100*p.known/p.total):0}%）・要復習 ${p.review}・未確認 ${p.fresh}`}
+
 function libraryProgress() {
   return books.filter((book) => !book.error).map((book) => ({
     book,
     ...counts(book.cards, readProgress(book)),
+    senses: senseProgress(book),
     history: readHistory(book)
   }));
 }
@@ -619,17 +636,34 @@ function sumProgress(values) {
 }
 
 function updateNavProgress() {
-  const { known, review, fresh } = sumProgress(libraryProgress());
-  $("mobileProgress").textContent = `習得 ${known}/${known + review + fresh}`;
-  $("navProgress").textContent = `習得済み ${known} 枚 · 要復習 ${review} 枚`;
+  const { known, review, fresh } = sumProgress(libraryProgress().map(v=>v.senses));
+  $("mobileProgress").textContent = `語義 ${known}/${known + review + fresh}`;
+  $("navProgress").textContent = `習得 ${known} 語義 · 要復習 ${review} 語義`;
 }
 
+
+const newsButton=document.getElementById('navNews');
+const newsKey='Notebook.news.english.'+newsButton.dataset.release;
+function renderNewsBadge(read){
+ newsButton.toggleAttribute('data-unread',!read);
+ newsButton.setAttribute('aria-label',read?'News':'News（未読の更新あり）');
+}
+function syncNewsBadge(){
+ try{renderNewsBadge(localStorage.getItem(newsKey)==='read')}catch{renderNewsBadge(false)}
+}
+function readNews(){
+ renderNewsBadge(true);
+ try{localStorage.setItem(newsKey,'read')}catch{}
+}
+syncNewsBadge();
+window.addEventListener('storage',event=>{if(event.key===newsKey||event.key===null)syncNewsBadge()});
+function showNews(){readNews();activeBook=undefined;setView("news");$("newsTitle").focus({preventScroll:true});window.scrollTo(0,0);rememberNavigation()}
 function showOverall() {
   activeBook = undefined;
   setView("overall");
   $("total").textContent = books.length + " 冊";
   const values = libraryProgress();
-  const summary = sumProgress(values);
+  const summary = sumProgress(values.map(v=>v.senses));
   const days = {};
   for (const { history: entry } of values) {
     for (const [day, count] of Object.entries(entry.days)) days[day] = (days[day] || 0) + count;
@@ -639,7 +673,7 @@ function showOverall() {
   for (const { book, known, review } of values) {
     const row = element("div", "", "overall-row");
     row.append(action(book.name, () => openBook(book, "analysis")),
-      element("span", `習得済み ${known} / ${book.cards.length} 枚 · 要復習 ${review} 枚`));
+      element("span", senseSummary(senseProgress(book))+` ／ 全義習得 ${known} / ${book.cards.length}枚`));
     perBook.append(row);
   }
   findWords();
@@ -676,7 +710,8 @@ function showHome(focus = true) {
       return panel;
     }
     const { known, review } = counts(book.cards, readProgress(book));
-    panel.append(element("p", `全 ${book.cards.length} 枚・習得済み ${known} 枚・要復習 ${review} 枚`, "summary"));
+    const coverage=senseProgress(book);
+    panel.append(element("p",senseSummary(coverage),"summary"),element("small",`全義習得 ${known} / ${book.cards.length}枚・四択で確認 ${coverage.recognized}語義`,"hint"));
     const actions=element("div","","deckControls");
     const methods=element("div","","deckMethods"),ranges=element("div","","deckRanges"),extra=element("div","","deckLinks");
     methods.setAttribute("role","group");methods.setAttribute("aria-label","出題形式");
@@ -691,7 +726,7 @@ function showHome(focus = true) {
     fresh.disabled=known+review===book.cards.length;
     extra.append(action("カードを見る",()=>openBook(book,"all")),fresh,action("分析",()=>openBook(book,"analysis")));
     actions.append(methods,ranges,extra);
-    const line=element("progress");line.max=book.cards.length||1;line.value=known;line.setAttribute("aria-label","習得状況");
+    const line=element("progress");line.max=coverage.total||1;line.value=coverage.known;line.setAttribute("aria-label",senseSummary(coverage));
     panel.append(line,actions);
     return panel;
   }));
@@ -739,9 +774,9 @@ function barList(rows, limit) {
 
 function renderMetrics(progress) {
   const metrics = element("div", "", "metrics");
-  for (const [label, value] of [["習得済み", progress.known], ["要復習", progress.review], ["未学習", progress.fresh]]) {
+  for (const [label, value] of [["習得済み", progress.known], ["要復習", progress.review], ["未確認", progress.fresh]]) {
     const metric = element("div", "", "panel metric");
-    metric.append(element("strong", value + " 枚"), element("span", label));
+    metric.append(element("strong", value + " 語義"), element("span", label));
     metrics.append(metric);
   }
   return metrics;
@@ -762,15 +797,15 @@ function renderActivity(dayCounts) {
 }
 
 function renderAnalysis() {
-  const metrics = renderMetrics(counts(cards, marks));
+  const metrics = renderMetrics(senseProgress(activeBook,cards));
   const grid = element("div", "", "analytics-grid");
   const activity = renderActivity(learningHistory.days);
   const categories = element("article", "", "panel");
   categories.append(element("h3", "分類別の習得状況"));
   const rows = [...new Set(cards.map(({ category }) => category))].map((category) => {
     const items = cards.filter((item) => item.category === category);
-    const numbers = counts(items, marks);
-    return [category, `習得 ${numbers.known}/${items.length}・復習 ${numbers.review}`, numbers.known / items.length];
+    const numbers = senseProgress(activeBook,items);
+    return [category, `語義 ${numbers.known}/${numbers.total}・復習 ${numbers.review}`, numbers.known / (numbers.total||1)];
   });
   categories.append(barList(rows, 1));
   const challenges = element("article", "", "panel");
@@ -862,10 +897,11 @@ function render() {
   const known = deck.filter((entry) => marks[entry.id] === "known").length;
   const show = Boolean(item) && !completed;
   $("position").textContent = show ? `${index + 1} / ${deck.length} 枚` : "";
-  $("mastered").textContent = deck.length ? `習得済み ${known} / ${deck.length} 枚` : "";
+  const coverage=senseProgress(activeBook,deck);
+  $("mastered").textContent = deck.length ? senseSummary(coverage)+` ／ 全義習得 ${known}/${deck.length}枚` : "";
   $("progress").hidden = !deck.length;
-  $("progress").max = deck.length || 1;
-  $("progress").value = known;
+  $("progress").max = coverage.total || 1;
+  $("progress").value = coverage.known;
   $("card").hidden = !show;
   $("navigation").hidden = !show;
   $("empty").hidden = show;
@@ -971,17 +1007,11 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
   const info=memory(activeBook,id);
   if(!attempt)delete info.lastReview;
   if(!(attempt?.mode==="choice"&&attempt.status==="yes"&&mark==="known"))schedule(activeBook,id,mark);
-  if(attempt?.mode==="written"){
+  if(attempt && (attempt.mode==="written"||attempt.mode==="recall")){
     const results=senses(attempt,findCard(attempt)).map(s=>info.results?.[s.value]);
     info.due=results.map(v=>v?.due||todayKey()).sort()[0]||todayKey();
     info.stage=Math.min(...results.map(v=>v?.stage||0));
     storeData("study",db);
-  }else if(attempt&&mark==="known"&&attempt.mode!=="choice"){
-   const band=Math.max(speedBand(attempt),...Object.values(info.results||{}).map(v=>v.day===todayKey()?v.speed||0:0));
-   const cap=dateAfter([30,14,3,1][band]);
-   if(info.due>cap)info.due=cap;
-   if(band>=2)info.stage=Math.min(info.stage||0,band===3?1:2);
-   storeData("study",db);
   }
   const day = dayKey(new Date());
   const key = bookKey(activeBook);
@@ -1179,7 +1209,7 @@ $("import").onchange=async e=>{
   }catch(err){$("importMsg").textContent=err.message}finally{e.target.value=""}
 };
 $("getHtml").onclick=()=>{
-  const a=element("a");a.download="English-Notebook-2.8.html";
+  const a=element("a");a.download="English-Notebook-2.12.0.html";
   a.href=URL.createObjectURL(new Blob([cleanSource.replace(/<html lang="ja" data-external(="")?>/,' <html lang="ja" data-external>')],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 function building(code){
@@ -1243,10 +1273,12 @@ function saveSenses(q,m,ok){
  activeSenses(q).forEach(({value},i)=>{
   const success=q.checked?!!q.checked[i]:ok;
   const old=Object.hasOwn(m.results,value)?m.results[value]:{};
-  const stage=success?Math.min(5,(old.stage||0)+1):0;
+  const early=success&&old.last===true&&old.due>todayKey();
+  const stage=success?(early?old.stage||1:Math.min(5,(old.stage||0)+1)):0;
   const delay=success?Math.min([0,1,3,7,14,30][stage],[30,14,3,1][speedBand(q)]??30):0;
+  const next=dateAfter(delay);
   Object.defineProperty(m.results,value,{enumerable:true,writable:true,configurable:true,value:{
-   stage,due:dateAfter(delay),total:(old.total||0)+1,right:(old.right||0)+Number(success),last:success,day:todayKey(),speed:speedBand(q),mode:q.mode
+   stage,due:early&&old.due<next?old.due:next,total:(old.total||0)+1,right:(old.right||0)+Number(success),last:success,day:todayKey(),speed:speedBand(q),mode:q.mode
   }});
   if(success){missing.delete(value);if(m.recognition)delete m.recognition[value]}else missing.add(value);
  });
@@ -1304,7 +1336,7 @@ function speedBand(q){
 function bestSense(q,m){
  const options=senses(q,findCard(q)).map((s,focus)=>{
  const v=m.results?.[s.value],p=m.recognition?.[s.value];
- const score=m.missing?.includes(s.value)||v?.last===false?0:p?.ok===false?1:!v?.last?2+"SABC".indexOf(s.tier):v.due&&v.due<=todayKey()?6:8+(v.stage||0);
+ const score=m.missing?.includes(s.value)||v?.last===false?0:p?.ok===false?1:v?.last&&v.due&&v.due<=todayKey()?2:!v?.last?3+"SABC".indexOf(s.tier):8+(v.stage||0);
  return {score,focus,day:v?.due||v?.day||""};
  });
  return shuffleList(options).sort((a,b)=>a.score-b.score||a.day.localeCompare(b.day))[0].focus
@@ -1554,6 +1586,10 @@ function setup(){
  for(const id of ["scope","pool","size","level"])$(id).onchange=refreshHome;
  for(const id of Object.keys(formats))$(id).onclick=()=>{format=id;storeData("directionMode",format);refreshHome()};
  for(const id of ["rate","target"]){$(id).value=db[id];$(id).onchange=()=>{db[id]=+$(id).value;storeData("study",db);refreshHome()}}
+ $("navNews").onclick=showNews;
+ $("helpOpen").onclick=()=>{pauseClock();$("help").showModal()};
+ $("helpSettings").onclick=()=>{$("help").close();pauseClock();$("settings").showModal()};
+ $("help").onclose=()=>startClock();
  $("prefs").onclick=()=>{pauseClock();$("settings").showModal()};
  $("lookup").onclick=()=>{pauseClock();lookupAll();$("librarySearch").showModal();$("query").focus()};
  $("query").oninput=$("starred").onchange=lookupAll;
