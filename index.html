@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="英語学習ノート">
 
-<title>英語学習ノート v2.15.15</title>
+<title>英語学習ノート v2.16.0</title>
 <style>
 /* Honor the notebook's own theme, including in browsers with automatic darkening. */
 :root { color-scheme: light; color-scheme: only light; }
@@ -517,19 +517,20 @@ main.wrap{padding-top:24px}
 }
 @media(max-width:350px){.top .wrap{width:calc(100% - 16px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));gap:4px}.top .tools{gap:3px}.top .tools #helpOpen{padding-inline:6px}}
 @media(max-width:300px){.top .wrap{flex-wrap:wrap}.top .tools{margin-left:auto}}
+.clozeTranslation{font-size:1.08rem;line-height:1.65;margin:6px 0 10px;font-weight:600}.clozeLine{line-height:1.9}.clozeGap{display:inline-block;min-width:3.3em;text-align:center;border-bottom:2px solid currentColor;color:inherit;letter-spacing:.06em;white-space:nowrap}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><h1><a href="#" class="home-link" id="brand"><svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#ffefc2" d="M2 5 8 4 15 7v22l-7-4-6 1z"/><path fill="#f3d790" d="m17 7 7-3 6 1v21l-6-1-7 4z"/><path fill="#192940" d="M5 10h7v2H7v3h4v2H7v3h5v2H5zm15 0h2l5 8v-8h2v12h-2l-5-8v8h-2z"/></svg><span class="brandText"><span class="brandName">英語学習ノート</span><small class="brandVersion">v2.15.15</small></span></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button id="lookup" type="button" aria-label="検索" title="検索"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="lookupLabel">検索</span></button><button id="helpOpen" aria-haspopup="dialog">使い方</button><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button></div></div></header>
+<header class="top"><div class="wrap"><div><h1><a href="#" class="home-link" id="brand"><svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#ffefc2" d="M2 5 8 4 15 7v22l-7-4-6 1z"/><path fill="#f3d790" d="m17 7 7-3 6 1v21l-6-1-7 4z"/><path fill="#192940" d="M5 10h7v2H7v3h4v2H7v3h5v2H5zm15 0h2l5 8v-8h2v12h-2l-5-8v8h-2z"/></svg><span class="brandText"><span class="brandName">英語学習ノート</span><small class="brandVersion">v2.16.0</small></span></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button id="lookup" type="button" aria-label="検索" title="検索"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="lookupLabel">検索</span></button><button id="helpOpen" aria-haspopup="dialog">使い方</button><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
-<button id="navHome" aria-current="page">教材一覧</button>
-<button id="pickerSegment">選ぶ</button>
+<button id="navHome" aria-current="page">トップ</button>
+<button id="pickerSegment">教材一覧</button>
 <button id="navOverall">全体分析</button>
-<button id="navNews" data-release="2.15.11">News</button><button id="prefs">設定</button>
+<button id="navNews" data-release="2.16.0">News</button><button id="prefs">設定</button>
 </div></nav>
 <main class="wrap">
-<section id="news" hidden aria-labelledby="newsTitle"><h2 id="newsTitle" class="page-title" tabindex="-1">News</h2><p class="hint">メジャー・マイナー更新を新しい順に掲載しています。</p><article class="panel"><small>2026-12-15</small><h3>v2.15.0　メニューと設定画面</h3><p>メニューを5等分し、「選ぶ」で単語帳一覧を画面内に表示。設定も通常のページに変更しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.14.0　戻る操作とNews通知</h3><p>端末やブラウザの「戻る」で一つ上の画面へ戻れます。学習中は中断位置を保存します。Newsの赤い丸はメジャー更新とマイナー更新で表示します。末尾だけが変わるパッチ更新も履歴に残り、既読・未読の状態を引き継ぎます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.13.0　メニューと配色の改善</h3><p>教材一覧・単語帳を選ぶ・全体分析・News・設定の順に統一。設定を右上からメニューに移動。明暗両モードの配色を調整し、旧版の更新履歴を追加。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.12.0　Newsに未読マークを追加</h3><p>未読の更新があると、Newsに赤い丸が付きます。開くと消え、当時は更新ごとに再表示していました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.11.0（旧表記 2.10.1）　復習する意味の順番を調整</h3><ul><li>自動採点で同じ単語に複数の意味があるときは、誤答した意味、復習日が来た意味、未確認の意味の順に優先します。</li><li>復習日前に正解しても、その意味の復習段階と次回予定が先に進まないようにしました。</li><li>バージョン番号を3段階に統一しました。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.10.0　Newsと使い方</h3><ul><li>ナビゲーションにNewsを追加。</li><li>右上に使い方を追加。学習形式・達成度・復習・保存を説明。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.9.0　語義ごとの達成度</h3><ul><li>意味を1つ覚えるたびに達成度と進捗バーが増える表示に変更。</li><li>全義習得のカード数と四択で確認した語義数を補助表示。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.8.0　単語と熟語の整理</h3><ul><li>account forやrun intoなどを独立した熟語カードへ移動。</li><li>移した語義の正誤履歴を引き継ぐ処理を追加。</li></ul></article><article class="panel"><h3>v2.7.0　自己採点で全語義を確認</h3><p>例文から答える形式を自動採点に限定し、活用形の下線表示を調整。</p></article><article class="panel"><h3>v2.6.0　例文で意味を判定</h3><p>自動採点で例文に合う訳を1つ入力し、該当する意味の復習予定を更新。</p></article><article class="panel"><h3>v2.5.0　ダークモード</h3><p>月と太陽のボタンで配色を切り替え、選択を保存。</p></article><article class="panel"><h3>v2.4.0　単語検索</h3><p>全体分析で英語・日本語の両方から検索できるように変更。</p></article><article class="panel"><h3>v2.3.0　単語帳ごとの出題設定</h3><p>上段で出題形式、下段で復習のみ・すべてを選べる配置に変更。</p></article><article class="panel"><h3>v2.2.0　出題形式の切り替え</h3><p>学習中に四択・自己採点・自動採点を選べるように変更。</p></article><article class="panel"><h3>v2.1.0　出題形式の案内</h3><p>教材一覧に出題形式の説明と学習をすぐに始めるボタンを配置。</p></article><article class="panel"><h3>Smart版　入力時間の補正</h3><p>自動採点では入力開始までの時間から3秒を引いて復習判定に利用。</p></article><article class="panel"><h3>Auto版　日本語の入力採点</h3><p>入力した訳を自動採点し、未登録の訳は自分で確認できるように変更。</p></article><article class="panel"><h3>Plus版　四択と自己採点</h3><p>13冊・272枚の教材で、選択肢を使う練習と自力で思い出す練習に対応。</p></article></section><p id="message" role="status">教材を読み込んでいます…</p>
-<section id="home" hidden aria-labelledby="homeTitle"><div class="view-heading"><h2 id="homeTitle" class="page-title" tabindex="-1">教材一覧</h2>
+<section id="news" hidden aria-labelledby="newsTitle"><h2 id="newsTitle" class="page-title" tabindex="-1">News</h2><p class="hint">メジャー・マイナー更新を新しい順に掲載しています。</p><article class="panel"><small>2026-12-15</small><h3>v2.16.0　英語穴埋め式の自動採点</h3><ul><li>日本語訳と穴埋め例文から英単語・熟語を入力。原形・基本形と例文中の形を採点します。</li><li>トップ・教材一覧のメニュー表記を統一。</li><li>従来の四択・自己採点と語義ごとの学習記録を維持。</li></ul></article><article class="panel"><small>2026-12-15</small><h3>v2.15.0　メニューと設定画面</h3><p>メニューを5等分し、「選ぶ」で単語帳一覧を画面内に表示。設定も通常のページに変更しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.14.0　戻る操作とNews通知</h3><p>端末やブラウザの「戻る」で一つ上の画面へ戻れます。学習中は中断位置を保存します。Newsの赤い丸はメジャー更新とマイナー更新で表示します。末尾だけが変わるパッチ更新も履歴に残り、既読・未読の状態を引き継ぎます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.13.0　メニューと配色の改善</h3><p>教材一覧・単語帳を選ぶ・全体分析・News・設定の順に統一。設定を右上からメニューに移動。明暗両モードの配色を調整し、旧版の更新履歴を追加。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.12.0　Newsに未読マークを追加</h3><p>未読の更新があると、Newsに赤い丸が付きます。開くと消え、当時は更新ごとに再表示していました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.11.0（旧表記 2.10.1）　復習する意味の順番を調整</h3><ul><li>自動採点で同じ単語に複数の意味があるときは、誤答した意味、復習日が来た意味、未確認の意味の順に優先します。</li><li>復習日前に正解しても、その意味の復習段階と次回予定が先に進まないようにしました。</li><li>バージョン番号を3段階に統一しました。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.10.0　Newsと使い方</h3><ul><li>ナビゲーションにNewsを追加。</li><li>右上に使い方を追加。学習形式・達成度・復習・保存を説明。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.9.0　語義ごとの達成度</h3><ul><li>意味を1つ覚えるたびに達成度と進捗バーが増える表示に変更。</li><li>全義習得のカード数と四択で確認した語義数を補助表示。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.8.0　単語と熟語の整理</h3><ul><li>account forやrun intoなどを独立した熟語カードへ移動。</li><li>移した語義の正誤履歴を引き継ぐ処理を追加。</li></ul></article><article class="panel"><h3>v2.7.0　自己採点で全語義を確認</h3><p>例文から答える形式を自動採点に限定し、活用形の下線表示を調整。</p></article><article class="panel"><h3>v2.6.0　例文で意味を判定</h3><p>自動採点で例文に合う訳を1つ入力し、該当する意味の復習予定を更新。</p></article><article class="panel"><h3>v2.5.0　ダークモード</h3><p>月と太陽のボタンで配色を切り替え、選択を保存。</p></article><article class="panel"><h3>v2.4.0　単語検索</h3><p>全体分析で英語・日本語の両方から検索できるように変更。</p></article><article class="panel"><h3>v2.3.0　単語帳ごとの出題設定</h3><p>上段で出題形式、下段で復習のみ・すべてを選べる配置に変更。</p></article><article class="panel"><h3>v2.2.0　出題形式の切り替え</h3><p>学習中に四択・自己採点・自動採点を選べるように変更。</p></article><article class="panel"><h3>v2.1.0　出題形式の案内</h3><p>教材一覧に出題形式の説明と学習をすぐに始めるボタンを配置。</p></article><article class="panel"><h3>Smart版　入力時間の補正</h3><p>自動採点では入力開始までの時間から3秒を引いて復習判定に利用。</p></article><article class="panel"><h3>Auto版　日本語の入力採点</h3><p>入力した訳を自動採点し、未登録の訳は自分で確認できるように変更。</p></article><article class="panel"><h3>Plus版　四択と自己採点</h3><p>13冊・272枚の教材で、選択肢を使う練習と自力で思い出す練習に対応。</p></article></section><p id="message" role="status">教材を読み込んでいます…</p>
+<section id="home" hidden aria-labelledby="homeTitle"><div class="view-heading"><h2 id="homeTitle" class="page-title" tabindex="-1">トップ</h2>
 <button id="compactHome" aria-pressed="false">見出しだけ</button></div>
 <div id="resumeBar" hidden></div>
 <div class="modePanel">
@@ -623,7 +624,7 @@ main.wrap{padding-top:24px}
 <section id="insights" aria-label="学習分析" hidden></section>
 <span id="announcement" class="sr-only" role="status"></span>
 </div>
-<section class="pickPage" id="choose" hidden><h2 id="chooseTitle" class="page-title" tabindex="-1">単語帳を選ぶ</h2><div id="bookRows"></div></section>
+<section class="pickPage" id="choose" hidden><h2 id="chooseTitle" class="page-title" tabindex="-1">教材一覧</h2><div id="bookRows"></div></section>
 <section id="settings" hidden class="pickPage"><h2 id="settingsTitle" class="page-title" tabindex="-1">設定</h2>
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
@@ -632,7 +633,7 @@ main.wrap{padding-top:24px}
 <button id="getHtml">内蔵19冊のHTMLを保存</button>
 </footer>
 </main>
-<dialog id="help" aria-labelledby="helpTitle"><form method="dialog"><button>閉じる</button></form><h2 id="helpTitle">使い方</h2><p>出題形式を選び、教材の「すべて」または「復習○枚のみ」から始めます。</p><details open><summary>3つの出題形式</summary><ul><li>四択 — 見出しに合う意味を選びます。「分からない」でも回答できます。</li><li>自己採点 — 見出しだけを見て全ての意味を思い出し、答えを開いて言えた意味にチェックします。</li><li>自動採点 — 例文の下線部を日本語で1つ答えます。熟語は下線部全体の意味を答えます。その語義だけに結果が記録されます。</li></ul></details><details><summary>達成度と復習</summary><p>6つの意味のうち2つを覚えたら2／6語義と数えます。直近の自己採点・自動採点の正解が習得数になります。四択の正解は「四択で確認」に別表示します。「全義習得」は全ての意味を覚えたカード数です。教材間の重複を含みます。</p><p>「復習○枚のみ」は要復習のカードだけ。「すべて」は全範囲です。「今日の復習」には復習日が来たカードも含みます。</p></details><details><summary>自動採点が別解を認めないとき</summary><p>採点は登録済みの訳との照合です。正しい訳が未登録なら解説を確かめ、チェックで判定を直すか「許容解を追加・削除」で登録できます。</p></details><details><summary>単語を調べる・ヒントを見る</summary><p>右上の「検索」または「全体分析」の検索で英語・日本語から探せます。解説ではそのカードの全語義と例文を確認できます。出題画面のヒントは表示される場合に利用できます。</p></details><details><summary>記録の保存・アップデート</summary><p>記録はこのブラウザに自動保存します。同じ公開先に上書き更新すると引き継ぎます。別端末や別ブラウザへの移動は「設定」でバックアップを保存し、移動先で読み込みます。</p></details><button type="button" class="primary" id="helpSettings">学習設定・バックアップを開く</button></dialog><dialog id="librarySearch"><form method="dialog"><button>閉じる</button></form><h2>全教材を検索</h2><input id="query" type="search" placeholder="単語・和訳・例文・メモを検索"><p><label><input type="checkbox" id="starred"> お気に入りだけ</label>　<span id="hitCount"></span></p><div id="hits"></div></dialog>
+<dialog id="help" aria-labelledby="helpTitle"><form method="dialog"><button>閉じる</button></form><h2 id="helpTitle">使い方</h2><p>出題形式を選び、教材の「すべて」または「復習○枚のみ」から始めます。</p><details open><summary>3つの出題形式</summary><ul><li>四択 — 見出しに合う意味を選びます。「分からない」でも回答できます。</li><li>自己採点 — 見出しだけを見て全ての意味を思い出し、答えを開いて言えた意味にチェックします。</li><li>自動採点 — 日本語訳と穴埋め例文を見て、空欄の英単語・熟語を入力します。原形・基本形と例文中の形を正解とします。文全体の訳がない例文では、出題する語義の日本語訳を表示します。その語義だけに結果を記録します。</li></ul></details><details><summary>達成度と復習</summary><p>6つの意味のうち2つを覚えたら2／6語義と数えます。直近の自己採点・自動採点の正解が習得数になります。四択の正解は「四択で確認」に別表示します。「全義習得」は全ての意味を覚えたカード数です。教材間の重複を含みます。</p><p>「復習○枚のみ」は要復習のカードだけ。「すべて」は全範囲です。「今日の復習」には復習日が来たカードも含みます。</p></details><details><summary>自動採点が別解を認めないとき</summary><p>英語の綴りを照合します。原形・基本形または例文中の形を入力してください。別解が正しい場合は解説を確かめ、チェックで判定を直せます。以前の日本語入力の中断問題は従来の方式で再開できます。</p></details><details><summary>単語を調べる・ヒントを見る</summary><p>右上の「検索」または「全体分析」の検索で英語・日本語から探せます。解説ではそのカードの全語義と例文を確認できます。出題画面のヒントは表示される場合に利用できます。</p></details><details><summary>記録の保存・アップデート</summary><p>記録はこのブラウザに自動保存します。同じ公開先に上書き更新すると引き継ぎます。別端末や別ブラウザへの移動は「設定」でバックアップを保存し、移動先で読み込みます。</p></details><button type="button" class="primary" id="helpSettings">学習設定・バックアップを開く</button></dialog><dialog id="librarySearch"><form method="dialog"><button>閉じる</button></form><h2>全教材を検索</h2><input id="query" type="search" placeholder="単語・和訳・例文・メモを検索"><p><label><input type="checkbox" id="starred"> お気に入りだけ</label>　<span id="hitCount"></span></p><div id="hits"></div></dialog>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
@@ -1452,7 +1453,7 @@ $("import").onchange=async e=>{
   }catch(err){$("importMsg").textContent=err.message}finally{e.target.value=""}
 };
 $("getHtml").onclick=()=>{
-  const a=element("a");a.download="English-Notebook-2.15.15.html";
+  const a=element("a");a.download="English-Notebook-2.16.0.html";
   a.href=URL.createObjectURL(new Blob([cleanSource.replace(/<html lang="ja" data-external(="")?>/,' <html lang="ja">')],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 function building(code){
@@ -1547,7 +1548,7 @@ const formats = {choice:"四択", recall:"自己採点", written:"自動採点"}
 const descriptions = {
  choice:"見出しに合う意味を一つ選びます。",
  recall:"見出しからすべての意味を答えて自己採点します。",
- written:"英文で使われている意味を1つ入力して採点します。"
+ written:"日本語訳と穴埋め例文を見て、英語を入力して採点します。"
 };
 const prefix=bookKey({file:"decks.tsv"})+":v2:";
 function readData(k){try{return JSON.parse(localStorage.getItem(prefix+k))}catch{return null}}
@@ -1860,7 +1861,7 @@ function startTest(round,type=format,done=[]){
  if(!round.length)return showHome();
  quiz={version:8,stamp:Date.now(),type,round:done.concat(round.map(q=>{
     const mode=type==="retry"?q.mode:type==="daily"?format:type;
-    if(mode!=="choice")return {file:q.file,id:q.id,mode,focus:mode==="written"?(q.focus??bestSense(q,memory(q,q.id))):undefined};
+    if(mode!=="choice")return {file:q.file,id:q.id,mode,enCloze:mode==="written"||undefined,focus:mode==="written"?(q.focus??bestSense(q,memory(q,q.id))):undefined};
     const c=findCard(q),pos=kind(c),grp=sectionOf(q);
     const choices=grp==="phrases"?phrases:grp==="words"?words:bank;
     const blacklist=new Set(avoidGroups.filter(p=>p.includes(c.id)).flat());
@@ -2111,16 +2112,17 @@ window.addEventListener("pageshow",startClock);
 
 function inputStage(box,q){
  const values=meanings(q);
- const label=q.mode==="written"?(sectionOf(q)==="phrases"?"下線部全体の意味を日本語で1つ答えよう。":"下線の単語の意味を日本語で1つ答えよう。"):values.length>1?"この教材で覚える意味は "+values.length+" つ。すべての意味を答えよう。":"日本語で意味を思い浮かべよう。";
+ const label=q.enCloze?"空欄に入る英語を原形・基本形で答えよう。文中の形も正解にします。":q.mode==="written"?(sectionOf(q)==="phrases"?"下線部全体の意味を日本語で1つ答えよう。":"下線の単語の意味を日本語で1つ答えよう。"):values.length>1?"この教材で覚える意味は "+values.length+" つ。すべての意味を答えよう。":"日本語で意味を思い浮かべよう。";
  box.append(element("p",label,"targetLine"));
  const reveal=action("答えを見る",()=>{
   stopClock(q);q.revealed=true;saveProgress();drawQuiz();
  },"primary");
  if(q.mode==="written"){
   const field=element("textarea");
-  field.placeholder="この文での意味を1つ入力";
+  field.placeholder=q.enCloze?"英単語・熟語を入力":"この文での意味を1つ入力";
   field.rows=Math.min(5,Math.max(2,values.length));
-  field.setAttribute("aria-label","自分の日本語訳");
+  field.setAttribute("aria-label",q.enCloze?"自分の英語の解答":"自分の日本語訳");
+  if(q.enCloze){field.lang="en";field.autocapitalize="none";field.autocomplete="off";field.spellcheck=false;field.rows=2;}
   field.maxLength=600;field.value=q.draft||"";
   reveal.disabled=!field.value.trim();
   reveal.textContent="自動採点する";field.addEventListener("compositionstart",()=>stopClock(q),{once:true});field.oninput=()=>{if(field.value.trim())stopClock(q);q.draft=field.value;reveal.disabled=!field.value.trim();saveRound()};
@@ -2217,7 +2219,7 @@ function finishQuiz(box,round){
  const wrong=round.filter(r=>r.status!=="yes");
  const multi=round.filter(r=>r.mode!=="choice"&&meanings(r).length>1);
  const partial=wrong.filter(r=>r.status==="partial").length;
- box.append(element("div",round.some(x=>x.mode!==round[0].mode)?"正解数":round[0].mode==="choice"?"四択の正解数":round[0].mode==="written"?"用例から意味を言えた数":"意味をすべて言えたカード","overline"),element("h2",(round.length-wrong.length)+" / "+round.length,"question"));
+ box.append(element("div",round.some(x=>x.mode!==round[0].mode)?"正解数":round[0].mode==="choice"?"四択の正解数":round[0].mode==="written"?(round[0].enCloze?"英語を答えられた数":"用例から意味を言えた数"):"意味をすべて言えたカード","overline"),element("h2",(round.length-wrong.length)+" / "+round.length,"question"));
  if(multi.length){
   const total=multi.reduce((n,r)=>n+meanings(r).length,0);
   const got=multi.reduce((n,r)=>n+r.checked.filter(Boolean).length,0);
@@ -2234,7 +2236,7 @@ function finishQuiz(box,round){
   const c=findCard(r),d=element("details");
   d.append(element("summary",({yes:"○ ",partial:"△ ",no:"× "})[r.status]+c.word));
   if(r.mode==="written"&&r.focus!=null)d.append(element("p",activeSenses(r)[0].example+"　→　"+meanings(r)[0],"cueBox"));
-  if(r.draft)d.append(element("p","自分の訳　"+r.draft,"myTranslation"));
+  if(r.draft)d.append(element("p",(r.enCloze?"自分の英語　":"自分の訳　")+r.draft,"myTranslation"));
   if(r.mode==="choice"&&r.status==="no")d.append(element("p","選んだ答え　"+r.selected));
   if(r.checked)meanings(r).forEach((v,i)=>d.append(element("p",(r.checked[i]?"✓ ":"要復習　")+v,r.checked[i]?"rightMark":"wrongMark")));
   const m=memory(r,r.id);
@@ -2243,6 +2245,95 @@ function finishQuiz(box,round){
   if(r.checked&&r.status==="partial")d.open=true;
  }
 }
+
+/* English production: use the curated sense-specific spans, without revealing the headword. */
+const englishIrregular={
+ be:["am","is","are","was","were","been","being"],have:["has","had","having"],do:["does","did","done","doing"],
+ go:["goes","went","gone","going"],get:["gets","got","gotten","getting"],take:["takes","took","taken","taking"],
+ make:["makes","made","making"],give:["gives","gave","given","giving"],come:["comes","came","coming"],
+ see:["sees","saw","seen","seeing"],say:["says","said","saying"],tell:["tells","told","telling"],
+ find:["finds","found","finding"],think:["thinks","thought","thinking"],know:["knows","knew","known","knowing"],
+ hold:["holds","held","holding"],keep:["keeps","kept","keeping"],leave:["leaves","left","leaving"],
+ lead:["leads","led","leading"],bring:["brings","brought","bringing"],buy:["buys","bought","buying"],
+ catch:["catches","caught","catching"],teach:["teaches","taught","teaching"],draw:["draws","drew","drawn","drawing"],
+ run:["runs","ran","running"],put:["puts","putting"],set:["sets","setting"],let:["lets","letting"],
+ bear:["bears","bore","borne","born","bearing"],break:["breaks","broke","broken","breaking"],
+ fall:["falls","fell","fallen","falling"],rise:["rises","rose","risen","rising"],arise:["arises","arose","arisen","arising"],
+ write:["writes","wrote","written","writing"],read:["reads","reading"],speak:["speaks","spoke","spoken","speaking"],
+ drive:["drives","drove","driven","driving"],seek:["seeks","sought","seeking"],stand:["stands","stood","standing"],
+ sit:["sits","sat","sitting"],send:["sends","sent","sending"],spend:["spends","spent","spending"],
+ pay:["pays","paid","paying"],mean:["means","meant","meaning"],meet:["meets","met","meeting"],
+ lose:["loses","lost","losing"],win:["wins","won","winning"],feel:["feels","felt","feeling"],
+ deal:["deals","dealt","dealing"],build:["builds","built","building"],mistake:["mistakes","mistook","mistaken","mistaking"],
+ stick:["sticks","stuck","sticking"],strike:["strikes","struck","stricken","striking"],wear:["wears","wore","worn","wearing"],
+ grow:["grows","grew","grown","growing"],throw:["throws","threw","thrown","throwing"],turn:["turns","turned","turning"],
+ understand:["understands","understood","understanding"],lie:["lies","lay","lain","lying"],lay:["lays","laid","laying"],
+ cut:["cuts","cutting"],spread:["spreads","spreading"],shed:["sheds","shedding"],bid:["bids","bidding","bade"],
+ child:["children"],person:["people"],man:["men"],woman:["women"],foot:["feet"],tooth:["teeth"],
+ criterion:["criteria"],phenomenon:["phenomena"],analysis:["analyses"],datum:["data"]
+};
+function englishForms(base){
+ const last=base.slice(-1),stem=base.endsWith("e")?base.slice(0,-1):base;
+ const forms=new Set([base,base+"s",base+"ed",base+"ing",...(englishIrregular[base]||[])]);
+ if(/(?:s|x|z|ch|sh|o)$/.test(base))forms.add(base+"es");
+ if(base.endsWith("e")){forms.add(base+"d");forms.add(stem+"ing")}
+ if(/[^aeiou]y$/.test(base)){forms.add(base.slice(0,-1)+"ies");forms.add(base.slice(0,-1)+"ied")}
+ if(/[^aeiou][aeiou][^aeiouwxy]$/.test(base)){forms.add(base+last+"ed");forms.add(base+last+"ing")}
+ if(base.endsWith("ie"))forms.add(base.slice(0,-2)+"ying");
+ return forms;
+}
+const englishAnswer=text=>normalize(text).replace(/[‘’]/g,"'").replace(/[\u2010-\u2015]/g,"-").replace(/[／/,，;；\n]+/g," ").replace(/[.!?。！？]+$/g,"").replace(/\s+/g," ").trim();
+function clozeSpec(q,c){
+ const sense=activeSenses(q)[0],line=sense?.example||"";
+ const g=meaningGroups[keyFor(q,c.id)];
+ let ranges=g?.examples?.[q.focus]===line?g.ranges?.[q.focus]:null;
+ if(!ranges?.length&&line){
+  const word=c.word.toLowerCase(),lower=line.toLowerCase(),at=lower.indexOf(word);
+  if(at>=0&&!/[a-z]/i.test(line[at-1]||"")&&!/[a-z]/i.test(line[at+word.length]||""))ranges=[[at,at+word.length]];
+ }
+ if(!ranges?.length||ranges.some(([a,b],i)=>a<0||b>line.length||a>=b||(i&&a<ranges[i-1][1])))ranges=[];
+ const surface=ranges.length?ranges.map(([a,b])=>line.slice(a,b)): [c.word];
+ const roots=(c.word.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).filter(w=>!["A","B","C"].includes(w)).map(w=>w.toLowerCase());
+ const tokens=englishAnswer(surface.join(" ")).split(" ").filter(Boolean);
+ const base=tokens.map(w=>{
+  if(roots.includes(w))return w;
+  const candidates=roots.filter(root=>englishForms(root).has(w));
+  return candidates.length===1?candidates[0]:w;
+ });
+ return {line,ranges,surface,tokens,base,meaning:sense?.value||c.meaning,translation:line&&line===c.example?c.translation:""};
+}
+function englishClozePrompt(box,q,c){
+ const spec=clozeSpec(q,c);
+ box.append(element("p",spec.translation?"例文の日本語訳":"出題語義の日本語訳","overline"));
+ box.append(element("p",spec.translation||spec.meaning,"clozeTranslation"));
+ if(!spec.translation)box.append(element("p","文全体の訳が未登録のため、出題する語義を表示しています。","hint"));
+ if(spec.ranges.length){
+  const line=element("p","","cueBox clozeLine");line.lang="en";let pos=0;
+  for(const [a,b] of spec.ranges){line.append(document.createTextNode(spec.line.slice(pos,a)));const gap=element("span","＿＿＿","clozeGap");gap.setAttribute("aria-label","空欄");line.append(gap);pos=b}
+  line.append(document.createTextNode(spec.line.slice(pos)));box.append(line);
+ }else box.append(element("p","このカードは穴埋め用例文がないため、意味から英語を答えてください。","hint"));
+ if(spec.ranges.length>1)box.append(element("p","複数の空欄は左から順番に、スペースまたは / で区切って入力。","hint"));
+}
+function englishClozeReview(box,q,c){
+ const spec=clozeSpec(q,c),answer=englishAnswer(q.draft).split(" ").filter(Boolean);
+ const ok=!q.skipped&&answer.length===spec.tokens.length&&answer.every((v,i)=>v===spec.tokens[i]||v===spec.base[i]);
+ q.checked??=[ok];
+ const panel=element("section","","checkPanel");
+ panel.append(element("h3",q.skipped?"未回答":ok?"正解":"不一致・要確認"),element("p","原形・基本形","overline"));
+ const correct=element("p",spec.base.join(" "),"meaning");correct.lang="en";panel.append(correct);
+ if(spec.tokens.join(" ")!==spec.base.join(" "))panel.append(element("p","例文での形　"+spec.surface.join(" / "),"hint"));
+ if(q.draft)panel.append(element("p","あなたの解答","overline"),element("div",q.draft,"myTranslation"));
+ panel.append(element("p",spec.meaning,"explain"));
+ const row=element("label","","sense"),check=element("input");check.type="checkbox";check.checked=!!q.checked[0];
+ row.append(check,element("span","この語義を正しく答えられた"));panel.append(row);
+ const commit=action("",()=>submitGrade(q,q.checked[0]?"yes":"no"),"primary");
+ function refresh(){commit.textContent=q.checked[0]?"正解で確定":"要復習で確定";saveRound()}
+ check.onchange=()=>{q.checked[0]=check.checked;refresh()};
+ box.append(panel,notesFor(q,c));
+ const detail=element("details","","extrasOnly");detail.append(element("summary","例文・用法・メモ"));explain(detail,q,c);box.append(detail);
+ const actions=element("div","","rating");actions.append(commit);box.append(actions);refresh();
+}
+
 function exampleLine(q,c){
  const line=activeSenses(q)[0].example, cue=element("p","","cueBox");cue.lang="en";
  const group=meaningGroups[keyFor(q,c.id)];
@@ -2262,7 +2353,7 @@ function drawQuiz(){pauseClock();
  saveRound();window.speechSynthesis?.cancel();
  const root=$("exam"),{round,i}=quiz,end=i===round.length,q=round[i];
  const head=element("div","","view-heading"),bar=element("progress"),box=element("article","","card");
- head.append(element("strong",end?"テスト結果":formats[q.mode]+"　"+(i+1)+" / "+round.length),action(end?"教材一覧に戻る":"中断する",()=>showHome()));
+ head.append(element("strong",end?"テスト結果":formats[q.mode]+"　"+(i+1)+" / "+round.length),action(end?"トップに戻る":"中断する",()=>showHome()));
  bar.max=round.length;bar.value=round.filter(r=>r.status).length;
  root.replaceChildren(head,bar,box);
  if(end)finishQuiz(box,round);
@@ -2273,7 +2364,7 @@ function drawQuiz(){pauseClock();
     const chosen=id===q.mode;
     const button=action((chosen?"✓ ":"")+title,()=>{
      if(chosen||q!==quiz.round[quiz.i])return;
-     if(q.draft&&!confirm("入力中の訳を消して、この問題から形式を変えますか？"))return;
+     if(q.draft&&!confirm("入力中の解答を消して、この問題から形式を変えますか？"))return;
      format=id;storeData("directionMode",id);
      startTest(round.slice(i),id,round.slice(0,i));
     });
@@ -2283,9 +2374,11 @@ function drawQuiz(){pauseClock();
   }
   const c=findCard(q),top=element("div","","toolrow");
   top.append(element("span",books.find(b=>b.file===q.file).name.split("｜")[0],"category"),toolsFor(q,c,q.status||q.revealed));box.append(top);
-  const word=element("h2",c.word,"question");word.lang="en";box.append(word);
-  if(q.mode==="written")box.append(exampleLine(q,c));
+  if(!q.enCloze||q.revealed||q.status){const word=element("h2",c.word,"question");word.lang="en";box.append(word)}
+  if(q.enCloze&&!q.revealed&&!q.status)englishClozePrompt(box,q,c);
+  else if(q.mode==="written")box.append(exampleLine(q,c));
   if(q.mode==="choice")choiceStage(box,q,c);
+  else if(q.revealed&&q.enCloze)englishClozeReview(box,q,c);
   else if(q.revealed&&q.mode==="written")manualReview(box,q,c);else if(q.revealed)compareStage(box,q,c);
   else inputStage(box,q);
  }
