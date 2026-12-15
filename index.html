@@ -9,8 +9,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="英語学習ノート">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192940'/%3E%3Cpath d='M5 7L15 10V26L5 23ZM27 7L17 10V26L27 23Z' fill='%23f3d790'/%3E%3C/svg%3E">
-<title>英語学習ノート v2.15.12</title>
+<title>英語学習ノート v2.15.13</title>
 <style>
+/* Honor the notebook's own theme, including in browsers with automatic darkening. */
+:root { color-scheme: light; color-scheme: only light; }
+
 :root{font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:var(--c192940,#192940);background:var(--bf7f4ed,#f7f4ed);--navy:#192940;--paper:#fffdfa;--line:#ddd8cb;--muted:#586476;--gold:#f3d790;--green:#1b624f}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button,input,select{color:inherit}button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.65rem .9rem;font-weight:700}button:hover,select:hover{border-color:#aa9e8a}button:disabled{opacity:.48;cursor:default}a{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a06d1a;outline-offset:3px}[hidden]{display:none!important}
 .wrap{width:min(880px,calc(100% - 36px));margin:auto}.top{background:var(--navy);color:white;border-bottom:4px solid var(--gold);padding:30px 0 29px}.top .wrap{display:flex;align-items:end;justify-content:space-between;gap:20px}.kicker{margin:0 0 8px;color:var(--gold);font-size:.82rem;letter-spacing:.1em;font-weight:700}h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(1.8rem,6vw,2.7rem);margin:0;letter-spacing:.06em}.total{color:#f7e8c3;white-space:nowrap;font-size:.9rem}
@@ -346,7 +349,7 @@ body:has(#exam:not([hidden])) .top{display:none}
 #foundWords .tools{flex-wrap:wrap}
 #foundWords>button{width:100%}
 
-:root.dark{color-scheme:dark;--paper:#1b2839;--line:#405169;--muted:#b4c5d8;--ink:#ecf1f8;--navy:#213951;--success:#86d9bf;--green:#24735d;--c192940:#ecf1f8;--bf7f4ed:#101925;--bf5ead0:#473821;--c624814:#ffc98e;--c6d4410:#ffc98e;--bfff3d7:#473821;--be2cc9b:#47596b;--bf6f5ef:#2b394b;--c876127:#ffc98e;--c92443e:#ffac9e;--c365989:#ceddf0;--c216959:#8ce0c6;--bf0efe8:#2b394b;--c124d3f:#8ce0c6;--be7f6ee:#183e37;--c90341f:#ffac9e;--bfff0ea:#502b2f;--c38495c:#ceddf0;--bebeae3:#2b394b;--c794322:#ffc98e;--c206552:#8ce0c6;--c8c381f:#ffac9e;--bf6f6f1:#2b394b;--bffedbb:#473821;--c845006:#ffc98e;--c152d47:#ceddf0;--bfff1cf:#473821;--beceeea:#2b394b;--bffffff:#1d2a3b;--bfffefa:#1d2a3b;--c152c47:#ceddf0;--c18634f:#8ce0c6;--bedf1f2:#2b394b;--bffedbe:#473821;--c475970:#ceddf0;--bedf1f5:#2b394b;--c243952:#ceddf0;--c204765:#ceddf0;--be6f3ee:#183e37;--c124534:#8ce0c6;--c954315:#ffac9e;--c465e76:#ceddf0;--be0f1ec:#293e57;--c175743:#8ce0c6;--bfbeccb:#473821;--c76491b:#ffc98e;--bdfeafa:#293e57;--c214873:#ceddf0;--bece5f3:#382e4d;--c553777:#c9afff;--c254767:#ceddf0;--bedf3f7:#2b394b;--c15725a:#8ce0c6;--bedf8f2:#183e37;--c123d31:#8ce0c6;--bdcf2e9:#293e57;--c12614b:#8ce0c6;--c405366:#ceddf0;--beef1ef:#2b394b;--c16324a:#ceddf0;--bd1ebdd:#293e57;--c43556b:#ceddf0;--c17324a:#ceddf0;--c436658:#8ce0c6;--c165d4e:#8ce0c6;}
+:root.dark{color-scheme:dark;color-scheme:only dark;--paper:#1b2839;--line:#405169;--muted:#b4c5d8;--ink:#ecf1f8;--navy:#213951;--success:#86d9bf;--green:#24735d;--c192940:#ecf1f8;--bf7f4ed:#101925;--bf5ead0:#473821;--c624814:#ffc98e;--c6d4410:#ffc98e;--bfff3d7:#473821;--be2cc9b:#47596b;--bf6f5ef:#2b394b;--c876127:#ffc98e;--c92443e:#ffac9e;--c365989:#ceddf0;--c216959:#8ce0c6;--bf0efe8:#2b394b;--c124d3f:#8ce0c6;--be7f6ee:#183e37;--c90341f:#ffac9e;--bfff0ea:#502b2f;--c38495c:#ceddf0;--bebeae3:#2b394b;--c794322:#ffc98e;--c206552:#8ce0c6;--c8c381f:#ffac9e;--bf6f6f1:#2b394b;--bffedbb:#473821;--c845006:#ffc98e;--c152d47:#ceddf0;--bfff1cf:#473821;--beceeea:#2b394b;--bffffff:#1d2a3b;--bfffefa:#1d2a3b;--c152c47:#ceddf0;--c18634f:#8ce0c6;--bedf1f2:#2b394b;--bffedbe:#473821;--c475970:#ceddf0;--bedf1f5:#2b394b;--c243952:#ceddf0;--c204765:#ceddf0;--be6f3ee:#183e37;--c124534:#8ce0c6;--c954315:#ffac9e;--c465e76:#ceddf0;--be0f1ec:#293e57;--c175743:#8ce0c6;--bfbeccb:#473821;--c76491b:#ffc98e;--bdfeafa:#293e57;--c214873:#ceddf0;--bece5f3:#382e4d;--c553777:#c9afff;--c254767:#ceddf0;--bedf3f7:#2b394b;--c15725a:#8ce0c6;--bedf8f2:#183e37;--c123d31:#8ce0c6;--bdcf2e9:#293e57;--c12614b:#8ce0c6;--c405366:#ceddf0;--beef1ef:#2b394b;--c16324a:#ceddf0;--bd1ebdd:#293e57;--c43556b:#ceddf0;--c17324a:#ceddf0;--c436658:#8ce0c6;--c165d4e:#8ce0c6;}
 .dark dialog,.dark textarea,.dark input,.dark select{background-color:#152334;color:#eef3f9}
 .dark dialog{border-color:var(--line)}.dark dialog::backdrop{background:rgb(0 5 13 / 70%)}
 .dark input::placeholder,.dark textarea::placeholder{color:#a6b7cb}
@@ -480,7 +483,7 @@ main.wrap{padding-top:24px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.15.12</small></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button><button id="lookup">検索</button><button id="helpOpen" aria-haspopup="dialog">使い方</button></div></div></header>
+<header class="top"><div class="wrap"><div><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.15.13</small></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button><button id="lookup">検索</button><button id="helpOpen" aria-haspopup="dialog">使い方</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
 <button id="navHome" aria-current="page">教材一覧</button>
 <button id="pickerSegment">選ぶ</button>
@@ -1412,7 +1415,7 @@ $("import").onchange=async e=>{
   }catch(err){$("importMsg").textContent=err.message}finally{e.target.value=""}
 };
 $("getHtml").onclick=()=>{
-  const a=element("a");a.download="English-Notebook-2.15.12.html";
+  const a=element("a");a.download="English-Notebook-2.15.13.html";
   a.href=URL.createObjectURL(new Blob([cleanSource.replace(/<html lang="ja" data-external(="")?>/,' <html lang="ja">')],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 function building(code){
