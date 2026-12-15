@@ -649,7 +649,7 @@ main.wrap{padding-top:24px}
 <section id="settings" hidden class="pickPage"><h2 id="settingsTitle" class="page-title" tabindex="-1">設定</h2>
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
-<h3>Lumen（ルーメン）</h3><p>メジャー v2 の世代名。</p><h3>受験日・復習設定</h3><p>次の試験が35日以内なら目標想起率92%、14日以内なら94%。重要語は最大1ポイント加算。候補日は変更できます。空欄で通常モード。</p><label>受験予定日（1行1日）<textarea id="nnExamDates" rows="6" style="width:100%;box-sizing:border-box"></textarea></label><p>解答速度は30件以上の同形式の正解中央値で評価。四択だけでは定着になりません。</p><button id="nnBackup">更新前の退避記録を書き出す</button><p>学習方法は右上の「使い方」で確認できます。</p><h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
+<h3>Lumen（ルーメン）</h3><p>メジャー版の世代名：v1 Seed（シード）、v2 Lumen（ルーメン）。</p><h3>受験日・復習設定</h3><p>次の試験が35日以内なら目標想起率92%、14日以内なら94%。重要語は最大1ポイント加算。候補日は変更できます。空欄で通常モード。</p><label>受験予定日（1行1日）<textarea id="nnExamDates" rows="6" style="width:100%;box-sizing:border-box"></textarea></label><p>解答速度は30件以上の同形式の正解中央値で評価。四択だけでは定着になりません。</p><button id="nnBackup">更新前の退避記録を書き出す</button><p>学習方法は右上の「使い方」で確認できます。</p><h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
 <button id="backup" class="primary">バックアップを保存</button><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></section><footer id="footer" hidden><div>学習記録はこのブラウザに保存されます。</div>
 <button id="getHtml">内蔵19冊のHTMLを保存</button>
 </footer>
@@ -854,11 +854,11 @@ function setView(view) {pauseClock();if(view!=="exam"&&quiz&&!$("exam").hidden)s
 }
 
 function senseProgress(book,items=book.cards){
- const out={known:0,review:0,fresh:0,recognized:0};
+ const out={known:0,review:0,fresh:0,recognized:0,legacy:0};
  for(const c of items){
   const m=memory(book,c.id);
   for(const s of senses(book,c)){
-   const r=m.results?.[s.value],choice=m.recognition?.[s.value];
+   const r=m.results?.[s.value],choice=m.recognition?.[s.value];if(r?.legacy?.last===true||!r?.nn&&r?.last===true)out.legacy++;
    if(m.missing?.includes(s.value)||r?.last===false)out.review++;
    else if(nnFullSense(m,s))out.known++;
    else {out.fresh++;if(choice?.ok===true)out.recognized++}
@@ -866,7 +866,7 @@ function senseProgress(book,items=book.cards){
  }
  out.total=out.known+out.review+out.fresh;return out;
 }
-function senseSummary(p){return `語義 ${p.known} / ${p.total} 習得（${p.total?Math.round(100*p.known/p.total):0}%）・要復習 ${p.review}・未定着 ${p.fresh}`}
+function senseSummary(p){return `語義 ${p.known} / ${p.total} 習得（${p.total?Math.round(100*p.known/p.total):0}%）・要復習 ${p.review}・未定着 ${p.fresh}${p.legacy?`（旧版確認済み ${p.legacy}）`:""}`}
 
 function libraryProgress() {
   return books.filter((book) => !book.error).map((book) => ({
@@ -1546,7 +1546,7 @@ function saveSenses(q,m,ok){
   const state=NN.review(states[mode],success,nnDay(),success?ratio:null,nnDates(),nnWeight(s,m));states[mode]=state;
   const anyWrong=Object.values(states).some(x=>!x.ok);
   const due=NN.iso(Math.min(...Object.values(states).map(x=>NN.due(x,nnDay(),nnDates(),nnWeight(s,m)))));
-  Object.defineProperty(m.results,value,{enumerable:true,writable:true,configurable:true,value:{...old,nn:states,stage:success?Math.max(old.stage||0,Math.min(5,state.days)):0,due,total:(old.total||0)+1,right:(old.right||0)+Number(success),last:!anyWrong,day:todayKey(),speed:speedBand(q),mode:q.mode}});
+  Object.defineProperty(m.results,value,{enumerable:true,writable:true,configurable:true,value:{...old,legacy:old.legacy??(!old.nn&&old.total?{last:old.last,total:old.total,right:old.right,day:old.day,due:old.due,stage:old.stage}:undefined),nn:states,stage:success?Math.max(old.stage||0,Math.min(5,state.days)):0,due,total:(old.total||0)+1,right:(old.right||0)+Number(success),last:!anyWrong,day:todayKey(),speed:speedBand(q),mode:q.mode}});
   if(anyWrong)missing.add(value);else missing.delete(value);
  });
  const ss=senses(q,findCard(q));m.missing=ss.map(s=>s.value).filter(v=>missing.has(v));
@@ -1657,7 +1657,7 @@ try{
 if(!Object.hasOwn(formats,format))format="recall";
 if(!validSessionData(resume))resume=null;
 else resume.round=resume.round.map((q,i)=>i>=resume.i&&q.mode==="recall"&&q.focus!=null?{file:q.file,id:q.id,mode:q.mode}:q);
-function validSessionData(value){return value?.version===8 && Array.isArray(value.round)}
+function validSessionData(value){return value?.version===8&&Array.isArray(value.round)&&Number.isInteger(value.i)&&value.i>=0&&value.i<value.round.length&&value.round.every(q=>q&&typeof q.file==="string"&&typeof q.id==="string"&&Object.hasOwn(formats,q.mode))}
 const keyFor=(b,id)=>b.file+"|"+id;
 const memory=(b,id)=>db.cards[keyFor(b,id)]||{};
 const todayKey=()=>dayKey(new Date());
@@ -1669,8 +1669,8 @@ function nnFullSense(m,s){return NN.mastered(nnState(m,s,"recall"))&&NN.mastered
 function nnFull(b,c){return senses(b,c).every(s=>nnFullSense(memory(b,c.id),s))}
 function nnCandidate(m,s,mode){
  const old=m.results?.[s.value],p=nnState(m,s,mode),recogn=m.recognition?.[s.value],seen=!!(p||old?.total||recogn||m.choice?.total||m.recalled);
- const wrong=mode==="choice"?recogn?.ok===false:!p&&(old?.last===false||m.missing?.includes(s.value));
- const legacy=mode==="choice"?Infinity:old?.due?NN.dayNum(old.due):Infinity;
+ const wrong=mode==="choice"?recogn?.ok===false:!p&&!Object.keys(old?.nn||{}).length&&(old?.last===false||m.missing?.includes(s.value));
+ const legacy=mode==="choice"||Object.keys(old?.nn||{}).length?Infinity:old?.due?NN.dayNum(old.due):Infinity;
  return NN.item(p,nnDay(),nnDates(),nnWeight(s,m),seen,wrong,Number.isFinite(legacy)?legacy:Infinity)
 }
 function nnQuestion(q,mode=format){
@@ -1734,7 +1734,7 @@ function candidates(scope=$("scope").value,pool=$("pool").value,type=format){
  return type==="written"&&$("level").value?focusItems(out,$("level").value):out;
 }
 function planned(list,n,priority=true,adaptive=false){
- const scored=shuffleList(list).map(q=>({key:keyFor(q,q.id),item:q,...nnQuestion(q,format)}));
+ const scored=shuffleList(list).map(q=>({key:keyFor(q,q.id),item:q,...nnQuestion(q,q.focus!=null?"written":format)}));
  if(adaptive)return NN.pick(scored,n,nnDay(),nnDates());
  if(priority)scored.sort(NN.compare);
  const seen=new Set(),out=[];for(const x of scored){const k=x.key+(x.item.focus!=null?"|"+x.item.focus:"");if(seen.has(k))continue;seen.add(k);out.push(x.item)}
@@ -1984,7 +1984,7 @@ function startTest(round,type=format,done=[]){
  if(!round.length)return showHome();
  quiz={version:8,stamp:Date.now(),type,round:done.concat(round.map(q=>{
     const mode=type==="retry"?q.mode:type==="daily"?format:type;
-    if(mode!=="choice")return {file:q.file,id:q.id,mode,enCloze:mode==="written"||undefined,focus:mode==="written"?(q.focus??bestSense({...q,mode},memory(q,q.id))):undefined};
+    if(mode!=="choice")return {file:q.file,id:q.id,mode,enCloze:mode==="written"?(type==="retry"?(q.enCloze??true):true):undefined,focus:mode==="written"?(q.focus??bestSense({...q,mode},memory(q,q.id))):undefined};
     const c=findCard(q),pos=kind(c),grp=sectionOf(q);
     const choices=grp==="phrases"?phrases:grp==="words"?words:bank;
     const blacklist=new Set(avoidGroups.filter(p=>p.includes(c.id)).flat());
