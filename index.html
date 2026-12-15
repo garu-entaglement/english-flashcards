@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="英語学習ノート">
 
-<title>英語学習ノート v2.16.3</title>
+<title>英語学習ノート v2.17.0 Lumen</title>
 <style>
 /* Honor the notebook's own theme, including in browsers with automatic darkening. */
 :root { color-scheme: light; color-scheme: only light; }
@@ -541,15 +541,15 @@ main.wrap{padding-top:24px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><h1><a href="#" class="home-link" id="brand"><svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#ffefc2" d="M2 5 8 4 15 7v22l-7-4-6 1z"/><path fill="#f3d790" d="m17 7 7-3 6 1v21l-6-1-7 4z"/><path fill="#192940" d="M5 10h7v2H7v3h4v2H7v3h5v2H5zm15 0h2l5 8v-8h2v12h-2l-5-8v8h-2z"/></svg><span class="brandText"><span class="brandName">英語学習ノート</span><small class="brandVersion">v2.16.3</small></span></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button id="lookup" type="button" aria-label="検索" title="検索"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="lookupLabel">検索</span></button><button id="helpOpen" aria-haspopup="dialog">使い方</button><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button></div></div></header>
+<header class="top"><div class="wrap"><div><h1><a href="#" class="home-link" id="brand"><svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#ffefc2" d="M2 5 8 4 15 7v22l-7-4-6 1z"/><path fill="#f3d790" d="m17 7 7-3 6 1v21l-6-1-7 4z"/><path fill="#192940" d="M5 10h7v2H7v3h4v2H7v3h5v2H5zm15 0h2l5 8v-8h2v12h-2l-5-8v8h-2z"/></svg><span class="brandText"><span class="brandName">英語学習ノート</span><small class="brandVersion">v2.17.0 Lumen</small></span></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button id="lookup" type="button" aria-label="検索" title="検索"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="lookupLabel">検索</span></button><button id="helpOpen" aria-haspopup="dialog">使い方</button><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
 <button id="navHome" aria-current="page">トップ</button>
 <button id="pickerSegment">教材一覧</button>
 <button id="navOverall">全体分析</button>
-<button id="navNews" data-release="2.16.0">News</button><button id="prefs">設定</button>
+<button id="navNews" data-release="2.17.0">News</button><button id="prefs">設定</button>
 </div></nav>
 <main class="wrap">
-<section id="news" hidden aria-labelledby="newsTitle"><h2 id="newsTitle" class="page-title" tabindex="-1">News</h2><p class="hint">メジャー・マイナー更新を新しい順に掲載しています。</p><article class="panel"><small>2026-12-15</small><h3>v2.16.0　英語穴埋め式の自動採点</h3><ul><li>日本語訳と穴埋め例文から英単語・熟語を入力。原形・基本形と例文中の形を採点します。</li><li>トップ・教材一覧のメニュー表記を統一。</li><li>従来の四択・自己採点と語義ごとの学習記録を維持。</li></ul></article><article class="panel"><small>2026-12-15</small><h3>v2.15.0　メニューと設定画面</h3><p>メニューを5等分し、「選ぶ」で単語帳一覧を画面内に表示。設定も通常のページに変更しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.14.0　戻る操作とNews通知</h3><p>端末やブラウザの「戻る」で一つ上の画面へ戻れます。学習中は中断位置を保存します。Newsの赤い丸はメジャー更新とマイナー更新で表示します。末尾だけが変わるパッチ更新も履歴に残り、既読・未読の状態を引き継ぎます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.13.0　メニューと配色の改善</h3><p>教材一覧・単語帳を選ぶ・全体分析・News・設定の順に統一。設定を右上からメニューに移動。明暗両モードの配色を調整し、旧版の更新履歴を追加。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.12.0　Newsに未読マークを追加</h3><p>未読の更新があると、Newsに赤い丸が付きます。開くと消え、当時は更新ごとに再表示していました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.11.0（旧表記 2.10.1）　復習する意味の順番を調整</h3><ul><li>自動採点で同じ単語に複数の意味があるときは、誤答した意味、復習日が来た意味、未確認の意味の順に優先します。</li><li>復習日前に正解しても、その意味の復習段階と次回予定が先に進まないようにしました。</li><li>バージョン番号を3段階に統一しました。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.10.0　Newsと使い方</h3><ul><li>ナビゲーションにNewsを追加。</li><li>右上に使い方を追加。学習形式・達成度・復習・保存を説明。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.9.0　語義ごとの達成度</h3><ul><li>意味を1つ覚えるたびに達成度と進捗バーが増える表示に変更。</li><li>全義習得のカード数と四択で確認した語義数を補助表示。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.8.0　単語と熟語の整理</h3><ul><li>account forやrun intoなどを独立した熟語カードへ移動。</li><li>移した語義の正誤履歴を引き継ぐ処理を追加。</li></ul></article><article class="panel"><h3>v2.7.0　自己採点で全語義を確認</h3><p>例文から答える形式を自動採点に限定し、活用形の下線表示を調整。</p></article><article class="panel"><h3>v2.6.0　例文で意味を判定</h3><p>自動採点で例文に合う訳を1つ入力し、該当する意味の復習予定を更新。</p></article><article class="panel"><h3>v2.5.0　ダークモード</h3><p>月と太陽のボタンで配色を切り替え、選択を保存。</p></article><article class="panel"><h3>v2.4.0　単語検索</h3><p>全体分析で英語・日本語の両方から検索できるように変更。</p></article><article class="panel"><h3>v2.3.0　単語帳ごとの出題設定</h3><p>上段で出題形式、下段で復習のみ・すべてを選べる配置に変更。</p></article><article class="panel"><h3>v2.2.0　出題形式の切り替え</h3><p>学習中に四択・自己採点・自動採点を選べるように変更。</p></article><article class="panel"><h3>v2.1.0　出題形式の案内</h3><p>教材一覧に出題形式の説明と学習をすぐに始めるボタンを配置。</p></article><article class="panel"><h3>Smart版　入力時間の補正</h3><p>自動採点では入力開始までの時間から3秒を引いて復習判定に利用。</p></article><article class="panel"><h3>Auto版　日本語の入力採点</h3><p>入力した訳を自動採点し、未登録の訳は自分で確認できるように変更。</p></article><article class="panel"><h3>Plus版　四択と自己採点</h3><p>13冊・272枚の教材で、選択肢を使う練習と自力で思い出す練習に対応。</p></article></section><p id="message" role="status">教材を読み込んでいます…</p>
+<section id="news" hidden aria-labelledby="newsTitle"><h2 id="newsTitle" class="page-title" tabindex="-1">News</h2><p class="hint">メジャー・マイナー更新を新しい順に掲載しています。</p><article class="panel"><small>2026-12-15</small><h3>v2.17.0 Lumen（ルーメン）　学習エンジンの刷新</h3><p>語義・能力別の復習、重要語の優先、個人別の速度評価、試験日対応。四択だけでは定着になりません。旧版の学習記録は保持します。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.16.0　英語穴埋め式の自動採点</h3><ul><li>日本語訳と穴埋め例文から英単語・熟語を入力。原形・基本形と例文中の形を採点します。</li><li>トップ・教材一覧のメニュー表記を統一。</li><li>従来の四択・自己採点と語義ごとの学習記録を維持。</li></ul></article><article class="panel"><small>2026-12-15</small><h3>v2.15.0　メニューと設定画面</h3><p>メニューを5等分し、「選ぶ」で単語帳一覧を画面内に表示。設定も通常のページに変更しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.14.0　戻る操作とNews通知</h3><p>端末やブラウザの「戻る」で一つ上の画面へ戻れます。学習中は中断位置を保存します。Newsの赤い丸はメジャー更新とマイナー更新で表示します。末尾だけが変わるパッチ更新も履歴に残り、既読・未読の状態を引き継ぎます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.13.0　メニューと配色の改善</h3><p>教材一覧・単語帳を選ぶ・全体分析・News・設定の順に統一。設定を右上からメニューに移動。明暗両モードの配色を調整し、旧版の更新履歴を追加。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.12.0　Newsに未読マークを追加</h3><p>未読の更新があると、Newsに赤い丸が付きます。開くと消え、当時は更新ごとに再表示していました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.11.0（旧表記 2.10.1）　復習する意味の順番を調整</h3><ul><li>自動採点で同じ単語に複数の意味があるときは、誤答した意味、復習日が来た意味、未確認の意味の順に優先します。</li><li>復習日前に正解しても、その意味の復習段階と次回予定が先に進まないようにしました。</li><li>バージョン番号を3段階に統一しました。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.10.0　Newsと使い方</h3><ul><li>ナビゲーションにNewsを追加。</li><li>右上に使い方を追加。学習形式・達成度・復習・保存を説明。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.9.0　語義ごとの達成度</h3><ul><li>意味を1つ覚えるたびに達成度と進捗バーが増える表示に変更。</li><li>全義定着のカード数と四択で確認した語義数を補助表示。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.8.0　単語と熟語の整理</h3><ul><li>account forやrun intoなどを独立した熟語カードへ移動。</li><li>移した語義の正誤履歴を引き継ぐ処理を追加。</li></ul></article><article class="panel"><h3>v2.7.0　自己採点で全語義を確認</h3><p>例文から答える形式を自動採点に限定し、活用形の下線表示を調整。</p></article><article class="panel"><h3>v2.6.0　例文で意味を判定</h3><p>自動採点で例文に合う訳を1つ入力し、該当する意味の復習予定を更新。</p></article><article class="panel"><h3>v2.5.0　ダークモード</h3><p>月と太陽のボタンで配色を切り替え、選択を保存。</p></article><article class="panel"><h3>v2.4.0　単語検索</h3><p>全体分析で英語・日本語の両方から検索できるように変更。</p></article><article class="panel"><h3>v2.3.0　単語帳ごとの出題設定</h3><p>上段で出題形式、下段で復習のみ・すべてを選べる配置に変更。</p></article><article class="panel"><h3>v2.2.0　出題形式の切り替え</h3><p>学習中に四択・自己採点・自動採点を選べるように変更。</p></article><article class="panel"><h3>v2.1.0　出題形式の案内</h3><p>教材一覧に出題形式の説明と学習をすぐに始めるボタンを配置。</p></article><article class="panel"><h3>Smart版　入力時間の補正</h3><p>自動採点では入力開始までの時間から3秒を引いて復習判定に利用。</p></article><article class="panel"><h3>Auto版　日本語の入力採点</h3><p>入力した訳を自動採点し、未登録の訳は自分で確認できるように変更。</p></article><article class="panel"><h3>Plus版　四択と自己採点</h3><p>13冊・272枚の教材で、選択肢を使う練習と自力で思い出す練習に対応。</p></article></section><p id="message" role="status">教材を読み込んでいます…</p>
 <section id="home" hidden aria-labelledby="homeTitle"><div class="view-heading"><h2 id="homeTitle" class="page-title" tabindex="-1">トップ</h2>
 <button id="compactHome" aria-pressed="false">見出しだけ</button></div>
 <div id="resumeBar" hidden></div>
@@ -649,12 +649,12 @@ main.wrap{padding-top:24px}
 <section id="settings" hidden class="pickPage"><h2 id="settingsTitle" class="page-title" tabindex="-1">設定</h2>
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
-<p>学習方法は右上の「使い方」で確認できます。</p><h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
+<h3>Lumen（ルーメン）</h3><p>メジャー v2 の世代名。</p><h3>受験日・復習設定</h3><p>次の試験が35日以内なら目標想起率92%、14日以内なら94%。重要語は最大1ポイント加算。候補日は変更できます。空欄で通常モード。</p><label>受験予定日（1行1日）<textarea id="nnExamDates" rows="6" style="width:100%;box-sizing:border-box"></textarea></label><p>解答速度は30件以上の同形式の正解中央値で評価。四択だけでは定着になりません。</p><button id="nnBackup">更新前の退避記録を書き出す</button><p>学習方法は右上の「使い方」で確認できます。</p><h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
 <button id="backup" class="primary">バックアップを保存</button><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></section><footer id="footer" hidden><div>学習記録はこのブラウザに保存されます。</div>
 <button id="getHtml">内蔵19冊のHTMLを保存</button>
 </footer>
 </main>
-<dialog id="help" aria-labelledby="helpTitle"><form method="dialog"><button>閉じる</button></form><h2 id="helpTitle">使い方</h2><p>出題形式を選び、教材の「すべて」または「復習○枚のみ」から始めます。</p><details open><summary>3つの出題形式</summary><ul><li>四択 — 見出しに合う意味を選びます。「分からない」でも回答できます。</li><li>自己採点 — 見出しだけを見て全ての意味を思い出し、答えを開いて言えた意味にチェックします。</li><li>自動採点 — 日本語訳と穴埋め例文を見て、空欄の英単語・熟語を入力します。原形・基本形と例文中の形を正解とします。標準教材では例文全体の和訳を表示します。追加教材で全文訳がない場合は、出題する語義の日本語訳を表示します。その語義だけに結果を記録します。</li></ul></details><details><summary>達成度と復習</summary><p>6つの意味のうち2つを覚えたら2／6語義と数えます。直近の自己採点・自動採点の正解が習得数になります。四択の正解は「四択で確認」に別表示します。「全義習得」は全ての意味を覚えたカード数です。教材間の重複を含みます。</p><p>「復習○枚のみ」は要復習のカードだけ。「すべて」は全範囲です。「今日の復習」には復習日が来たカードも含みます。</p></details><details><summary>自動採点が別解を認めないとき</summary><p>英語の綴りを照合します。原形・基本形または例文中の形を入力してください。別解が正しい場合は解説を確かめ、チェックで判定を直せます。以前の日本語入力の中断問題は従来の方式で再開できます。</p></details><details><summary>単語を調べる・ヒントを見る</summary><p>右上の「検索」または「全体分析」の検索で英語・日本語から探せます。解説ではそのカードの全語義と例文を確認できます。出題画面のヒントは表示される場合に利用できます。</p></details><details><summary>記録の保存・アップデート</summary><p>記録はこのブラウザに自動保存します。同じ公開先に上書き更新すると引き継ぎます。別端末や別ブラウザへの移動は「設定」でバックアップを保存し、移動先で読み込みます。</p></details><button type="button" class="primary" id="helpSettings">学習設定・バックアップを開く</button></dialog><dialog id="librarySearch"><form method="dialog"><button>閉じる</button></form><h2>全教材を検索</h2><input id="query" type="search" placeholder="単語・和訳・例文・メモを検索"><p><label><input type="checkbox" id="starred"> お気に入りだけ</label>　<span id="hitCount"></span></p><div id="hits"></div></dialog>
+<dialog id="help" aria-labelledby="helpTitle"><form method="dialog"><button>閉じる</button></form><h2 id="helpTitle">使い方</h2><p>出題形式を選び、教材の「すべて」または「復習○枚のみ」から始めます。</p><details open><summary>3つの出題形式</summary><ul><li>四択 — 見出しに合う意味を選びます。「分からない」でも回答できます。</li><li>自己採点 — 見出しだけを見て全ての意味を思い出し、答えを開いて言えた意味にチェックします。</li><li>自動採点 — 日本語訳と穴埋め例文を見て、空欄の英単語・熟語を入力します。原形・基本形と例文中の形を正解とします。標準教材では例文全体の和訳を表示します。追加教材で全文訳がない場合は、出題する語義の日本語訳を表示します。その語義だけに結果を記録します。</li></ul></details><details><summary>達成度と復習</summary><p>6つの意味のうち2つを覚えたら2／6語義と数えます。両方の自力想起形式で異なる3日以上に正解し、7日以上空いた確認に成功した語義を定着数にします。旧版の履歴は保持します。四択の正解は「四択で確認」に別表示します。「全義定着」は全ての意味を覚えたカード数です。教材間の重複を含みます。</p><p>「復習○枚のみ」は要復習のカードだけ。「すべて」は全範囲です。「今日の復習」には復習日が来たカードも含みます。</p></details><details><summary>自動採点が別解を認めないとき</summary><p>英語の綴りを照合します。原形・基本形または例文中の形を入力してください。別解が正しい場合は解説を確かめ、チェックで判定を直せます。以前の日本語入力の中断問題は従来の方式で再開できます。</p></details><details><summary>単語を調べる・ヒントを見る</summary><p>右上の「検索」または「全体分析」の検索で英語・日本語から探せます。解説ではそのカードの全語義と例文を確認できます。出題画面のヒントは表示される場合に利用できます。</p></details><details><summary>記録の保存・アップデート</summary><p>記録はこのブラウザに自動保存します。同じ公開先に上書き更新すると引き継ぎます。別端末や別ブラウザへの移動は「設定」でバックアップを保存し、移動先で読み込みます。</p></details><button type="button" class="primary" id="helpSettings">学習設定・バックアップを開く</button></dialog><dialog id="librarySearch"><form method="dialog"><button>閉じる</button></form><h2>全教材を検索</h2><input id="query" type="search" placeholder="単語・和訳・例文・メモを検索"><p><label><input type="checkbox" id="starred"> お気に入りだけ</label>　<span id="hitCount"></span></p><div id="hits"></div></dialog>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
@@ -709,9 +709,10 @@ function dayKey(date) {
   return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
 }
 
-function counts(items, records) {
-  const known = items.filter(({ id }) => records[id] === "known").length;
-  const review = items.filter(({ id }) => records[id] === "again").length;
+function counts(items, records, book=null) {
+  const isKnown=c=>book?nnFull(book,c):records[c.id]==="known";
+  const known=items.filter(isKnown).length;
+  const review=items.filter(c=>!isKnown(c)&&records[c.id]==="again").length;
   return { known, review, fresh: items.length - known - review };
 }
 
@@ -859,18 +860,18 @@ function senseProgress(book,items=book.cards){
   for(const s of senses(book,c)){
    const r=m.results?.[s.value],choice=m.recognition?.[s.value];
    if(m.missing?.includes(s.value)||r?.last===false)out.review++;
-   else if(r?.last===true)out.known++;
+   else if(nnFullSense(m,s))out.known++;
    else {out.fresh++;if(choice?.ok===true)out.recognized++}
   }
  }
  out.total=out.known+out.review+out.fresh;return out;
 }
-function senseSummary(p){return `語義 ${p.known} / ${p.total} 習得（${p.total?Math.round(100*p.known/p.total):0}%）・要復習 ${p.review}・未確認 ${p.fresh}`}
+function senseSummary(p){return `語義 ${p.known} / ${p.total} 習得（${p.total?Math.round(100*p.known/p.total):0}%）・要復習 ${p.review}・未定着 ${p.fresh}`}
 
 function libraryProgress() {
   return books.filter((book) => !book.error).map((book) => ({
     book,
-    ...counts(book.cards, readProgress(book)),
+    ...counts(book.cards, readProgress(book),book),
     senses: senseProgress(book),
     history: readHistory(book)
   }));
@@ -932,7 +933,7 @@ function showOverall() {
   for (const { book, known, review } of values) {
     const row = element("div", "", "overall-row");
     row.append(action(book.name, () => openBook(book, "analysis")),
-      element("span", senseSummary(senseProgress(book))+` ／ 全義習得 ${known} / ${book.cards.length}枚`));
+      element("span", senseSummary(senseProgress(book))+` ／ 全義定着 ${known} / ${book.cards.length}枚`));
     perBook.append(row);
   }
   findWords();
@@ -968,9 +969,9 @@ function showHome(focus = true) {
       panel.append(element("p", book.error, "summary"));
       return panel;
     }
-    const { known, review } = counts(book.cards, readProgress(book));
+    const { known, review } = counts(book.cards, readProgress(book),book);
     const coverage=senseProgress(book);
-    panel.append(element("p",senseSummary(coverage),"summary"),element("small",`全義習得 ${known} / ${book.cards.length}枚・四択で確認 ${coverage.recognized}語義`,"hint"));
+    panel.append(element("p",senseSummary(coverage),"summary"),element("small",`全義定着 ${known} / ${book.cards.length}枚・四択で確認 ${coverage.recognized}語義`,"hint"));
     const actions=element("div","","deckControls");
     const methods=element("div","","deckMethods"),ranges=element("div","","deckRanges"),extra=element("div","","deckLinks");
     methods.setAttribute("role","group");methods.setAttribute("aria-label","出題形式");
@@ -1153,11 +1154,11 @@ function render() {
     return;
   }
   const item = deck[index];
-  const known = deck.filter((entry) => marks[entry.id] === "known").length;
+  const known=deck.filter(c=>nnFull(activeBook,c)).length;
   const show = Boolean(item) && !completed;
   $("position").textContent = show ? `${index + 1} / ${deck.length} 枚` : "";
   const coverage=senseProgress(activeBook,deck);
-  $("mastered").textContent = deck.length ? senseSummary(coverage)+` ／ 全義習得 ${known}/${deck.length}枚` : "";
+  $("mastered").textContent = deck.length ? senseSummary(coverage)+` ／ 全義定着 ${known}/${deck.length}枚` : "";
   $("progress").hidden = !deck.length;
   $("progress").max = coverage.total || 1;
   $("progress").value = coverage.known;
@@ -1259,11 +1260,11 @@ function grade(mark) {
 }
 function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistory=readHistory(activeBook),attempt=null){
   const info=memory(activeBook,id);
-  if(!attempt)delete info.lastReview;
-  if(!(attempt?.mode==="choice"&&attempt.status==="yes"&&mark==="known"))schedule(activeBook,id,mark);
+  if(nnLocked)return;
+  if(!attempt){delete info.lastReview;schedule(activeBook,id,mark)}
   if(attempt && (attempt.mode==="written"||attempt.mode==="recall")){
     const results=senses(attempt,findCard(attempt)).map(s=>info.results?.[s.value]);
-    info.due=results.map(v=>v?.due||todayKey()).sort()[0]||todayKey();
+    info.due=results.map(v=>v?.due).filter(Boolean).sort()[0]||todayKey();
     info.stage=Math.min(...results.map(v=>v?.stage||0));
     storeData("study",db);
   }
@@ -1528,7 +1529,7 @@ function focusItems(items,level){
   senses(q,findCard(q)).forEach((s,index)=>{
    if(level==="miss"?!m.missing?.includes(s.value):level!==s.tier)return;
    const stat=m.results?.[s.value];
-   const rank=m.missing?.includes(s.value)||stat?.last===false?0:stat?.last===true?3:1;
+   const rank=m.missing?.includes(s.value)||stat?.last===false?0:nnFullSense(m,s)?3:1;
    result.push({...q,focus:index,rank});
   });
  }
@@ -1539,27 +1540,21 @@ function activeSenses(q){
  return q.mode==="recall"||q.focus==null?list:[list[q.focus]];
 }
 function saveSenses(q,m,ok){
- m.results||={};
- const missing=new Set(m.missing||[]);
- activeSenses(q).forEach(({value},i)=>{
-  const success=q.checked?!!q.checked[i]:ok;
-  const old=Object.hasOwn(m.results,value)?m.results[value]:{};
-  const early=success&&old.last===true&&old.due>todayKey();
-  const stage=success?(early?old.stage||1:Math.min(5,(old.stage||0)+1)):0;
-  const delay=success?Math.min([0,1,3,7,14,30][stage],[30,14,3,1][speedBand(q)]??30):0;
-  const next=dateAfter(delay);
-  Object.defineProperty(m.results,value,{enumerable:true,writable:true,configurable:true,value:{
-   stage,due:early&&old.due<next?old.due:next,total:(old.total||0)+1,right:(old.right||0)+Number(success),last:success,day:todayKey(),speed:speedBand(q),mode:q.mode
-  }});
-  if(success){missing.delete(value);if(m.recognition)delete m.recognition[value]}else missing.add(value);
+ m.results||={};const mode=nnMode(q),ratio=nnRatio(q,ok),missing=new Set(m.missing||[]);
+ activeSenses(q).forEach((s,i)=>{
+  const value=s.value,success=q.checked?!!q.checked[i]:ok,old=Object.hasOwn(m.results,value)?m.results[value]:{},states=NN.modes(old.nn);
+  const state=NN.review(states[mode],success,nnDay(),success?ratio:null,nnDates(),nnWeight(s,m));states[mode]=state;
+  const anyWrong=Object.values(states).some(x=>!x.ok);
+  const due=NN.iso(Math.min(...Object.values(states).map(x=>NN.due(x,nnDay(),nnDates(),nnWeight(s,m)))));
+  Object.defineProperty(m.results,value,{enumerable:true,writable:true,configurable:true,value:{...old,nn:states,stage:success?Math.max(old.stage||0,Math.min(5,state.days)):0,due,total:(old.total||0)+1,right:(old.right||0)+Number(success),last:!anyWrong,day:todayKey(),speed:speedBand(q),mode:q.mode}});
+  if(anyWrong)missing.add(value);else missing.delete(value);
  });
- const all=senses(q,findCard(q));
- m.missing=all.map(s=>s.value).filter(v=>missing.has(v));
- m.recalled=all.every(s=>m.results[s.value]?.last===true)?true:m.missing.length?false:null;
+ const ss=senses(q,findCard(q));m.missing=ss.map(s=>s.value).filter(v=>missing.has(v));
+ m.recalled=ss.every(s=>NN.mastered(nnState(m,s,"recall")));
 }
 function drawCoverage(panel,all){
  const section=element("div","","coverage");
- section.append(element("h3","意味別の習得状況"),element("p","直近の自己採点・自動採点で言えた意味の数。各行から未確認・苦手を優先し、自動採点で最大10問を出題します。","hint"));
+ section.append(element("h3","意味別の習得状況"),element("p","両形式で定着が確認できた語義の数。各行から未確認・苦手を優先し、自動採点で最大10問を出題します。","hint"));
  for(const [code,label] of Object.entries(tierNames)){
   const items=focusItems(all,code);
   const known=items.filter(q=>q.rank===3).length;
@@ -1577,13 +1572,88 @@ const descriptions = {
  recall:"見出しからすべての意味を答えて自己採点します。",
  written:"日本語訳と穴埋め例文を見て、英語を入力して採点します。"
 };
+
+// FSRS-6 binary day-resolution adaptation, formulas/defaults: https://open-spaced-repetition.github.io/ts-fsrs/guide/model/fsrs-6
+// Exam, mastery and importance are local policies.
+const NN=(function engine(){
+ const W=[.212,1.2931,2.3065,8.2956,6.4133,.8334,3.0194,.001,1.8722,.1666,.796,1.4835,.0614,.2629,1.6483,.6014,1.8729,.5425,.0912,.0658,.1542];
+ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),F=.9**(-1/W[20])-1;
+ const dayNum=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)?Math.floor(Date.parse(s+"T00:00:00Z")/86400000):NaN;
+ const iso=d=>new Date(d*86400000).toISOString().slice(0,10);
+ const dates=v=>Array.isArray(v)?[...new Set(v.filter(s=>Number.isFinite(dayNum(s))&&iso(dayNum(s))===s))].sort().slice(0,30):[];
+ const gap=(d,v)=>Math.min(Infinity,...dates(v).map(dayNum).filter(x=>x>=d).map(x=>x-d));
+ const target=(d,v,w=.5)=>Math.min(.95,(gap(d,v)<=14 ? .94 : gap(d,v)<=35 ? .92 : .90)+(w>=.9 ? .01 : 0));
+ const interval=(s,r)=>clamp(Math.round(s/F*(r**(-1/W[20])-1)),1,36500);
+ const valid=p=>!!(p&&Number.isFinite(p.S)&&p.S>=.001&&p.S<=36500&&Number.isFinite(p.D)&&p.D>=1&&p.D<=10&&Number.isInteger(p.last)&&Number.isInteger(p.due)&&typeof p.ok==="boolean");
+ const R=(p,d)=>valid(p)?(1+F*Math.max(0,d-p.last)/p.S)**(-W[20]):0;
+ function clean(p){return valid(p)?{S:p.S,D:p.D,last:p.last,due:p.due,ok:p.ok,days:clamp(Math.floor(Number(p.days)||0),0,100000),qualified:p.qualified===true,velocity:Number.isFinite(p.velocity)?clamp(p.velocity,0,1):.5,slow:clamp(Math.floor(Number(p.slow)||0),0,2),speedN:clamp(Math.floor(Number(p.speedN)||0),0,100000)}:undefined}
+ function modes(v){const out={};for(const k of ["choice","recall","written"]){const p=clean(v?.[k]);if(p)out[k]=p}return out}
+ function timingData(v){const out={};if(v&&typeof v==="object")for(const k of Object.keys(v).slice(0,120)){if(/^(choice|recall|written|common)[-:0-9a-z]*$/.test(k)&&Array.isArray(v[k]))out[k]=v[k].filter(n=>Number.isFinite(n)&&n>=150&&n<=120000).slice(-100)}return out}
+ function timing(db,k,ms,ok){if(!ok||!Number.isFinite(ms)||ms<150||ms>120000)return null;db.nnTiming??={};const a=(Array.isArray(db.nnTiming[k])?db.nnTiming[k]:[]).filter(n=>Number.isFinite(n)&&n>=150&&n<=120000).slice(-99),b=[...a].sort((x,y)=>x-y);const median=b.length?(b[Math.floor((b.length-1)/2)]+b[Math.ceil((b.length-1)/2)])/2:0;db.nnTiming[k]=[...a,ms];return b.length>=30&&median>0?clamp(ms/median,.1,10):null}
+ function review(prev,ok,d,ratio,ds,w=.5){
+  const p=clean(prev),G=ok?3:1,D0=g=>clamp(W[4]-Math.exp(W[5]*(g-1))+1,1,10);
+  let S,D,days,qualified,velocity=p?.velocity??.5,slow=p?.slow??0,speedN=p?.speedN??0;
+  if(ok&&Number.isFinite(ratio)){let v=ratio*ratio/(1+ratio*ratio);velocity=speedN ? .3*v+.7*velocity : v;slow=ratio>1.5?Math.min(2,slow+1):0;speedN++}else if(!ok)slow=0;
+  if(!p){S=W[G-1];D=D0(G);days=ok?1:0;qualified=false}
+  else{
+   const elapsed=Math.max(0,d-p.last),r=R(p,d);
+   if(elapsed===0&&ok&&p.ok){S=p.S;D=p.D;days=p.days;qualified=p.qualified}
+   else{
+    const delta=-W[6]*(G-3),changed=p.D+delta*(10-p.D)/9;D=clamp(W[7]*D0(4)+(1-W[7])*changed,1,10);
+    if(elapsed===0){const m=p.S**(-W[19])*Math.exp(W[17]*(G-3+W[18]));S=p.S*(ok?Math.max(1,m):m)}
+    else if(ok)S=p.S*(1+Math.exp(W[8])*(11-p.D)*p.S**(-W[9])*(Math.exp(W[10]*(1-r))-1));
+    else S=Math.min(W[11]*p.D**(-W[12])*((p.S+1)**W[13]-1)*Math.exp(W[14]*(1-r)),p.S*Math.exp(-W[17]*W[18]));
+    days=ok?(p.ok?p.days+Number(elapsed>0):1):0;
+    qualified=!!(ok&&p.ok&&(p.qualified||days>=3&&elapsed>=7))
+   }
+  }
+  S=clamp(S,.001,36500);
+  let n=interval(S,target(d,ds,w));if(ok&&slow>=2&&n>=7)n=Math.max(1,Math.ceil(n*.85));
+  let due=ok?d+n:d;
+  if(ok&&p?.ok&&p.due>d)due=Math.min(due,p.due);
+  return {S,D,last:Math.max(d,p?.last??d),due,ok,days,qualified,velocity,slow,speedN}
+ }
+ const mastered=p=>!!(valid(p)&&p.ok&&p.qualified&&p.days>=3);
+ const due=(p,d,ds,w=.5)=>valid(p)?Math.min(p.due,p.last+interval(p.S,target(d,ds,w))):Infinity;
+ function item(p,d,ds,w=.5,seen=false,wrong=false,oldDue=Infinity){
+  const has=valid(p),date=has?due(p,d,ds,w):oldDue,kind=has&&!p.ok||wrong?"wrong":Number.isFinite(date)&&date<=d?"due":!has&&!seen?"fresh":"check";
+  const risk=has?1-R(p,d):seen ? .5 : 0,over=Number.isFinite(date)?clamp((d-date)/Math.max(1,has?date-p.last:7),0,1):0;
+  const score=.40*risk+.28*Number(kind==="wrong")+.12*over+.08*(has?p.velocity??.5:.5)+.12*w;
+  return {kind,score,last:has?p.last:Number.isFinite(date)?date:0,date,weight:w}
+ }
+ const order=["wrong","due","fresh","check"],compare=(a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind)||b.score-a.score||a.last-b.last;
+ function pick(items,n,d,ds){
+  const g=Object.fromEntries(order.map(k=>[k,[]]));for(const x of items)g[x.kind].push(x);
+  for(const k of order)g[k].sort((a,b)=>b.score-a.score||a.last-b.last||String(a.key).localeCompare(String(b.key)));
+  const close=gap(d,ds),late=g.wrong.length+g.due.length>=n*2,quota=close<=7?[3,5,0,2]:late?[4,4,1,1]:close<=21?[3,4,1,2]:[3,3,2,2],out=[],used=new Set();
+  function take(k,count){while(g[k].length&&count>0&&out.length<n){const x=g[k].shift();if(used.has(x.key))continue;used.add(x.key);out.push(x.item);count--}}
+  order.forEach((k,i)=>take(k,Math.floor(n*quota[i]/10)));
+  for(const k of close<=7?["wrong","due","check","fresh"]:["wrong","due","fresh","check"])take(k,n-out.length);
+  return out
+ }
+ return {dayNum,iso,dates,gap,target,interval,R,valid,clean,modes,timingData,timing,review,due,mastered,item,compare,pick}
+})();
+
 const prefix=bookKey({file:"decks.tsv"})+":v2:";
 function readData(k){try{return JSON.parse(localStorage.getItem(prefix+k))}catch{return null}}
+let nnLocked=false;
 function storeData(k,v){
+ if(nnLocked)return;
  try{localStorage.setItem(prefix+k,JSON.stringify(v))}
  catch{$("message").hidden=false;$("message").textContent="保存できません。設定からバックアップを保存してください。"}
 }
 let db=readData("study")||{cards:{},daily:{},target:10,rate:.9},resume=readData("round"),format=readData("directionMode");
+try{
+ const raw=localStorage.getItem(prefix+"study");
+ if(raw!==null){const v=JSON.parse(raw);if(!v||!v.cards||typeof v.cards!=="object"||!v.daily)throw Error("invalid");}
+ const backupKey=prefix+"before-adaptive-v1";
+ if(localStorage.getItem(backupKey)===null){
+  const snap={},base=prefix.split("decks.tsv")[0];
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith(base)||k==="EnglishNotebook.theme"))snap[k]=localStorage.getItem(k)}
+  localStorage.setItem(backupKey,JSON.stringify(snap));
+ }
+ db.nnTiming=NN.timingData(db.nnTiming);
+}catch{nnLocked=true;if(!db?.cards||!db?.daily)db={cards:{},daily:{},target:10,rate:.9};$("message").hidden=false;$("message").textContent="旧データの確認または退避に失敗したため上書きを停止しました。設定でバックアップを確認してください。"}
 if(!Object.hasOwn(formats,format))format="recall";
 if(!validSessionData(resume))resume=null;
 else resume.round=resume.round.map((q,i)=>i>=resume.i&&q.mode==="recall"&&q.focus!=null?{file:q.file,id:q.id,mode:q.mode}:q);
@@ -1591,27 +1661,40 @@ function validSessionData(value){return value?.version===8 && Array.isArray(valu
 const keyFor=(b,id)=>b.file+"|"+id;
 const memory=(b,id)=>db.cards[keyFor(b,id)]||{};
 const todayKey=()=>dayKey(new Date());
+const nnDay=()=>NN.dayNum(todayKey()),nnDates=()=>NN.dates(db.nnDates??["2027-01-16","2027-02-05","2027-02-07","2027-02-12","2027-02-16","2027-02-25"]);
+const nnMode=q=>q.mode==="written"&&!q.enCloze?"recall":q.mode;
+const nnWeight=(s,m)=>Math.min(1,({S:1,A:.8,B:.65,C:.35}[s.tier]??.6)+(m.star ? .08 : 0));
+function nnState(m,s,mode){return mode==="choice"?NN.clean(m.recognition?.[s.value]?.nn):NN.clean(m.results?.[s.value]?.nn?.[mode])}
+function nnFullSense(m,s){return NN.mastered(nnState(m,s,"recall"))&&NN.mastered(nnState(m,s,"written"))}
+function nnFull(b,c){return senses(b,c).every(s=>nnFullSense(memory(b,c.id),s))}
+function nnCandidate(m,s,mode){
+ const old=m.results?.[s.value],p=nnState(m,s,mode),recogn=m.recognition?.[s.value],seen=!!(p||old?.total||recogn||m.choice?.total||m.recalled);
+ const wrong=mode==="choice"?recogn?.ok===false:!p&&(old?.last===false||m.missing?.includes(s.value));
+ const legacy=mode==="choice"?Infinity:old?.due?NN.dayNum(old.due):Infinity;
+ return NN.item(p,nnDay(),nnDates(),nnWeight(s,m),seen,wrong,Number.isFinite(legacy)?legacy:Infinity)
+}
+function nnQuestion(q,mode=format){
+ const m=memory(q,q.id),c=findCard(q),ss=senses(q,c);
+ return (q.focus!=null&&mode!=="recall"?[ss[q.focus]].filter(Boolean):ss).map(s=>nnCandidate(m,s,mode)).sort(NN.compare)[0]||NN.item(null,nnDay(),nnDates(),.5)
+}
+function nnRatio(q,ok){
+ if(q.skipped||q.nnUnreliable)return null;
+ const mode=nnMode(q),ss=activeSenses(q),len=mode==="recall"?ss.length:mode==="written"?Math.min(3,Math.floor((ss[0]?.example?.length||0)/45)):0;
+ return NN.timing(db,mode+"-"+Math.min(4,len),q.ms,ok)
+}
+function nnBackup(){
+ const raw=localStorage.getItem(prefix+"before-adaptive-v1");if(!raw)return alert("更新前の退避記録はありません。");
+ try{const snap=JSON.parse(raw),read=k=>JSON.parse(snap[k]??"null"),saved={};
+ for(const b of books)saved[b.file]={marks:read(bookKey(b))||{},history:read(bookKey(b)+":history")||{days:{},retries:{}}};
+ const a=element("a");a.download="English-Notebook-before-adaptive.json";a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"English-Notebook/2",study:read(prefix+"study")||{cards:{},daily:{},target:10,rate:.9},saved,extras:read(customKey)||{},round:read(prefix+"round"),settings:{mode:read(prefix+"directionMode"),theme:snap["EnglishNotebook.theme"]},rawSnapshot:snap})],{type:"application/json"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }catch{alert("退避記録を読み出せませんでした。現在のバックアップを保存してください。")}
+}
 function dateAfter(n){
  const d=new Date();d.setDate(d.getDate()+n);return dayKey(d);
 }
-function adjusted(q){
- if(!Number.isFinite(q.ms)||q.skipped)return null;
- const extra=q.mode==="written"?3000:0;
- const factor=q.mode==="choice"?1:1+0.35*(meanings(q).length-1);
- return Math.max(0,q.ms-extra)/factor;
-}
-function speedBand(q){
- const t=adjusted(q);
- return t==null?1:t<=2000?0:t<=5000?1:t<10000?2:3;
-}
-function bestSense(q,m){
- const options=senses(q,findCard(q)).map((s,focus)=>{
- const v=m.results?.[s.value],p=m.recognition?.[s.value];
- const score=m.missing?.includes(s.value)||v?.last===false?0:p?.ok===false?1:v?.last&&v.due&&v.due<=todayKey()?2:!v?.last?3+"SABC".indexOf(s.tier):8+(v.stage||0);
- return {score,focus,day:v?.due||v?.day||""};
- });
- return shuffleList(options).sort((a,b)=>a.score-b.score||a.day.localeCompare(b.day))[0].focus
-}
+function adjusted(q){return !Number.isFinite(q.ms)||q.skipped||q.nnUnreliable?null:q.ms}
+function speedBand(q){const t=adjusted(q);return t==null?1:t<=2000?0:t<=5000?1:t<10000?2:3}
+function bestSense(q,m){const mode=q.mode||format;return senses(q,findCard(q)).map((s,focus)=>({focus,...nnCandidate(m,s,mode)})).sort(NN.compare)[0].focus}
 function urgency(m,mark){
  if(m.lastReview?.status==="no")return -5;
  if(m.missing?.length)return -4;
@@ -1643,22 +1726,23 @@ function candidates(scope=$("scope").value,pool=$("pool").value,type=format){
   const marks=readProgress(b);
   for(const {id} of b.cards){
    const m=memory(b,id),mark=marks[id]||"new";
-   const rank=urgency(m,mark);
-   const q={file:b.file,id,mark,rank};
+   const q={file:b.file,id,mark};const item=nnQuestion(q,type==="daily"?format:type);const rank=q.rank=item.kind==="wrong"?-2:item.kind==="due"?0:item.kind==="fresh"?2:3;
    if(pool==="many"&&meanings(q).length<2||pool==="missing"&&!(m.missing?.length&&meanings(q).length>1)||pool==="due"&&rank>1||pool==="star"&&!m.star||["again","new"].includes(pool)&&mark!==pool||pool==="pending"&&!unconfirmed(m))continue;
    out.push(q);
   }
  }
  return type==="written"&&$("level").value?focusItems(out,$("level").value):out;
 }
-function planned(list,n,priority=true){
- const items=shuffleList(list),seen=new Set();
- for(const q of items){q.repeat=Number(seen.has(q.id));seen.add(q.id)}
- return items.sort((a,b)=>(priority?a.rank-b.rank:0)||a.repeat-b.repeat).slice(0,n);
+function planned(list,n,priority=true,adaptive=false){
+ const scored=shuffleList(list).map(q=>({key:keyFor(q,q.id),item:q,...nnQuestion(q,format)}));
+ if(adaptive)return NN.pick(scored,n,nnDay(),nnDates());
+ if(priority)scored.sort(NN.compare);
+ const seen=new Set(),out=[];for(const x of scored){const k=x.key+(x.item.focus!=null?"|"+x.item.focus:"");if(seen.has(k))continue;seen.add(k);out.push(x.item)}
+ return out.slice(0,n)
 }
 function refreshHome(){
  $("level").options[0].textContent=format==="written"?"例文から1つ（苦手・未確認を優先）":"見出しだけで全義を思い出す";
- $("modeHelp").textContent={written:"日本語訳と穴埋め例文を見て英語を入力。確定すると今回の語義だけを更新します。復習判定では打ち始めまでの時間から3秒を引きます。変換や続きの入力時間は含みません。",choice:"見出しに合う意味を一つ選びます。四択で正解した後は、選択肢なしでも思い出せるか確認しよう。",recall:"見出しだけで全ての意味を思い出し、言えた意味にチェックします。"}[format];
+ $("modeHelp").textContent={written:"日本語訳と穴埋め例文を見て英語を入力。確定すると今回の語義だけを更新します。入力開始までの時間を形式別の本人基準で評価します。変換や続きの入力時間は含みません。",choice:"見出しに合う意味を一つ選びます。四択で正解した後は、選択肢なしでも思い出せるか確認しよう。",recall:"見出しだけで全ての意味を思い出し、言えた意味にチェックします。"}[format];
  document.querySelectorAll(".deckMethod").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===format)));
  for(const [id,pool,label] of [["nowReview","due","今日の復習"],["nowStar","star","★ お気に入り"]]){
  const n=candidates("",pool,"daily").length;
@@ -1686,7 +1770,7 @@ function refreshHome(){
 
  $("daily").onclick=()=>{
   const pool=candidates("","","daily");
-  const cards=planned(pool,size);
+  const cards=planned(pool,size,true,true);
   const set=format==="recall"?cards:cards.map(q=>{
    return {...q,focus:bestSense(q,memory(q,q.id))};
   });
@@ -1710,7 +1794,7 @@ function report(){
   panel.append(element("p",formats[mode]+"　"+(total?Math.round(100*right/total)+"%　"+right+"/"+total+"問":"未受験")+(hints?"　一部・あいまい "+hints+"回":"")));
   if(timed)panel.append(element("p","平均 "+(duration/timed/1000).toFixed(1)+" 秒（"+timed+"問）","hint"));
  }
- panel.append(element("p","四択は選ぶまで、自己採点は答えを開くまで、自動採点は入力開始までの実測平均。「思い出せない」は除外。復習判定では入力式に3秒の余裕を設け、複数回答では時間基準を緩めます。","hint"));
+ panel.append(element("p","四択は選ぶまで、自己採点は答えを開くまで、自動採点は入力開始までの実測平均。「思い出せない」は除外。速度は形式・問題長別の本人中央値で評価し、復習順位に反映します。","hint"));
  const all=candidates("","","daily"),due=all.filter(q=>q.rank<2);
  panel.append(element("h3","復習予定の枚数"));
  const grid=element("div","","week");
@@ -1825,7 +1909,7 @@ function exportStudy(){
  const saved={};
  for(const b of books)saved[b.file]={marks:readProgress(b),history:readHistory(b)};
  const a=element("a");a.download="English-Notebook-"+todayKey()+".json";
- a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"English-Notebook/2",study:db,saved,extras})],{type:"application/json"}));
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"English-Notebook/2",study:db,saved,extras,round:resume,settings:{mode:format,theme:localStorage.getItem(themeKey)}})],{type:"application/json"}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 async function restoreStudy(e){
@@ -1837,13 +1921,17 @@ async function restoreStudy(e){
   const valid=f=>/^[\w-]+\.tsv$/.test(f)&&f!=="decks.tsv";
   for(const [f,b] of Object.entries(data.extras))if(!valid(f)||f in packaged||b.file!==f||!readCards(b.raw).length||extras[f]&&extras[f].raw!==b.raw)throw Error();
   for(const b of defaults) data.saved[b.file]??={marks:{},history:{days:{},retries:{}}};
-  const changes=new Map([[prefix+"study",s],[customKey,{...extras,...data.extras}],[prefix+"round",null]]);
+  s.nnTiming=NN.timingData(s.nnTiming);if(s.nnDates!=null)s.nnDates=NN.dates(s.nnDates);
+  const round=validSessionData(data.round)?data.round:null;
+  const changes=new Map([[prefix+"study",s],[customKey,{...extras,...data.extras}],[prefix+"round",round]]);
+  if(Object.hasOwn(formats,data.settings?.mode))changes.set(prefix+"directionMode",data.settings.mode);
   for(const [f,v] of Object.entries(data.saved)){
    if(!valid(f)||!v.history.days||!v.history.retries||!Object.values(v.marks).every(x=>["known","again"].includes(x)))throw Error();
    const key=bookKey({file:f});changes.set(key,v.marks);changes.set(key+":history",v.history);
   }
-  if(!confirm("現在の記録・設定を置き換え、中断中のテストを終了します。復元しますか？"))return;
+  if(!confirm("現在の記録・設定を置き換え、有効な中断記録も引き継ぎます。復元しますか？"))return;
   for(const [k,v] of changes){old.set(k,localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}
+  if(["dark","light"].includes(data.settings?.theme)){old.set(themeKey,localStorage.getItem(themeKey));localStorage.setItem(themeKey,data.settings.theme)}
   history.replaceState(null,"");location.reload();
  }catch{
   for(const [k,v] of old)if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);
@@ -1851,6 +1939,9 @@ async function restoreStudy(e){
  }
 }
 function setup(){
+ $("nnExamDates").value=nnDates().join("\n");
+ $("nnExamDates").onchange=()=>{const raw=$("nnExamDates").value.split(/[\s,、]+/).filter(Boolean),valid=NN.dates(raw);if(raw.some(s=>!valid.includes(s))){alert("YYYY-MM-DD 形式で正しい日付を入力してください。");$("nnExamDates").value=nnDates().join("\n");return}db.nnDates=valid;storeData("study",db);refreshHome()};
+ $("nnBackup").onclick=nnBackup;
  $("method").onchange=()=>{format=$("method").value;storeData("directionMode",format)};
  $("practiceStart").onclick=()=>{
  const ids=new Set(deck.map(c=>c.id)),list=candidates(activeBook.file,"","daily").filter(q=>ids.has(q.id));
@@ -1893,17 +1984,17 @@ function startTest(round,type=format,done=[]){
  if(!round.length)return showHome();
  quiz={version:8,stamp:Date.now(),type,round:done.concat(round.map(q=>{
     const mode=type==="retry"?q.mode:type==="daily"?format:type;
-    if(mode!=="choice")return {file:q.file,id:q.id,mode,enCloze:mode==="written"||undefined,focus:mode==="written"?(q.focus??bestSense(q,memory(q,q.id))):undefined};
+    if(mode!=="choice")return {file:q.file,id:q.id,mode,enCloze:mode==="written"||undefined,focus:mode==="written"?(q.focus??bestSense({...q,mode},memory(q,q.id))):undefined};
     const c=findCard(q),pos=kind(c),grp=sectionOf(q);
     const choices=grp==="phrases"?phrases:grp==="words"?words:bank;
     const blacklist=new Set(avoidGroups.filter(p=>p.includes(c.id)).flat());
     const rank=other=> (grp!=="phrases" && kind(other)!==pos?50:0)+Math.min(10,Math.abs(other.meaning.length-c.meaning.length))*0.26+Math.random()*3;
     const distractors=choices.filter(other=>optionText(other)!==optionText(c)&&other.id!==c.id&&!blacklist.has(other.id))
       .map(item=>({item,weight:rank(item)})).sort((a,b)=>a.weight-b.weight).map(x=>x.item);
-    const focus=q.focus??bestSense(q,memory(q,q.id));
+    const focus=q.focus??bestSense({...q,mode:"choice"},memory(q,q.id));
     const answer=senses(q,c)[focus].value;
     const excluded=new Set([...senses(q,c).flatMap(s=>[...forms(s.value)]),...Object.values(senseAliases[keyFor(q,c.id)]||{}).flat().map(standard)]);
-    const answers=Array.from(new Set(distractors.map(optionText))).filter(a=>![...forms(a)].some(v=>excluded.has(v))).slice(0,3);
+    const answers=Array.from(new Set([...distractors,...words,...phrases,...bank].filter(x=>x.id!==c.id&&!blacklist.has(x.id)).map(optionText))).filter(a=>a!==answer&&![...forms(a)].some(v=>excluded.has(v))).slice(0,3);
     return {file:q.file,id:c.id,mode,focus,answer,opts:shuffleList([...answers,answer])};
  })),i:done.length};
  activeBook=undefined;setView("exam");rememberNavigation();drawQuiz();
@@ -1925,6 +2016,9 @@ function saveProgress(){
 function submitGrade(q,status){
  if(q!==quiz.round[quiz.i]||q.status)return;
  const m=memory(q,q.id),ok=status==="yes";
+ const attemptId=String(quiz.stamp)+"|"+quiz.i+"|"+keyFor(q,q.id)+"|"+q.mode;
+ if(m.nnLastAttempt?.id===attemptId){q.status=m.nnLastAttempt.status;if(q.mode!=="choice")quiz.i++;saveProgress();drawQuiz();return}
+ m.nnLastAttempt={id:attemptId,status};
  q.status=status;
  q.pick=ok?findCard(q).meaning:"";
  const day=db.daily[todayKey()]||={};
@@ -1937,11 +2031,11 @@ function submitGrade(q,status){
  if(q.mode!=="choice"){
   saveSenses(q,m,ok);
  }else if(q.focus!=null){
-  m.recognition||={};Object.defineProperty(m.recognition,meanings(q)[0],{value:{ok,speed:speedBand(q)},enumerable:true,configurable:true,writable:true});
+  m.recognition||={};const s=activeSenses(q)[0],old=m.recognition[s.value]||{};Object.defineProperty(m.recognition,s.value,{value:{...old,ok,speed:speedBand(q),nn:NN.review(old.nn,ok,nnDay(),nnRatio(q,ok),nnDates(),nnWeight(s,m))},enumerable:true,configurable:true,writable:true});
  }
  db.cards[keyFor(q,q.id)]=m;
  m.lastReview={status,mode:q.mode,speed:speedBand(q)};
- const keepReview=m.recalled!==true||Boolean(m.missing?.length)||Object.values(m.recognition||{}).some(v=>!v.ok);
+ const keepReview=!nnFull(q,findCard(q))||Boolean(m.missing?.length);
  storeData("study",db);
  record(books.find(b=>b.file===q.file),q.id,ok&&!keepReview?"known":"again",undefined,undefined,q);
  if(q.mode!=="choice"){quiz.i++}
@@ -2124,6 +2218,7 @@ function manualReview(box,q,c){
 let timing=null;
 function pauseClock(){
  if(!timing)return;
+ if(document.hidden)timing.q.nnUnreliable=true;
  const q=timing.q;
  q.elapsed=(q.elapsed||0)+performance.now()-timing.start;timing=null;
 }
@@ -2157,7 +2252,7 @@ function inputStage(box,q){
   if(q.enCloze){field.lang="en";field.autocapitalize="none";field.autocomplete="off";field.spellcheck=false;field.rows=2;}
   field.maxLength=600;field.value=q.draft||"";
   reveal.disabled=!field.value.trim();
-  reveal.textContent="自動採点する";field.addEventListener("compositionstart",()=>stopClock(q),{once:true});field.oninput=()=>{if(field.value.trim())stopClock(q);q.draft=field.value;reveal.disabled=!field.value.trim();saveRound()};
+  reveal.textContent="自動採点する";field.addEventListener("compositionstart",()=>stopClock(q),{once:true});field.addEventListener("paste",()=>{q.nnUnreliable=true});field.oninput=()=>{if(field.value.trim())stopClock(q);q.draft=field.value;reveal.disabled=!field.value.trim();saveRound()};
   box.append(field);
  }
  const skip=action("思い出せない",()=>{
