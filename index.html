@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#192940">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192940'/%3E%3Cpath d='M5 7L15 10V26L5 23ZM27 7L17 10V26L27 23Z' fill='%23f3d790'/%3E%3C/svg%3E">
-<title>英語学習ノート v2.15.3</title>
+<title>英語学習ノート v2.15.4</title>
 <style>
 :root{font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:var(--c192940,#192940);background:var(--bf7f4ed,#f7f4ed);--navy:#192940;--paper:#fffdfa;--line:#ddd8cb;--muted:#586476;--gold:#f3d790;--green:#1b624f}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button,input,select{color:inherit}button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.65rem .9rem;font-weight:700}button:hover,select:hover{border-color:#aa9e8a}button:disabled{opacity:.48;cursor:default}a{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a06d1a;outline-offset:3px}[hidden]{display:none!important}
@@ -408,35 +408,80 @@ main.wrap{padding-top:24px}
 #home > .view-heading #homeTitle{margin:0}
 #settings h3{margin:24px 0 12px}
 @media(max-width:600px){main.wrap{padding-top:20px}}
+
+/* Compact header and study controls. */
+.top{padding:calc(4px + env(safe-area-inset-top,0px)) 0 4px}
+.top .wrap{gap:2px 12px}
+.top .wrap:after{display:none}
+.top h1{font-size:clamp(1rem,3.8vw,1.3rem);line-height:1.25}
+.top .tools button{padding-block:2px}
+@media(min-width:601px){
+  nav.app-nav .wrap button{min-height:44px;padding-block:4px}
+  html{scroll-padding-top:52px}
+}
+@media(max-width:600px){
+  .top .wrap{width:calc(100% - 16px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));column-gap:4px}
+  .top .tools{gap:4px;margin-left:auto}
+  .top .tools button{padding-inline:4px;font-size:12px}
+  .top .tools #themeToggle{font-size:17px}
+  .top .mobile-progress{display:none}
+}
+#home > .view-heading{margin-bottom:8px}
+#homeTitle{align-content:center}
+.modePanel{display:flex;align-items:center;gap:8px;padding:0;margin:0 0 6px;border:0;background:transparent}
+#formatLabel{font-size:.85rem;white-space:nowrap}
+#formats{flex:1;margin:0;padding:2px}
+#formats button{font-size:.85rem;line-height:1.25}
+#today,#home .quick{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink,var(--navy));box-shadow:none}
+#today{padding:3px 7px 3px 10px;margin:0 0 5px;gap:6px}
+#today > div{display:flex;align-items:baseline;gap:3px 8px;flex-wrap:wrap}
+#today h3{margin:0;font-size:.95rem}
+#today #goal,#today #run{color:var(--muted);font-size:.82rem}
+#today #daily{min-width:0;min-height:44px;white-space:nowrap;padding:4px 10px;font-size:.875rem}
+#quickStudy{gap:6px;margin-bottom:5px}
+#quickStudy button{min-height:44px}
+#home .quick{padding:0;margin-bottom:12px}
+.quick:after{display:none}
+.quick > summary{cursor:pointer;min-height:44px;padding:11px 10px;font-weight:700;font-size:.95rem}
+.quick #qcount{float:right;font:inherit;color:var(--muted);padding-left:8px}
+.quick-options{padding:0 10px 10px}
+.quick-options p{margin:0 0 6px;color:var(--muted);font-size:.85rem}
+
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.15.3</small></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button><button id="lookup">検索</button><button id="helpOpen" aria-haspopup="dialog">使い方</button></div></div></header>
+<header class="top"><div class="wrap"><div><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.15.4</small></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button><button id="lookup">検索</button><button id="helpOpen" aria-haspopup="dialog">使い方</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
 <button id="navHome" aria-current="page">教材一覧</button>
 <button id="pickerSegment">選ぶ</button>
 <button id="navOverall">全体分析</button>
-<button id="navNews" data-release="2.15.3">News</button><button id="prefs">設定</button>
+<button id="navNews" data-release="2.15.4">News</button><button id="prefs">設定</button>
 </div></nav>
 <main class="wrap">
-<section id="news" hidden aria-labelledby="newsTitle"><h2 id="newsTitle" class="page-title" tabindex="-1">News</h2><p class="hint">更新内容を新しい順に掲載しています。</p><article class="panel"><small>2026-12-15</small><h3>v2.15.3　画面タイトルを統一</h3><p>メニュー5画面のタイトル位置・大きさ・余白を統一し、設定画面の外枠を外しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.15.2　見出しと画面を開く位置を調整</h3><p>「選ぶ」と「設定」の見出しを整理し、全体分析を先頭から開くように修正しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.15.1　メニューの区切り線を修正</h3><p>教材一覧と「選ぶ」の間の区切り線を追加しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.15.0　メニューと設定画面</h3><p>メニューを5等分し、「選ぶ」で単語帳一覧を画面内に表示。設定も通常のページに変更しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.14.0　戻る操作とNews通知</h3><p>端末やブラウザの「戻る」で一つ上の画面へ戻れます。学習中は中断位置を保存します。Newsの赤い丸はメジャー更新とマイナー更新で表示します。末尾だけが変わるパッチ更新も履歴に残り、既読・未読の状態を引き継ぎます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.13.0　メニューと配色の改善</h3><p>教材一覧・単語帳を選ぶ・全体分析・News・設定の順に統一。設定を右上からメニューに移動。明暗両モードの配色を調整し、旧版の更新履歴を追加。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.12.0　Newsに未読マークを追加</h3><p>未読の更新があると、Newsに赤い丸が付きます。開くと消え、当時は更新ごとに再表示していました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.11.0（旧表記 2.10.1）　復習する意味の順番を調整</h3><ul><li>自動採点で同じ単語に複数の意味があるときは、誤答した意味、復習日が来た意味、未確認の意味の順に優先します。</li><li>復習日前に正解しても、その意味の復習段階と次回予定が先に進まないようにしました。</li><li>バージョン番号を3段階に統一しました。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.10.0　Newsと使い方</h3><ul><li>ナビゲーションにNewsを追加。</li><li>右上に使い方を追加。学習形式・達成度・復習・保存を説明。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.9.0　語義ごとの達成度</h3><ul><li>意味を1つ覚えるたびに達成度と進捗バーが増える表示に変更。</li><li>全義習得のカード数と四択で確認した語義数を補助表示。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.8.0　単語と熟語の整理</h3><ul><li>account forやrun intoなどを独立した熟語カードへ移動。</li><li>移した語義の正誤履歴を引き継ぐ処理を追加。</li></ul></article><article class="panel"><h3>v2.7.1　四択に「分からない」を追加</h3><p>復習対象に入れ、平均解答時間の集計から除外。</p></article><article class="panel"><h3>v2.7.0　自己採点で全語義を確認</h3><p>例文から答える形式を自動採点に限定し、活用形の下線表示を調整。</p></article><article class="panel"><h3>v2.6.0　例文で意味を判定</h3><p>自動採点で例文に合う訳を1つ入力し、該当する意味の復習予定を更新。</p></article><article class="panel"><h3>v2.5.0　ダークモード</h3><p>月と太陽のボタンで配色を切り替え、選択を保存。</p></article><article class="panel"><h3>v2.4.0　単語検索</h3><p>全体分析で英語・日本語の両方から検索できるように変更。</p></article><article class="panel"><h3>v2.3.0　単語帳ごとの出題設定</h3><p>上段で出題形式、下段で復習のみ・すべてを選べる配置に変更。</p></article><article class="panel"><h3>v2.2.0　出題形式の切り替え</h3><p>学習中に四択・自己採点・自動採点を選べるように変更。</p></article><article class="panel"><h3>v2.1.0　出題形式の案内</h3><p>教材一覧に出題形式の説明と学習をすぐに始めるボタンを配置。</p></article><article class="panel"><h3>Smart版　入力時間の補正</h3><p>自動採点では入力開始までの時間から3秒を引いて復習判定に利用。</p></article><article class="panel"><h3>Auto版　日本語の入力採点</h3><p>入力した訳を自動採点し、未登録の訳は自分で確認できるように変更。</p></article><article class="panel"><h3>Plus版　四択と自己採点</h3><p>13冊・272枚の教材で、選択肢を使う練習と自力で思い出す練習に対応。</p></article></section><p id="message" role="status">教材を読み込んでいます…</p>
+<section id="news" hidden aria-labelledby="newsTitle"><h2 id="newsTitle" class="page-title" tabindex="-1">News</h2><p class="hint">更新内容を新しい順に掲載しています。</p><article class="panel"><small>2026-12-15</small><h3>v2.15.4　教材一覧をコンパクトに</h3><p>上部バーを薄くし、今日のテストを短い行にまとめました。テスト作成の条件は見出しを押すと開きます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.15.3　画面タイトルを統一</h3><p>メニュー5画面のタイトル位置・大きさ・余白を統一し、設定画面の外枠を外しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.15.2　見出しと画面を開く位置を調整</h3><p>「選ぶ」と「設定」の見出しを整理し、全体分析を先頭から開くように修正しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.15.1　メニューの区切り線を修正</h3><p>教材一覧と「選ぶ」の間の区切り線を追加しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.15.0　メニューと設定画面</h3><p>メニューを5等分し、「選ぶ」で単語帳一覧を画面内に表示。設定も通常のページに変更しました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.14.0　戻る操作とNews通知</h3><p>端末やブラウザの「戻る」で一つ上の画面へ戻れます。学習中は中断位置を保存します。Newsの赤い丸はメジャー更新とマイナー更新で表示します。末尾だけが変わるパッチ更新も履歴に残り、既読・未読の状態を引き継ぎます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.13.0　メニューと配色の改善</h3><p>教材一覧・単語帳を選ぶ・全体分析・News・設定の順に統一。設定を右上からメニューに移動。明暗両モードの配色を調整し、旧版の更新履歴を追加。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.12.0　Newsに未読マークを追加</h3><p>未読の更新があると、Newsに赤い丸が付きます。開くと消え、当時は更新ごとに再表示していました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.11.0（旧表記 2.10.1）　復習する意味の順番を調整</h3><ul><li>自動採点で同じ単語に複数の意味があるときは、誤答した意味、復習日が来た意味、未確認の意味の順に優先します。</li><li>復習日前に正解しても、その意味の復習段階と次回予定が先に進まないようにしました。</li><li>バージョン番号を3段階に統一しました。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.10.0　Newsと使い方</h3><ul><li>ナビゲーションにNewsを追加。</li><li>右上に使い方を追加。学習形式・達成度・復習・保存を説明。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.9.0　語義ごとの達成度</h3><ul><li>意味を1つ覚えるたびに達成度と進捗バーが増える表示に変更。</li><li>全義習得のカード数と四択で確認した語義数を補助表示。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.8.0　単語と熟語の整理</h3><ul><li>account forやrun intoなどを独立した熟語カードへ移動。</li><li>移した語義の正誤履歴を引き継ぐ処理を追加。</li></ul></article><article class="panel"><h3>v2.7.1　四択に「分からない」を追加</h3><p>復習対象に入れ、平均解答時間の集計から除外。</p></article><article class="panel"><h3>v2.7.0　自己採点で全語義を確認</h3><p>例文から答える形式を自動採点に限定し、活用形の下線表示を調整。</p></article><article class="panel"><h3>v2.6.0　例文で意味を判定</h3><p>自動採点で例文に合う訳を1つ入力し、該当する意味の復習予定を更新。</p></article><article class="panel"><h3>v2.5.0　ダークモード</h3><p>月と太陽のボタンで配色を切り替え、選択を保存。</p></article><article class="panel"><h3>v2.4.0　単語検索</h3><p>全体分析で英語・日本語の両方から検索できるように変更。</p></article><article class="panel"><h3>v2.3.0　単語帳ごとの出題設定</h3><p>上段で出題形式、下段で復習のみ・すべてを選べる配置に変更。</p></article><article class="panel"><h3>v2.2.0　出題形式の切り替え</h3><p>学習中に四択・自己採点・自動採点を選べるように変更。</p></article><article class="panel"><h3>v2.1.0　出題形式の案内</h3><p>教材一覧に出題形式の説明と学習をすぐに始めるボタンを配置。</p></article><article class="panel"><h3>Smart版　入力時間の補正</h3><p>自動採点では入力開始までの時間から3秒を引いて復習判定に利用。</p></article><article class="panel"><h3>Auto版　日本語の入力採点</h3><p>入力した訳を自動採点し、未登録の訳は自分で確認できるように変更。</p></article><article class="panel"><h3>Plus版　四択と自己採点</h3><p>13冊・272枚の教材で、選択肢を使う練習と自力で思い出す練習に対応。</p></article></section><p id="message" role="status">教材を読み込んでいます…</p>
 <section id="home" hidden aria-labelledby="homeTitle"><div class="view-heading"><h2 id="homeTitle" class="page-title" tabindex="-1">教材一覧</h2>
 <button id="compactHome" aria-pressed="false">見出しだけ</button></div>
 <div id="resumeBar" hidden></div>
-<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.15.3</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
-
+<div class="modePanel">
+<b id="formatLabel">出題形式</b><div id="formats" role="group" aria-labelledby="formatLabel"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div>
+</div>
+<section id="today" aria-labelledby="dailyTitle">
+<div><h3 id="dailyTitle">今日のテスト</h3><span id="goal"></span><small id="run"></small></div>
+<button id="daily"></button>
+</section>
 <div id="quickStudy"><button id="nowReview"></button><button id="nowStar"></button></div>
-<p class="hint">今日の学習は復習を優先して選びます。各単語帳で出題形式を選び、下の「復習〇枚のみ」か「すべて」を押すと始まります。</p><section class="quick">
-<div class="intro"><div><div class="overline">英語 → 日本語</div><h2>テストを作る</h2>
-<p id="qstatus"></p></div><div id="qcount"></div></div>
-
+<details class="quick">
+<summary>テストを作る <span id="qcount"></span></summary>
+<div class="quick-options">
+<p id="modeHelp"></p>
+<p id="qstatus" role="status"></p>
 <label class="studyLevel" id="levelWrap">練習する意味
 <select id="level"><option value="">見出しだけで全義を思い出す</option><option value="S">S　基本を用例で1つずつ</option><option value="A">A　重要な別義・熟語を用例で</option><option value="B">B　理工・学術の用例で</option><option value="C">C　発展の用例で</option><option value="miss">前回言えなかった意味だけ</option></select></label>
 <div class="qfilters">
 <label>出題範囲<select id="scope"><option value="">全教材ミックス</option><option value="core">英単語・英熟語 10冊</option><option value="words">英単語 ①〜⑤</option><option value="phrases">英熟語 ①〜⑤</option><option value="exam">過去問 3大学</option></select></label>
 <label>対象<select id="pool"><option value="">おまかせ</option><option value="many">複数の意味・用法</option><option value="missing">覚え残しのある語</option><option value="pending">四択正解・自力未確認</option><option value="due">復習日が来た語</option><option value="star">お気に入り</option><option value="again">要復習</option><option value="new">未学習</option><option value="random">ランダム</option></select></label>
 <label>問題数<select id="size"><option value="10">10問</option><option value="5">5問</option><option value="20">20問</option><option value="99999">すべて</option></select></label>
-<button id="begin" class="primary">テスト開始</button></div></section>
+<button id="begin" class="primary">テスト開始</button></div></div></details>
 
 <nav id="jump" class="jump" aria-label="教材の種類"></nav><div id="library" class="home-grid"></div>
 <details class="readme"><summary>教材の出典とデータの追加</summary>
@@ -1337,7 +1382,7 @@ $("import").onchange=async e=>{
   }catch(err){$("importMsg").textContent=err.message}finally{e.target.value=""}
 };
 $("getHtml").onclick=()=>{
-  const a=element("a");a.download="English-Notebook-2.15.3.html";
+  const a=element("a");a.download="English-Notebook-2.15.4.html";
   a.href=URL.createObjectURL(new Blob([cleanSource.replace(/<html lang="ja" data-external(="")?>/,' <html lang="ja">')],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 function building(code){
@@ -1532,9 +1577,8 @@ function refreshHome(){
  const count=days[todayKey()]||0;
  let streak=0,offset=count?0:1;
  while(days[dateAfter(-offset-streak)])streak++;
- $("run").textContent="今日の学習 · "+formats[format]+"　連続 "+streak+" 日";
+ $("run").textContent="連続 "+streak+" 日";
  $("goal").textContent=count+" / "+db.target+" 問";
- $("due").textContent="今日の復習　"+candidates("","due","daily").length+" 枚";
  const size=count<db.target?db.target-count:db.target;
  $("daily").textContent=(count>=db.target?"もう":"")+size+"問解く";
  $("daily").onclick=()=>{
