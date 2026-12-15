@@ -1,9 +1,9 @@
 英語	意味	分類	例文	例文訳	用法
-assume	〜と仮定する／〜と思い込む／役割・責任を引き受ける	仮定・推論	I assumed the tickets were free, but they cost $10 each.	チケットは無料だと思い込んでいたが、実際には1枚10ドルだった。	assume that ... は文脈次第。計算の条件なら「仮定する」、確かめず事実として扱えば「〜だと思っている」。後で予想と違うと判明した場合は「〜と思い込んでいた」が自然。誤りとは限らない。 計算で Assume that the speed is constant. なら「速さが一定だと仮定せよ」。
-hypothesis	仮説	仮定・推論	The researchers designed an experiment to test their hypothesis.	研究者たちは仮説を検証する実験を計画した。	test a hypothesis で仮説を検証する。hypothesis を結論と混同しない。
+assume	〜と仮定する／〜と思い込む／役割・責任を引き受ける	仮定・推論	I assumed the tickets were free, but they cost $10 each.	私はチケットが無料だと思い込んでいたが、実際には1枚10ドルだった。	assume that ... は文脈次第。計算の条件なら「仮定する」、確かめず事実として扱えば「〜だと思っている」。後で予想と違うと判明した場合は「〜と思い込んでいた」が自然。誤りとは限らない。 計算で Assume that the speed is constant. なら「速さが一定だと仮定せよ」。
+hypothesis	仮説	仮定・推論	The researchers designed an experiment to test their hypothesis.	研究者たちは自分たちの仮説を検証する実験を計画した。	test a hypothesis で仮説を検証する。hypothesis を結論と混同しない。
 premise	（推論の）前提	仮定・推論	The conclusion rests on a false premise.	その結論は誤った前提に基づいている。	
 imply	〜を暗に示す／（論理的に）〜を意味する	仮定・推論	A lower price does not imply lower quality.	価格が安いからといって、品質が低いとは言えない。	発言やデータが何かを暗に示すのが imply。受け手がそこから結論を引き出すのが infer。論理の A implies B は「AならばB」。
-infer	（証拠から）〜を推測する／推論する	仮定・推論	We inferred from the marks that the box had been moved.	跡を手がかりに、箱が動かされたと推測した。	infer A from B は「Bを根拠にAを推論する」。証拠からの推論か、検討のための仮定かを区別する。
+infer	（証拠から）〜を推測する／推論する	仮定・推論	We inferred from the marks that the box had been moved.	私たちは跡を手がかりに、箱が動かされたと推測した。	infer A from B は「Bを根拠にAを推論する」。証拠からの推論か、検討のための仮定かを区別する。
 indicate	〜を示す／示唆する	仮定・推論	The readings indicate a leak, but we need another test.	測定値は漏れを示唆しているが、追加試験が必要だ。	数値などが示唆する。prove ほど強くないことがある。
 suggest	示唆する／提案する	仮定・推論	The figures suggest that the gap is narrowing.	数字は格差が縮小しつつあることを示唆している。	suggest that ... が観察結果の後なら「示唆する」、行動を勧める文脈なら「提案する」。示唆は証明より弱い。
 claim	主張する／主張・請求	主張の扱い	The report claims that the rule works, but it offers no evidence.	報告書はその規則が有効だと主張しているが、証拠は何も示していない。	claim that ... は発言者の主張。書き手がその内容を認めたとは限らない。claim lives は災害や病気が人命を奪うこと。
@@ -14,7 +14,7 @@ qualify	（主張など）に条件やただし書きを付ける／資格を得
 challenge	異議を唱える／課題・挑戦	主張の扱い	The survey challenges the assumption that all users want the same thing.	その調査は、利用者全員が同じものを求めるという前提に疑問を投げかける。	challenge a claim は主張に異議を唱える。a challenge は課題・難題。
 refute	〜を論駁する／誤りだと証明する	主張の扱い	The experiment refuted the original hypothesis.	その実験は当初の仮説を覆した。	反証によって主張を退けるのが基本。報道では強く否定する意味でも使われるため、反証が実際に示されているかは本文で確かめる。
 evidence	証拠／根拠	根拠の強さ	The team found no evidence of a leak.	チームは漏れの証拠を見つけられなかった。	evidence for/against …。通常は不可算名詞。a piece of evidence で証拠一つ。
-substantiate	（主張など）を証拠で裏づける	根拠の強さ	The survey did not substantiate the claim that the policy reduced costs.	その調査では、政策によって費用が減ったという主張を裏づけられなかった。	substantiate a claim は証拠で主張を裏づける。裏づけられないことは反証とは別。
+substantiate	（主張など）を証拠で裏づける	根拠の強さ	The survey did not substantiate the claim that the policy reduced costs.	その調査は、政策によって費用が減ったという主張を裏づけるものではなかった。	substantiate a claim は証拠で主張を裏づける。裏づけられないことは反証とは別。
 assess	〜の程度・質などを評価する	根拠の強さ	The study assessed the impact of noise on sleep.	その研究は騒音が睡眠に与える影響を評価した。	assess the impact は影響の程度を評価する。assess 自体は結論の内容を示さない。
 valid	妥当な／有効な	根拠の強さ	The comparison is valid only under certain conditions.	その比較は特定の条件下でのみ妥当だ。	a valid inference と a valid ticket で、妥当性と有効性を訳し分ける。
 plausible	もっともらしい／一応納得できる	根拠の強さ	He offered a plausible explanation for the change.	彼はその変化についてもっともらしい説明をした。	plausible は筋が通っていて信じられそうという評価。真偽は未確定で、日本語の「もっともらしい」にある疑いの響きも必須ではない。
