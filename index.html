@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#192940">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23192940'/%3E%3Cpath d='M5 7L15 10V26L5 23ZM27 7L17 10V26L27 23Z' fill='%23f3d790'/%3E%3C/svg%3E">
-<title>英語学習ノート v2.12.0</title>
+<title>英語学習ノート v2.14.0</title>
 <style>
 :root{font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:var(--c192940,#192940);background:var(--bf7f4ed,#f7f4ed);--navy:#192940;--paper:#fffdfa;--line:#ddd8cb;--muted:#586476;--gold:#f3d790;--green:#1b624f}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button,input,select{color:inherit}button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:.65rem .9rem;font-weight:700}button:hover,select:hover{border-color:#aa9e8a}button:disabled{opacity:.48;cursor:default}a{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a06d1a;outline-offset:3px}[hidden]{display:none!important}
@@ -354,21 +354,53 @@ body:has(#exam:not([hidden])) .top{display:none}
 .dark :focus-visible{outline-color:#ffd48d}
 @media(max-width:440px){.top .wrap{flex-wrap:wrap}.top h1{font-size:clamp(15px,4.5vw,19px);letter-spacing:0;white-space:nowrap}.top .kicker{display:none}.top .tools{margin-left:auto}.top .tools button{min-width:44px;padding:3px}.top h1 small{display:block}}
 .cueBox mark{background:transparent;font-weight:bold;color:inherit;text-decoration:none;border-bottom:2px solid #b87919;padding-bottom:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.dark .cueBox mark{border-color:#f3cf86}.definition small{display:block;margin-top:4px}
-button.unsure{display:block;width:100%;min-height:50px;margin:14px 0 4px;border:1px dashed currentColor;color:var(--muted,#506466);background:transparent;font-size:16px;touch-action:manipulation}.dark button.unsure{color:#cedcea}button.unsure:active{opacity:.72}.app-nav .wrap{grid-template-columns:auto minmax(0,17rem) auto auto minmax(0,1fr)}#navNews{border-inline-start:1px solid #4d6179}#news article{margin:14px 0}#news li, #help li{line-height:1.8}#help details{margin:12px 0}#help h2{margin-top:0}.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}.tools button{min-height:44px} @media(max-width:600px){.app-nav .wrap{grid-template-columns:auto minmax(0,1fr) auto auto}.app-nav button,.app-nav select{padding-inline:8px;font-size:12px}.top .wrap{flex-wrap:wrap;gap:12px}.top .tools{width:100%;justify-content:flex-end}#navProgress{display:none}h1{font-size:clamp(24px,7vw,36px)}}#navNews{position:relative}#navNews[data-unread]::after{content:"";position:absolute;top:calc(50% - 15px);left:calc(50% + 15px);width:9px;height:9px;border-radius:50%;background:#ff6565;box-shadow:0 0 0 1px #fff;pointer-events:none}</style>
+button.unsure{display:block;width:100%;min-height:50px;margin:14px 0 4px;border:1px dashed currentColor;color:var(--muted,#506466);background:transparent;font-size:16px;touch-action:manipulation}.dark button.unsure{color:#cedcea}button.unsure:active{opacity:.72}.app-nav .wrap{grid-template-columns:auto minmax(0,17rem) auto auto minmax(0,1fr)}#navNews{border-inline-start:1px solid #4d6179}#news article{margin:14px 0}#news li, #help li{line-height:1.8}#help details{margin:12px 0}#help h2{margin-top:0}.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}.tools button{min-height:44px} @media(max-width:600px){.app-nav .wrap{grid-template-columns:auto minmax(0,1fr) auto auto}.app-nav button,.app-nav select{padding-inline:8px;font-size:12px}.top .wrap{flex-wrap:wrap;gap:12px}.top .tools{width:100%;justify-content:flex-end}#navProgress{display:none}h1{font-size:clamp(24px,7vw,36px)}}#navNews{position:relative}#navNews[data-unread]::after{content:"";position:absolute;top:calc(50% - 15px);left:calc(50% + 15px);width:9px;height:9px;border-radius:50%;background:#ff6565;box-shadow:0 0 0 1px #fff;pointer-events:none}
+#navNews[data-unread]::after{left:calc(50% + 1.1em);top:calc(50% - 1.14em);width:8px;height:8px}
+.bookMenu{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;align-self:stretch;border-inline:1px solid #ffffff30;color:white}
+.bookMenu span{display:flex;align-items:center;gap:.45em;white-space:nowrap;font-weight:700}
+.bookMenu span:after{content:'';width:.4em;height:.4em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.1em) rotate(45deg)}
+nav .bookMenu select{position:absolute;cursor:pointer;inset:0;opacity:0;width:100%;height:100%;padding:0;font-size:16px;cursor:pointer}
+nav .bookMenu:focus-within{outline:2px solid #ffda8c;outline-offset:-4px}
+nav .bookMenu:hover,nav.bottomNav button:hover{background:#ffffff14}
+nav .bookMenu[data-current] span{color:#ffdc98}
+nav .bookMenu select,nav .bookMenu option,nav .bookMenu optgroup{background:#fffefa;color:#172b39}
+.dark nav .bookMenu select,.dark nav .bookMenu option,.dark nav .bookMenu optgroup{background:#1a2c3c;color:#eff6fc}
+nav.bottomNav button,nav.app-nav .wrap button,nav .bookMenu{font-size:clamp(12px,3.45vw,15px);padding-inline:1px;white-space:nowrap;min-height:56px;line-height:1.25;font-weight:700}
+nav.bottomNav,nav.app-nav .wrap{grid-template-columns:1.04fr 1.65fr 1.04fr .91fr .72fr;gap:0;align-items:stretch}
+nav.bottomNav button,nav.app-nav .wrap button{border-radius:0;color:#f5fafb}
+nav.bottomNav button.here,nav.app-nav .wrap button[aria-current=page]{color:#ffdc98;box-shadow:inset 0 -3px #ffdc98;border-bottom:0}
+nav.bottomNav button+button,#prefs{border-inline-start:1px solid #ffffff30}
+@media(max-width:360px){#navNews[data-unread]::after{left:calc(50% + .86em);top:9px}}
+@media(min-width:601px){html{scroll-padding-top:72px}}
+@media(max-width:600px){html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}}
+
+#daily,.dark #daily,#daily *{color:#142940;background:#f5d38b}
+#today #daily:enabled:hover{background:#ffe4a9}
+.top .tools button{background:#fffefa;color:#182e48}
+.dark .top .tools button{background:#273f59;color:#f5f9ff}
+.dark .top .tools #themeToggle{color:#ffe2a5;background:#43351e}
+.dark .tools button.primary, .tools button.primary{background:#284f70;color:white}
+.dark button[aria-pressed=true]:not(#themeToggle){color:white;background-color:#196454}
+.app-nav .bookMenu:after{display:none}
+.top .mobile-progress{display:block;font-size:12px;line-height:1.25;color:#ffe4a9;margin-right:auto}
+.app-nav #navProgress{display:none}.top .wrap{flex-wrap:wrap}.top .tools{flex-wrap:wrap;max-width:100%}
+@media(min-width:850px){nav.app-nav .wrap{grid-template-columns:1fr 1.55fr 1fr .83fr .75fr 1.55fr}.app-nav #navProgress{display:block}.top .mobile-progress{display:none}}
+@media(max-width:600px){nav.app-nav .wrap{width:100%}}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.12.0</small></a></h1></div><div class="tools"><span id="total" class="total"></span><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button><button id="lookup">検索</button><button id="helpOpen" aria-haspopup="dialog">使い方</button><button id="prefs">設定</button></div></div></header>
+<header class="top"><div class="wrap"><div><p class="kicker">入試英語の単語帳　／　早稲田・慶應・東大</p><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.14.0</small></a></h1></div><div class="tools"><span id="total" class="total"></span><span id="mobileProgress" class="mobile-progress"></span><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button><button id="lookup">検索</button><button id="helpOpen" aria-haspopup="dialog">使い方</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
 <button id="navHome" aria-current="page">教材一覧</button>
-<div class="picker" id="pickerSegment"><select id="bookPicker" aria-label="単語帳を開く"><option value="">単語帳を選ぶ</option></select></div>
-<button id="navOverall">全体分析<span id="mobileProgress" class="mobile-progress"></span></button>
-<button id="navNews" data-release="2.12.0">News</button><span class="nav-progress" id="navProgress"></span>
+<div class="picker bookMenu" id="pickerSegment"><span aria-hidden="true">単語帳を選ぶ</span><select id="bookPicker" aria-label="単語帳を選ぶ"><option value="">単語帳を選ぶ</option></select></div>
+<button id="navOverall">全体分析</button>
+<button id="navNews" data-release="2.14.0">News</button><button id="prefs" aria-haspopup="dialog">設定</button><span class="nav-progress" id="navProgress"></span>
 </div></nav>
 <main class="wrap">
-<section id="news" hidden aria-labelledby="newsTitle"><h2 id="newsTitle" tabindex="-1">News</h2><p class="hint">更新内容を新しい順に掲載しています。</p><article class="panel"><small>2026-12-15</small><h3>v2.12.0　Newsに未読マークを追加</h3><p>未読の更新があると、Newsに赤い丸が付きます。開くと消え、次の更新で再び表示されます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.11.0（旧表記 2.10.1）　復習する意味の順番を調整</h3><ul><li>自動採点で同じ単語に複数の意味があるときは、誤答した意味、復習日が来た意味、未確認の意味の順に優先します。</li><li>復習日前に正解しても、その意味の復習段階と次回予定が先に進まないようにしました。</li><li>バージョン番号を3段階に統一しました。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.10.0　Newsと使い方</h3><ul><li>ナビゲーションにNewsを追加。</li><li>右上に使い方を追加。学習形式・達成度・復習・保存を説明。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.9.0　語義ごとの達成度</h3><ul><li>意味を1つ覚えるたびに達成度と進捗バーが増える表示に変更。</li><li>全義習得のカード数と四択で確認した語義数を補助表示。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.8.0　単語と熟語の整理</h3><ul><li>account forやrun intoなどを独立した熟語カードへ移動。</li><li>移した語義の正誤履歴を引き継ぐ処理を追加。</li></ul></article></section><p id="message" role="status">教材を読み込んでいます…</p>
+<section id="news" hidden aria-labelledby="newsTitle"><h2 id="newsTitle" tabindex="-1">News</h2><p class="hint">更新内容を新しい順に掲載しています。</p><article class="panel"><small>2026-12-15</small><h3>v2.14.0　戻る操作とNews通知</h3><p>端末やブラウザの「戻る」で一つ上の画面へ戻れます。学習中は中断位置を保存します。Newsの赤い丸はメジャー更新とマイナー更新で表示します。末尾だけが変わるパッチ更新も履歴に残り、既読・未読の状態を引き継ぎます。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.13.0　メニューと配色の改善</h3><p>教材一覧・単語帳を選ぶ・全体分析・News・設定の順に統一。設定を右上からメニューに移動。明暗両モードの配色を調整し、旧版の更新履歴を追加。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.12.0　Newsに未読マークを追加</h3><p>未読の更新があると、Newsに赤い丸が付きます。開くと消え、当時は更新ごとに再表示していました。</p></article><article class="panel"><small>2026-12-15</small><h3>v2.11.0（旧表記 2.10.1）　復習する意味の順番を調整</h3><ul><li>自動採点で同じ単語に複数の意味があるときは、誤答した意味、復習日が来た意味、未確認の意味の順に優先します。</li><li>復習日前に正解しても、その意味の復習段階と次回予定が先に進まないようにしました。</li><li>バージョン番号を3段階に統一しました。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.10.0　Newsと使い方</h3><ul><li>ナビゲーションにNewsを追加。</li><li>右上に使い方を追加。学習形式・達成度・復習・保存を説明。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.9.0　語義ごとの達成度</h3><ul><li>意味を1つ覚えるたびに達成度と進捗バーが増える表示に変更。</li><li>全義習得のカード数と四択で確認した語義数を補助表示。</li></ul></article><article class="panel"><small>記録日 2026-12-15</small><h3>v2.8.0　単語と熟語の整理</h3><ul><li>account forやrun intoなどを独立した熟語カードへ移動。</li><li>移した語義の正誤履歴を引き継ぐ処理を追加。</li></ul></article><article class="panel"><h3>v2.7.1　四択に「分からない」を追加</h3><p>復習対象に入れ、平均解答時間の集計から除外。</p></article><article class="panel"><h3>v2.7.0　自己採点で全語義を確認</h3><p>例文から答える形式を自動採点に限定し、活用形の下線表示を調整。</p></article><article class="panel"><h3>v2.6.0　例文で意味を判定</h3><p>自動採点で例文に合う訳を1つ入力し、該当する意味の復習予定を更新。</p></article><article class="panel"><h3>v2.5.0　ダークモード</h3><p>月と太陽のボタンで配色を切り替え、選択を保存。</p></article><article class="panel"><h3>v2.4.0　単語検索</h3><p>全体分析で英語・日本語の両方から検索できるように変更。</p></article><article class="panel"><h3>v2.3.0　単語帳ごとの出題設定</h3><p>上段で出題形式、下段で復習のみ・すべてを選べる配置に変更。</p></article><article class="panel"><h3>v2.2.0　出題形式の切り替え</h3><p>学習中に四択・自己採点・自動採点を選べるように変更。</p></article><article class="panel"><h3>v2.1.0　出題形式の案内</h3><p>教材一覧に出題形式の説明と学習をすぐに始めるボタンを配置。</p></article><article class="panel"><h3>Smart版　入力時間の補正</h3><p>自動採点では入力開始までの時間から3秒を引いて復習判定に利用。</p></article><article class="panel"><h3>Auto版　日本語の入力採点</h3><p>入力した訳を自動採点し、未登録の訳は自分で確認できるように変更。</p></article><article class="panel"><h3>Plus版　四択と自己採点</h3><p>13冊・272枚の教材で、選択肢を使う練習と自力で思い出す練習に対応。</p></article></section><p id="message" role="status">教材を読み込んでいます…</p>
 <section id="home" hidden aria-labelledby="homeTitle">
 <div id="resumeBar" hidden></div>
-<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.12.0</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
+<div class="modePanel"><div class="modeTitle"><b>出題形式</b><span>Smart 2.14.0</span></div><div id="formats"><button id="choice">四択</button><button id="recall">自己採点</button><button id="written">自動採点</button></div><div id="modeHelp"></div></div><section id="today"><div><small id="run"></small><h2 id="goal"></h2><span id="due"></span></div><button id="daily"></button></section>
 
 <div id="quickStudy"><button id="nowReview"></button><button id="nowStar"></button></div>
 <p class="hint">今日の学習は復習を優先して選びます。各単語帳で出題形式を選び、下の「復習〇枚のみ」か「すべて」を押すと始まります。</p><section class="quick">
@@ -547,19 +579,78 @@ function navigationState() {
   return { view: !$("news").hidden ? "news" : $("overall").hidden ? "home" : "overall" };
 }
 
-function rememberNavigation(replace = false, previousCard = undefined) {
-  if (restoringNavigation) return;
-  const state = { flashcards: { ...navigationState(), previousCard } };
-  if (replace) window.history.replaceState(state, "");
-  else if (JSON.stringify(window.history.state?.flashcards) !== JSON.stringify(state.flashcards)) {
-    window.history.pushState(state, "");
-  }
-}
 
+const routeKey='flashcards';
+let navigating=false,returning=false;
+const route=()=>history.state?.[routeKey];
+const topScreens=new Set(["news","overall"]);
+function writeRoute(next,replace=false){
+ if(navigating||returning)return;
+ const cur=route();
+ const depth=cur?.depth||0;
+ if(next.view==="home" && depth && !replace){
+  returning=true;history.go(-depth);return
+ }
+ const peer=cur&&topScreens.has(cur.view)&&topScreens.has(next.view);
+ const same=cur&&cur.view===next.view;
+ const push=cur&&!replace&&!peer&&!same&&next.view!=="home";
+ history[push?'pushState':'replaceState']({[routeKey]:{...next,depth:push?depth+1:depth,y:same?cur.y||0:0}},'');
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function savePosition(){
+ const s=route();
+ if(!s||s.modal||returning||navigating)return;
+ if((s.y||0)===(window.scrollY||0)&&s.view!==1&&s.view!=='overall')return;
+ history.replaceState({[routeKey]:{...s,y:window.scrollY||0,...s.view==="overall"?{term:$("findWord").value,expanded:!$("foundWords").hidden}:{}}},'');
+}
+document.addEventListener('click',savePosition,true);
+document.addEventListener('change',savePosition,true);
+const popupIds=["help","librarySearch","settings"];
+function showPopup(id,swap=false){
+ const dialog=document.getElementById(id);
+ if(dialog.open)return;
+ pauseClock();
+ const cur=route();
+ if(cur&&!navigating){
+  const replace=swap||cur.modal===id;
+  history[replace?'replaceState':'pushState']({[routeKey]:{...cur,modal:id,depth:cur.depth+(replace?0:1)}},'');
+ }
+ lastModal=cur?.view;dialog.showModal();
+}
+for(const id of popupIds){
+ const dialog=document.getElementById(id);
+ dialog.addEventListener('close',()=>{
+  if(!dialog.open&&route()?.modal===id&&!returning){returning=true;history.back()}
+ });
+}
+function applyRoute(s,initial=false){
+ returning=false;
+ navigating=true;
+ try{
+  let overlay=false;
+  for(const id of popupIds){
+   const d=document.getElementById(id);
+   if(d.open){overlay=true;if(id!==s?.modal)d.close()}
+  }
+  if(!initial&&lastModal!=null&&!s?.modal&&lastModal===s?.view){lastModal=null;startClock();return}
+  if(!initial){pauseClock();if(quiz&&!$("exam").hidden)saveRound();}
+  if(s?.view==="overall"){$("findWord").value=s.term||"";$("foundWords").hidden=!s.expanded}
+  restoreNavigation(s);
+  lastModal=s?.modal?s.view:null;
+  if(s?.modal&&popupIds.includes(s.modal)){if(s.modal==="librarySearch")lookupAll();showPopup(s.modal)}
+  if(s?.y)window.scrollTo(0,s.y);
+ }finally{navigating=false}
+}
+let lastModal=null;
+window.addEventListener('popstate',e=>{applyRoute(e.state?.[routeKey])});
+
+function rememberNavigation(replace=false){
+ if(!restoringNavigation)writeRoute(navigationState(),replace);
+}
 function restoreNavigation(state) {
   restoringNavigation = true;
   try {
-    if (state?.view==="exam" && validSession(state.quiz)) {
+    if (state?.view==="exam" && validSession(state.quiz) && (resume?.stamp===state.quiz.stamp || state.quiz.i===state.quiz.round.length)) {
       activeBook=undefined;quiz=resume?.stamp && resume.stamp===state.quiz.stamp ? resume : state.quiz;setView("exam");drawQuiz();return;
     }
     const book = books.find(({ file, error }) => file === state?.file && !error);
@@ -584,11 +675,7 @@ function restoreNavigation(state) {
   }
 }
 
-window.addEventListener("popstate", (event) => {
-  if (books.length) restoreNavigation(event.state?.flashcards);
-});
-
-function setView(view) {pauseClock();
+function setView(view) {pauseClock();if(view!=="exam"&&quiz&&!$("exam").hidden)saveRound();
   window.speechSynthesis?.cancel();
   $("exam").hidden = view !== "exam";
   $("home").hidden = view !== "home";
@@ -643,13 +730,23 @@ function updateNavProgress() {
 
 
 const newsButton=document.getElementById('navNews');
-const newsKey='Notebook.news.english.'+newsButton.dataset.release;
+const newsKey='Notebook.news.english.'+newsButton.dataset.release.split('.').slice(0,2).join('.')+'.0';
+const [,newsMinor,newsPatch]=newsButton.dataset.release.split('.').map(Number);
+const notifyRelease=newsPatch===0;
+function updateBadge(){
+ try{
+  let status=localStorage.getItem(newsKey);
+  if(notifyRelease&&!status){status='unread';localStorage.setItem(newsKey,status)}
+  renderNewsBadge(status!=='unread');
+ }catch{renderNewsBadge(!notifyRelease)}
+}
 function renderNewsBadge(read){
+
  newsButton.toggleAttribute('data-unread',!read);
  newsButton.setAttribute('aria-label',read?'News':'News（未読の更新あり）');
 }
 function syncNewsBadge(){
- try{renderNewsBadge(localStorage.getItem(newsKey)==='read')}catch{renderNewsBadge(false)}
+ updateBadge()
 }
 function readNews(){
  renderNewsBadge(true);
@@ -985,16 +1082,11 @@ function reveal() {
 }
 
 function move(offset) {
-  const previousState = window.history.state?.flashcards?.previousCard;
-  if (offset < 0 && previousState === index - 1) {
-    window.history.back();
-    return;
-  }
   const next = index + offset;
   if (next < 0 || next >= deck.length || completed) return;
   index = next;
   render();
-  rememberNavigation(offset < 0, offset > 0 ? next - 1 : undefined);
+  rememberNavigation(true);
   focusStudy();
 }
 
@@ -1041,7 +1133,7 @@ function advanceAfterMark(){
   if (index + 1 < deck.length) index++;
   else completed = true;
   render();
-  rememberNavigation(false, completed ? undefined : gradedIndex);
+  rememberNavigation(true);
   focusStudy();
 }
 
@@ -1209,7 +1301,7 @@ $("import").onchange=async e=>{
   }catch(err){$("importMsg").textContent=err.message}finally{e.target.value=""}
 };
 $("getHtml").onclick=()=>{
-  const a=element("a");a.download="English-Notebook-2.12.0.html";
+  const a=element("a");a.download="English-Notebook-2.14.0.html";
   a.href=URL.createObjectURL(new Blob([cleanSource.replace(/<html lang="ja" data-external(="")?>/,' <html lang="ja" data-external>')],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 function building(code){
@@ -1587,11 +1679,11 @@ function setup(){
  for(const id of Object.keys(formats))$(id).onclick=()=>{format=id;storeData("directionMode",format);refreshHome()};
  for(const id of ["rate","target"]){$(id).value=db[id];$(id).onchange=()=>{db[id]=+$(id).value;storeData("study",db);refreshHome()}}
  $("navNews").onclick=showNews;
- $("helpOpen").onclick=()=>{pauseClock();$("help").showModal()};
- $("helpSettings").onclick=()=>{$("help").close();pauseClock();$("settings").showModal()};
+ $("helpOpen").onclick=()=>{pauseClock();showPopup("help")};
+ $("helpSettings").onclick=()=>{$("help").close();pauseClock();showPopup("settings")};
  $("help").onclose=()=>startClock();
- $("prefs").onclick=()=>{pauseClock();$("settings").showModal()};
- $("lookup").onclick=()=>{pauseClock();lookupAll();$("librarySearch").showModal();$("query").focus()};
+ $("prefs").onclick=()=>{pauseClock();showPopup("settings")};
+ $("lookup").onclick=()=>{pauseClock();lookupAll();showPopup("librarySearch");$("query").focus()};
  $("query").oninput=$("starred").onchange=lookupAll;
  $("backup").onclick=exportStudy;$("restore").onchange=restoreStudy;
 }
@@ -2107,8 +2199,8 @@ async function start() {
     $("message").hidden = $("message").textContent.includes("教材を読み込んでいます");
     $("footer").hidden = false;
     const savedNavigation = window.history.state?.flashcards;
-    restoreNavigation(savedNavigation);
-    rememberNavigation(true, savedNavigation?.previousCard);
+    applyRoute(savedNavigation,true);
+    if(!savedNavigation)rememberNavigation(true);
   } catch (error) {
     $("message").textContent = error.message;
   }
