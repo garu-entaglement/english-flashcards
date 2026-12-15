@@ -859,7 +859,7 @@ function pgEvidence(book,c,s,marks){
  const m=memory(book,c.id),old=m.results?.[s.value],choice=m.recognition?.[s.value],recall=nnState(m,s,"recall"),written=nnState(m,s,"written");
  const single=senses(book,c).length===1;
  const seen=!!(old?.total||choice||recall||written||single&&marks[c.id]);
- const legacyRecall=!!(old?.legacy?.last===true||!old?.nn&&old?.last===true||single&&m.pgManual==="known"||single&&marks[c.id]==="known"&&!m.choice?.total&&!old&&!choice);
+ const legacyRecall=!!(old?.legacy?.last===true||!old?.nn&&old?.last===true||single&&m.pgManual==="known");
  const legacyChoice=choice?.ok===true&&!choice.nn;
  return {recall,written,choice:nnState(m,s,"choice"),legacyRecall,legacyChoice,seen,long:nnFullSense(m,s)}
 }
