@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="英語学習ノート">
 
-<title>英語学習ノート v2.15.14</title>
+<title>英語学習ノート v2.15.15</title>
 <style>
 /* Honor the notebook's own theme, including in browsers with automatic darkening. */
 :root { color-scheme: light; color-scheme: only light; }
@@ -483,10 +483,44 @@ main.wrap{padding-top:24px}
 @media(max-width:600px){#today{padding:10px;gap:7px}#today>div{gap:5px}#today h3{font-size:1rem}#priorityScope{max-width:126px;font-size:.76rem}#today #daily{min-width:80px;padding:4px 6px;font-size:.8rem}}
 
 #today{min-height:102px;box-sizing:border-box;align-items:center;padding:24px 20px}#today>div{align-items:center} @media(max-width:600px){#today{min-height:96px;padding:22px 14px}}
+
+/* Compact, aligned notebook masthead; isolated from study and exam controls. */
+.top{background:#192940;padding:calc(12px + env(safe-area-inset-top,0px)) 0 12px;border-bottom:0}
+.dark .top{background:#122238}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:16px}
+.top .wrap:after{display:none}
+.top .wrap>div:first-child{flex:0 1 auto;min-width:0}
+.top h1{margin:0;font-size:clamp(23px,3vw,30px);line-height:1.12;letter-spacing:.035em}
+.top #brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.top .brandMark{width:32px;height:32px;flex:none;display:block}
+.top .brandText{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.top .brandName{display:block}
+.top .brandVersion{display:block;margin:3px 0 0;font:500 12px/1.2 system-ui,sans-serif;color:#f5d38b;letter-spacing:.02em}
+.top .tools{width:auto;max-width:none;flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:6px;margin:0}
+.top .tools button{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-width:44px;height:44px;min-height:44px;padding:0 10px;border-radius:10px;font-size:14px;line-height:1;white-space:nowrap;box-sizing:border-box;background:#fffefa;border-color:#fffefa;color:#192940}
+.top .tools #themeToggle{width:44px;padding:0}
+.dark .top .tools button{background:#273f59;color:#f5f9ff;border-color:#57728b}
+.dark .top .tools #themeToggle{background:#273f59;color:#ffe2a5}
+@media(max-width:849px){.top #navProgress,.top .mobile-progress{display:none}}
+@media(max-width:600px){
+ .top{padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px}
+ .top .wrap{width:calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));gap:6px}
+ .top .wrap>div:first-child{flex:1 1 auto}
+ .top h1{font-size:clamp(15px,4.8vw,23px);letter-spacing:0}
+ .top #brand{gap:6px}
+ .top .brandMark{width:clamp(24px,7.2vw,31px);height:clamp(24px,7.2vw,31px)}
+ .top .brandVersion{font-size:11px!important;margin-top:3px;line-height:1.2}
+ .top .tools{gap:4px}
+ .top .tools button{height:44px;min-height:44px;padding:0 8px;font-size:13px}
+ .top .tools #lookup{width:44px;padding:0}
+ .top .lookupLabel{display:none}
+}
+@media(max-width:350px){.top .wrap{width:calc(100% - 16px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));gap:4px}.top .tools{gap:3px}.top .tools #helpOpen{padding-inline:6px}}
+@media(max-width:300px){.top .wrap{flex-wrap:wrap}.top .tools{margin-left:auto}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div><h1><a href="#" class="home-link" id="brand">英語学習ノート <small style="font:600 12px system-ui">v2.15.14</small></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button><button id="lookup">検索</button><button id="helpOpen" aria-haspopup="dialog">使い方</button></div></div></header>
+<header class="top"><div class="wrap"><div><h1><a href="#" class="home-link" id="brand"><svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#ffefc2" d="M2 5 8 4 15 7v22l-7-4-6 1z"/><path fill="#f3d790" d="m17 7 7-3 6 1v21l-6-1-7 4z"/><path fill="#192940" d="M5 10h7v2H7v3h4v2H7v3h5v2H5zm15 0h2l5 8v-8h2v12h-2l-5-8v8h-2z"/></svg><span class="brandText"><span class="brandName">英語学習ノート</span><small class="brandVersion">v2.15.15</small></span></a></h1></div><div class="tools"><span id="total" class="total"></span><span class="nav-progress" id="navProgress"></span><span id="mobileProgress" class="mobile-progress"></span><button id="lookup" type="button" aria-label="検索" title="検索"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="lookupLabel">検索</span></button><button id="helpOpen" aria-haspopup="dialog">使い方</button><button type="button" id="themeToggle" aria-label="ダークモードに切り替え">☾</button></div></div></header>
 <nav class="app-nav" id="appNav" aria-label="メインメニュー" hidden><div class="wrap">
 <button id="navHome" aria-current="page">教材一覧</button>
 <button id="pickerSegment">選ぶ</button>
@@ -1358,7 +1392,7 @@ const themeButton=$("themeToggle"),themeKey="EnglishNotebook.theme";
 function setNight(dark,persist=false){
  document.documentElement.classList.toggle("dark",dark);
  const label=dark?"ライトモードに切り替え":"ダークモードに切り替え";
- themeButton.title=label;themeButton.setAttribute("aria-label",label);themeButton.textContent=dark?"☀":"☾";
+ themeButton.title=label;themeButton.setAttribute("aria-label",label);themeButton.innerHTML=dark?'<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>':'<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 15.2A9.1 9.1 0 0 1 8.8 3.2a9.2 9.2 0 1 0 12 12Z"/></svg>';
  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#122238":"#192940");
  if(persist)try{localStorage.setItem(themeKey,dark?"dark":"light")}catch{}
 }
@@ -1418,7 +1452,7 @@ $("import").onchange=async e=>{
   }catch(err){$("importMsg").textContent=err.message}finally{e.target.value=""}
 };
 $("getHtml").onclick=()=>{
-  const a=element("a");a.download="English-Notebook-2.15.14.html";
+  const a=element("a");a.download="English-Notebook-2.15.15.html";
   a.href=URL.createObjectURL(new Blob([cleanSource.replace(/<html lang="ja" data-external(="")?>/,' <html lang="ja">')],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 function building(code){
