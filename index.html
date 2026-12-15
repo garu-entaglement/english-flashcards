@@ -857,8 +857,8 @@ function setView(view) {pauseClock();if(view!=="exam"&&quiz&&!$("exam").hidden)s
 
 function pgEvidence(book,c,s,marks){
  const m=memory(book,c.id),old=m.results?.[s.value],choice=m.recognition?.[s.value],recall=nnState(m,s,"recall"),written=nnState(m,s,"written");
- const seen=!!(old?.total||choice||recall||written||marks[c.id]);
  const single=senses(book,c).length===1;
+ const seen=!!(old?.total||choice||recall||written||single&&marks[c.id]);
  const legacyRecall=!!(old?.legacy?.last===true||!old?.nn&&old?.last===true||single&&m.pgManual==="known"||single&&marks[c.id]==="known"&&!m.choice?.total&&!old&&!choice);
  const legacyChoice=choice?.ok===true&&!choice.nn;
  return {recall,written,choice:nnState(m,s,"choice"),legacyRecall,legacyChoice,seen,long:nnFullSense(m,s)}
@@ -930,8 +930,7 @@ function showOverall() {
   perBook.append(element("h3", "単語帳別の進捗"));
   for (const { book, known, review } of values) {
     const row = element("div", "", "overall-row");
-    row.append(action(book.name, () => openBook(book, "analysis")),
-      element("span", senseSummary(senseProgress(book))+` ／ 全義定着 ${known} / ${book.cards.length}枚`));
+    const p=senseProgress(book);row.append(action(book.name, () => openBook(book, "analysis")),element("span",senseSummary(p)+` ／ 全義定着 ${known} / ${book.cards.length}枚`));const bar=element("div");bar.innerHTML=PG.stageBar(p);row.append(bar);
     perBook.append(row);
   }
   findWords();
@@ -1515,7 +1514,7 @@ function notesFor(b,c){
   row.append(tag(s.tier),element("strong",s.value),element("div",s.example,"phrase"));
   const tr=reviewedSenseTranslation(b,c,i,s.example);if(tr)row.append(element("div",tr,"hint"));
   const rec=memory(b,c.id).results?.[s.value];
-  row.append(element("small",rec?((rec.last?"前回正解":"要復習")+"　"+rec.right+" / "+rec.total+" 回正解"):"未確認",rec&&!rec.last?"wrongMark":"hint"));
+  row.append(element("small",PG.labels[PG.level(pgEvidence(b,c,s,readProgress(b)))]+(rec?"　"+rec.right+" / "+rec.total+" 回正解":""),rec&&!rec.last?"wrongMark":"hint"));
   details.append(row);
  }
  return details;
@@ -1555,7 +1554,7 @@ function drawCoverage(panel,all){
  section.append(element("h3","意味別の習得状況"),element("p","両形式で正解できた習得済み語義の数。各行から未確認・苦手を優先し、自動採点で最大10問を出題します。","hint"));
  for(const [code,label] of Object.entries(tierNames)){
   const items=focusItems(all,code);
-  const known=items.filter(q=>PG.level(pgEvidence(q,findCard(q),senses(q,findCard(q))[q.focus],readProgress(q)))>=4).length;
+  const marksByBook=new Map();const known=items.filter(q=>{if(!marksByBook.has(q.file))marksByBook.set(q.file,readProgress(q));const c=findCard(q);return PG.level(pgEvidence(q,c,senses(q,c)[q.focus],marksByBook.get(q.file)))>=4}).length;
   const btn=action("",()=>startTest(planned(items,10),"written"),"coverageBtn");
   btn.append(tag(code),element("span",known+" / "+items.length+"　›"));
   btn.disabled=!items.length;
