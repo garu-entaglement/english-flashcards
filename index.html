@@ -749,6 +749,14 @@ function protectCorruptRecord(key,raw){
  corruptSavedRaw.set(key,raw);nnLocked=true;progressWriteLocked=true;
  const message=$('message');message.hidden=false;message.textContent='進捗または学習履歴を読み取れないため、上書きを停止しました。設定から復旧用データを書き出してください。';
 }
+// A surviving journal means a previous multi-key save may be incomplete.
+function checkReviewJournal(){
+ const key=prefix+"review-journal";let raw;
+ try{raw=localStorage.getItem(key);if(raw===null)return true}catch{raw=null}
+ protectCorruptRecord(key,raw);
+ $("message").textContent="前回の採点保存を確認できないため、記録を読み取り専用にしました。設定から復旧用データを書き出してください。";
+ return false;
+}
 let compactHome = false;
 try {
   compactHome = localStorage.getItem(bookKey({ file: "decks.tsv" }) + ":compact") === "true";
@@ -1351,15 +1359,16 @@ function grade(mark) {
   advanceAfterMark();
 }
 function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistory=readHistory(activeBook),attempt=null){
-  if(nnLocked||progressWriteLocked)return false;
+  if(nnLocked||progressWriteLocked||!checkReviewJournal())return false;
   readProgress(activeBook);readHistory(activeBook);
   if(nnLocked||progressWriteLocked)return false;
   const dbBefore=JSON.stringify(db),marksBefore={...marks},historyBefore=JSON.stringify(learningHistory);
   const key=bookKey(activeBook),studyKey=prefix+"study",historyKey=key+":history";
   let currentStudy;try{currentStudy=localStorage.getItem(studyKey)}catch{nnLocked=true;progressWriteLocked=true;return false}
   if(currentStudy!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;sessionProgress.set(activeBook.file,{...marks});sessionHistory.set(activeBook.file,JSON.parse(JSON.stringify(learningHistory)));try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブの変更を一時退避し、保存を停止しました。バックアップを書き出してください。";return false}
-  const oldValues=[studyKey,key,historyKey].map(k=>[k,localStorage.getItem(k)]);
+  const journalKey=prefix+"review-journal";let oldValues=[],journalWritten=false;const written=[];
   try {
+    oldValues=[studyKey,key,historyKey].map(k=>[k,localStorage.getItem(k)]);
     const info=memory(activeBook,id);
     if(!attempt){delete info.lastReview;schedule(activeBook,id,mark);const m=memory(activeBook,id);m.pgManual=mark;db.cards[keyFor(activeBook,id)]=m}
     if(attempt&&(attempt.mode==="written"||attempt.mode==="recall")){
@@ -1376,9 +1385,13 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
     for(const [savedId,count] of Object.entries(latest.retries))learningHistory.retries[savedId]=Math.max(learningHistory.retries[savedId]||0,count);
     learningHistory.days[day]=(learningHistory.days[day]||0)+1;
     if(mark==="again"&&attempt?.status!=="yes")learningHistory.retries[id]=(learningHistory.retries[id]||0)+1;
-    const nextStudyRaw=JSON.stringify(db);localStorage.setItem(studyKey,nextStudyRaw);
-    localStorage.setItem(key, JSON.stringify(marks));
-    localStorage.setItem(historyKey,JSON.stringify(learningHistory));
+    const nextStudyRaw=JSON.stringify(db),nextValues=[[studyKey,nextStudyRaw],[key,JSON.stringify(marks)],[historyKey,JSON.stringify(learningHistory)]];
+    // Persist original values before touching any of the three records.
+    const journalRaw=JSON.stringify({version:1,before:oldValues});
+    if(!checkReviewJournal()||oldValues[0][1]!==studyRevisionRaw||oldValues.some(([k,v])=>localStorage.getItem(k)!==v)){nnLocked=true;progressWriteLocked=true;throw Error("concurrent save")}
+    localStorage.setItem(journalKey,journalRaw);journalWritten=true;
+    for(const [k,v] of nextValues){localStorage.setItem(k,v);written.push(k)}
+    localStorage.removeItem(journalKey);journalWritten=false;
     studyRevisionRaw=nextStudyRaw;
     sessionProgress.delete(activeBook.file);
     sessionHistory.delete(activeBook.file);
@@ -1386,8 +1399,9 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
   } catch {
     db=JSON.parse(dbBefore);for(const k of Object.keys(marks))delete marks[k];Object.assign(marks,marksBefore);for(const k of Object.keys(learningHistory))delete learningHistory[k];Object.assign(learningHistory,JSON.parse(historyBefore));
     let rollbackOk=true;
-    for(const [k,v] of oldValues){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{rollbackOk=false}}
-    if(rollbackOk)studyRevisionRaw=oldValues[0][1];
+    for(const [k,v] of oldValues){if(!written.includes(k))continue;try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{rollbackOk=false}}
+    if(rollbackOk&&journalWritten){try{localStorage.removeItem(journalKey)}catch{rollbackOk=false}}
+    if(rollbackOk&&oldValues.length&&!nnLocked)studyRevisionRaw=oldValues[0][1];
     if(!rollbackOk){progressWriteLocked=true;nnLocked=true}
     sessionProgress.set(activeBook.file,{...marksBefore});
     sessionHistory.set(activeBook.file,JSON.parse(historyBefore));
@@ -1833,7 +1847,7 @@ function readData(k){if(k==="study"||k==="round"){try{const recovery=sessionStor
 let nnLocked=!!sessionStudyRecovery;
 if(sessionStudyRecovery){$("message").hidden=false;$("message").textContent="未保存の学習記録を一時領域から回復しました。読み取り専用で開き、設定から書き出してください。"}
 function storeData(k,v){
- if(nnLocked){if(k==="study")try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}return false}
+ if(nnLocked||progressWriteLocked||!checkReviewJournal()){if(k==="study")try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}return false}
  if(k==="study"){let current;try{current=localStorage.getItem(prefix+"study")}catch{current=Symbol("unavailable")}if(current!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブの変更を一時退避し、保存を停止しました。バックアップを書き出してください。";return false}}
  try{const raw=JSON.stringify(v);localStorage.setItem(prefix+k,raw);if(k==="study")studyRevisionRaw=raw;if(k==="round"||k==="study")try{sessionStorage.removeItem(prefix+k+":session-recovery")}catch{}return true}
  catch{
@@ -1845,11 +1859,12 @@ function storeData(k,v){
 }
 let db=readData("study")||{cards:{},daily:{},target:10,rate:.9},resume=readData("round"),format=readData("directionMode");
 if(sessionStudyRecovery)progressWriteLocked=true;
+checkReviewJournal();
 try{
  const raw=localStorage.getItem(prefix+"study");
  if(raw!==null){const v=JSON.parse(raw);if(!v||!v.cards||typeof v.cards!=="object"||!v.daily)throw Error("invalid");}
  const backupKey=prefix+"before-adaptive-v1";
- if(!sessionStudyRecovery&&localStorage.getItem(backupKey)===null){
+ if(!nnLocked&&!sessionStudyRecovery&&localStorage.getItem(backupKey)===null){
   const snap={},base=prefix.split("decks.tsv")[0];
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith(base)||k==="EnglishNotebook.theme"))snap[k]=localStorage.getItem(k)}
   localStorage.setItem(backupKey,JSON.stringify(snap));
@@ -2117,6 +2132,7 @@ function lookupAll(){
  $("hitCount").textContent=n+" 件";
 }
 function exportStudy(){
+ checkReviewJournal();
  const saved={};
  for(const b of books)saved[b.file]={marks:readProgress(b),history:readHistory(b)};
  if(corruptSavedRaw.size){
@@ -2147,8 +2163,11 @@ async function restoreStudy(e){
    const key=bookKey({file:f});changes.set(key,v.marks);changes.set(key+":history",v.history);
   }
   if(!confirm("現在の記録・設定を置き換え、有効な中断記録も引き継ぎます。復元しますか？"))return;
+  const journalKey=prefix+"review-journal",pendingJournal=localStorage.getItem(journalKey);
+  if(pendingJournal!==null&&!confirm("未完了の採点記録があります。復旧用データを書き出し、保管済みの場合だけ復元を続けてください。"))return;
   for(const [k,v] of changes){old.set(k,localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}
   if(["dark","light"].includes(data.settings?.theme)){old.set(themeKey,localStorage.getItem(themeKey));localStorage.setItem(themeKey,data.settings.theme)}
+  if(pendingJournal!==null){old.set(journalKey,pendingJournal);localStorage.removeItem(journalKey)}
   try{sessionStorage.removeItem(prefix+"study:session-recovery");sessionStorage.removeItem(prefix+"round:session-recovery")}catch{}
   history.replaceState(null,"");location.reload();
  }catch{
