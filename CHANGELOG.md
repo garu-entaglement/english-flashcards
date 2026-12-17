@@ -122,4 +122,6 @@ comprise、orientation、revelation の用法説明を補足。外部教材と�
 - Proofread five connector example translations (`in favor of`, `hence`, `meanwhile`, `indeed`, `albeit`) and assert the reviewed wording in the dictionary test.
 - Review 68 2026 exam-deck entries; refine the glosses or translations for `commitment`, `construe`, `glimpse`, `revelation`, `understatement`, `sympathy`, `stack`, `foam`, and `burden`, with regression checks for the edited fields.
 - Review 40 additional phrase and vocabulary entries; correct `impose on` so it conveys burdening someone rather than exploiting them, and align `regard` with its consideration/respect examples.
+- Review 73 phrase entries in sets 01–04; clarify the Japanese examples for `not all`, `cast doubt on`, and `by doing` and pin those translations in regression checks.
+- Review the remaining 153 phrases and 80 core words in sets 01–08/01–04; refine the translations for `draw attention to` and `refute` and add checks for them.
 - Validation: all direct Node test scripts pass in both candidate worktrees; English dictionary integrity covers 19 TSV files, 388 entries, and 367 structurally checked sense groups linked to existing TSV entries.
