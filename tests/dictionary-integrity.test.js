@@ -36,6 +36,23 @@ for(const [file,word,translation] of wordingChecks){
  const row=fs.readFileSync(path.join(root,file),'utf8').split(/\r?\n/).find(line=>line.startsWith(word+'\t'));
  assert.equal(row?.split('\t')[4],translation,file+' '+word+' example translation is reviewed');
 }
+const fieldChecks=[
+ ['exam26-k.tsv','commitment',4,'仕事上の責務があり、彼女は私たちに合流できなかった。'],
+ ['exam26-k.tsv','construe',1,'文を文法構造に沿って解釈する'],
+ ['exam26-k.tsv','construe',4,'学生は文の文法要素を特定しながら、その文を解釈しなければならない。'],
+ ['exam26-k.tsv','glimpse',1,'ちらりと見えること・一瞬の眺め'],
+ ['exam26-t.tsv','revelation',1,'新事実の判明'],
+ ['exam26-t.tsv','understatement',1,'実際より控えめに述べること'],
+ ['exam26-t.tsv','sympathy',4,'彼が大切な人を亡くした後、私たちはお悔やみのカードを送った。'],
+ ['exam26-t.tsv','stack',1,'積み重ね・積み上がったもの'],
+ ['exam26-t.tsv','stack',4,'机にはノートが積み重なっていた。'],
+ ['exam26-t.tsv','foam',1,'泡'],
+ ['exam26-w.tsv','burden',4,'無償の教科書は家庭の経済的負担を軽くする。']
+];
+for(const [file,word,column,expected] of fieldChecks){
+ const row=fs.readFileSync(path.join(root,file),'utf8').split(/\r?\n/).find(line=>line.startsWith(word+'\t'));
+ assert.equal(row?.split('\t')[column],expected,file+' '+word+' reviewed field '+column);
+}
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),match=html.match(/const meaningGroups=(\{[\s\S]*?\});/);
 assert.ok(match,'reviewed sense groups exist');
 const groups=JSON.parse(match[1]);
