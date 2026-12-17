@@ -1820,7 +1820,7 @@ function readData(k){
 let nnLocked=!!sessionStudyRecovery;
 if(sessionStudyRecovery){$("message").hidden=false;$("message").textContent="未保存の学習記録を一時領域から回復しました。読み取り専用で開き、設定から書き出してください。"}
 function storeData(k,v){
- if(nnLocked)return false;
+ if(nnLocked){if(k==="study")try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}return false}
  if(k==="study"){let current;try{current=localStorage.getItem(prefix+"study")}catch{current=Symbol("unavailable")}if(current!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブの変更を一時退避し、保存を停止しました。バックアップを書き出してください。";return false}}
  try{const raw=JSON.stringify(v);localStorage.setItem(prefix+k,raw);if(k==="study")studyRevisionRaw=raw;if(k==="round"||k==="study")try{sessionStorage.removeItem(prefix+k+":session-recovery")}catch{}return true}
  catch{
