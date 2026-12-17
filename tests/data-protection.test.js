@@ -41,7 +41,7 @@ function testAuxiliaryStorageFailures(){
  const readCtx={prefix:'app:',localStorage:{getItem:()=>JSON.stringify({draft:'stale'})},sessionStorage:{getItem:k=>volatile.get(k)}};vm.runInNewContext(readDataSource,readCtx);assert.equal(readCtx.readData('round').draft,'unsaved','session draft takes precedence over stale local copy');
  assert.equal(ctx.nnLocked,false,'round failure does not lock study records');
  volatile.clear();assert.equal(ctx.storeData('directionMode','recall'),false);assert.equal(ctx.nnLocked,false,'auxiliary setting failure does not lock study records');
- assert.equal(ctx.storeData('study',{cards:{}}),false);assert.equal(ctx.nnLocked,true,'study failure locks writes');
+ const unsaved={cards:{alias:{text:'draft'}}};assert.equal(ctx.storeData('study',unsaved),false);assert.equal(ctx.nnLocked,true,'study failure locks writes');assert.equal(ctx.progressWriteLocked,true);assert.deepEqual(JSON.parse(volatile.get('app:study:session-recovery')),unsaved,'study changes including aliases are preserved in session storage');const readCtx={prefix:'app:',sessionStudyRecovery:false,validStudyShape:()=>true,localStorage:{getItem:()=>JSON.stringify({cards:{old:true}})},sessionStorage:{getItem:k=>volatile.get(k)||null}};vm.runInNewContext(readDataSource,readCtx);assert.deepEqual(readCtx.readData('study'),unsaved,'session study recovery outranks stale persisted study');assert.equal(readCtx.sessionStudyRecovery,true);
 }
 
 for(const failAt of [1,2,3]){
