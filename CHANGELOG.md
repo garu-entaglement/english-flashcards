@@ -125,4 +125,5 @@ comprise、orientation、revelation の用法説明を補足。外部教材と�
 - Review 73 phrase entries in sets 01–04; clarify the Japanese examples for `not all`, `cast doubt on`, and `by doing` and pin those translations in regression checks.
 - Review the remaining 153 phrases and 80 core words in sets 01–08/01–04; refine the translations for `draw attention to` and `refute` and add checks for them.
 - Complete the first-pass visual review of all 388 entries across the 19 English dictionary TSV files; preserve the corrected examples and sense links in regression checks.
+- Second-pass audit the sense-example highlighting: 749 pairs and 794 answer spans across 367 groups; all spans are in bounds, and sampled stem mismatches are expected inflections or pattern placeholders.
 - Validation: all direct Node test scripts pass in both candidate worktrees; English dictionary integrity covers 19 TSV files, 388 entries, and 367 structurally checked sense groups linked to existing TSV entries.
