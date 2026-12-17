@@ -15,7 +15,7 @@ function fixture({fail=0,persistent=false,pending=null,removeFail=false,stale=fa
  const ls={getItem:k=>storage.get(k)??null,setItem(k,v){writes++;keys.push(k);if(fail&&(persistent?writes>=fail:writes===fail))throw Error('quota');storage.set(k,v);
  if(k!==j)snapshots.push(storage.get(j));},removeItem(k){if(k===j&&removeFail&&!removed){removed=true;throw Error('remove failed')}storage.delete(k)}};
  const ctx={localStorage:ls,prefix:'app:',studyRevisionRaw:stale?'stale':raw,db:structuredClone(previous),nnLocked:false,progressWriteLocked:false,corruptSavedRaw:new Map(),sessionProgress:new Map(),sessionHistory:new Map(),
-  books:[],resume:null,defaults:[],packaged:{},extras:{},formats:{choice:true},customKey:'custom',themeKey:'theme',NN:{timingData:x=>x},PG:{clean:x=>x},
+  books:[],resume:null,defaults:[],packaged:{},extras:{},formats:{choice:true},customKey:'custom',customRevisionRaw:null,roundRevisionRaw:null,themeKey:'theme',NN:{timingData:x=>x},PG:{clean:x=>x},
   validStudyShape:()=>true,validSessionData:()=>false,recordObject:x=>!!x&&typeof x==='object'&&!Array.isArray(x),recordDay:()=>true,recordCount:Number.isInteger,readCards:()=>[1],bookKey:b=>b.file,readProgress:b=>JSON.parse(ls.getItem(b.file)||'{}'),readHistory:()=>({}),meaningGroups:{},
   $:()=>msg,confirm:()=>true,alert:x=>alerts.push(x),structuredClone,initBooks:async()=>{},setup(){setups++},updateNavProgress(){},window:{history:{state:null}},applyRoute(){},rememberNavigation(){},history:{replaceState(){}},location:{reload(){reloads++}},sessionStorage:{removeItem(){}},storeData(){throw Error('unexpected direct write')}};
  vm.createContext(ctx);vm.runInContext(source+'\nthis.start=start;this.restoreStudy=restoreStudy;',ctx);
@@ -39,5 +39,6 @@ function unchanged(f){assert.deepEqual([...f.storage].sort(),[...f.initial].sort
  const rc=fixture({removeFail:true,pending:oldJournal});await restore(rc);unchanged(rc);assert.equal(rc.reloads,0);
  const rb=fixture({fail:3,persistent:true,pending:oldJournal});await restore(rb);assert.equal(rb.ctx.nnLocked,true);assert.equal(JSON.parse(rb.storage.get(j)).previous,oldJournal);assert.equal(rb.ctx.checkReviewJournal(),false);assert.equal(rb.reloads,0);
  const rs=fixture({stale:true});await restore(rs);unchanged(rs);assert.equal(rs.keys.length,0);
+ for(const k of ['custom','app:round']){const f=fixture();f.storage.set(k,'{"newer":true}');await restore(f);assert.equal(f.storage.get(k),'{"newer":true}');assert.equal(f.keys.length,0);assert.equal(f.reloads,0)}
  console.log('Migration and restore: success, all '+good.keys.length+' migration writes and '+rg.keys.length+' restore writes (with and without prior journal), cleanup failures, persistent rollback failures, stale revision rejection passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
