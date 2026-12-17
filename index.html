@@ -1342,7 +1342,7 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
   if(nnLocked||progressWriteLocked)return false;
   const dbBefore=JSON.stringify(db),marksBefore={...marks},historyBefore=JSON.stringify(learningHistory),key=bookKey(activeBook),studyKey=prefix+"study";
   let currentStudy;try{currentStudy=localStorage.getItem(studyKey)}catch{nnLocked=true;progressWriteLocked=true;return false}
-  if(currentStudy!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブの変更を一時退避し、保存を停止しました。バックアップを書き出してください。";return false}
+  if(currentStudy!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;sessionProgress.set(activeBook.file,{...marks});sessionHistory.set(activeBook.file,JSON.parse(JSON.stringify(learningHistory)));try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブの変更を一時退避し、保存を停止しました。バックアップを書き出してください。";return false}
   const oldValues=new Map([[studyKey,currentStudy],[key,localStorage.getItem(key)],[key+":history",localStorage.getItem(key+":history")]]);
   const info=memory(activeBook,id);
   if(!attempt){delete info.lastReview;schedule(activeBook,id,mark);const m=memory(activeBook,id);m.pgManual=mark;db.cards[keyFor(activeBook,id)]=m}
