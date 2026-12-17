@@ -1,0 +1,45 @@
+// Run with: node tests/data-protection.test.js
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
+function extractFunction(source,name){
+ const start=source.indexOf(`function ${name}(`);assert.notEqual(start,-1,`${name} exists`);
+ const open=source.indexOf('{',start);let depth=0,quote='',escape=false;
+ for(let i=open;i<source.length;i++){
+  const c=source[i];
+  if(quote){if(escape)escape=false;else if(c==='\\')escape=true;else if(c===quote)quote='';continue}
+  if(c==='"'||c==="'"||c==='`'){quote=c;continue}
+  if(c==='{')depth++;else if(c==='}'&&!--depth)return source.slice(start,i+1);
+ }
+ throw Error(`unterminated ${name}`)
+}
+const recordSource=extractFunction(html,'record');
+function fixture(failAt){
+ const store=new Map(),calls={writes:0};
+ const localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem(k,v){calls.writes++;if(calls.writes===failAt)throw Error('quota');store.set(k,String(v))},removeItem:k=>store.delete(k)};
+ const initial={cards:{old:{marker:'before'}},daily:{'2026-12-17':2},lexVersion:28},db=JSON.parse(JSON.stringify(initial)),prefix='app:',key='words.tsv',markKey=key,historyKey=key+':history';
+ store.set(prefix+'study',JSON.stringify(initial));store.set(markKey,JSON.stringify({old:'known'}));store.set(historyKey,JSON.stringify({days:{'2026-12-17':4},retries:{old:1}}));
+ const before=[prefix+'study',markKey,historyKey].map(k=>store.get(k));
+ const ctx={
+  localStorage,db,nnLocked:false,progressWriteLocked:false,prefix,
+  memory(_b,id){return db.cards[id]??(db.cards[id]={})},schedule(_b,id,value){db.cards[id]??={};db.cards[id].scheduled=value},keyFor:(_b,id)=>id,
+  bookKey:()=>markKey,readProgress:()=>JSON.parse(store.get(markKey)||'{}'),readHistory:()=>JSON.parse(store.get(historyKey)||'{"days":{},"retries":{}}'),
+  dayKey:()=> '2026-12-17',todayKey:()=> '2026-12-17',sessionProgress:new Map(),sessionHistory:new Map(),
+  $:id=>({set textContent(v){this.text=v},set hidden(v){this.isHidden=v}}),
+  senses:()=>[],findCard:()=>({}),updateNavProgress(){},
+ };
+ vm.runInNewContext(recordSource,ctx);
+ return {ctx,store,before,markKey,historyKey,prefix,calls,db:ctx.db};
+}
+for(const failAt of [1,2,3]){
+ const f=fixture(failAt),progress={old:'known'},history={days:{'2026-12-17':4},retries:{old:1}};
+ const result=f.ctx.record({file:'words.tsv'},'new','again',progress,history);assert.equal(result,false,'failed save is reported to the caller');
+ assert.deepEqual([f.store.get(f.prefix+'study'),f.store.get(f.markKey),f.store.get(f.historyKey)],f.before,`storage values roll back when write ${failAt} fails`);
+ assert.equal(JSON.stringify(f.ctx.db),JSON.stringify({cards:{old:{marker:'before'}},daily:{'2026-12-17':2},lexVersion:28}),`memory rolls back when write ${failAt} fails`);
+ assert.equal(f.ctx.progressWriteLocked,false,'successful rollback stays writable');
+ assert.deepEqual(JSON.parse(JSON.stringify(progress)),{old:'known'},'caller progress rolls back');
+ assert.deepEqual(JSON.parse(JSON.stringify(history)),{days:{'2026-12-17':4},retries:{old:1}},'caller history rolls back');
+}
+const blocked=fixture(0);blocked.ctx.progressWriteLocked=true;assert.equal(blocked.ctx.record({file:'words.tsv'},'new','known',{}, {days:{},retries:{}}),false);assert.equal(blocked.calls.writes,0,'progress lock blocks record entry');
+console.log('English multi-key save rollback: 3 injected failures passed; lock gate passed.');
