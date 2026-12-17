@@ -127,3 +127,7 @@ comprise、orientation、revelation の用法説明を補足。外部教材と�
 - Complete the first-pass visual review of all 388 entries across the 19 English dictionary TSV files; preserve the corrected examples and sense links in regression checks.
 - Second-pass audit the sense-example highlighting: 749 pairs and 794 answer spans across 367 groups; all spans are in bounds, and sampled stem mismatches are expected inflections or pattern placeholders.
 - Validation: all direct Node test scripts pass in both candidate worktrees; English dictionary integrity covers 19 TSV files, 388 entries, and 367 structurally checked sense groups linked to existing TSV entries.
+
+## 非公開 英語四択の統計検査
+
+現行のstartTestと組み込み教材で、388カード・768語義を固定seed 4321で6回生成。4,608問、選択肢不足0件。最短選択時の正答率17.49%、最長22.73%（同長は均等に選択する期待値）。実UIと外部TSV読み込みは未検証。最短30%未満を回帰条件に追加。
