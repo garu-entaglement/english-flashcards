@@ -42,6 +42,15 @@ for(const failAt of [1,2,3]){
  assert.deepEqual(JSON.parse(JSON.stringify(history)),{days:{'2026-12-17':4},retries:{old:1}},'caller history rolls back');
 }
 const blocked=fixture(0);blocked.ctx.progressWriteLocked=true;assert.equal(blocked.ctx.record({file:'words.tsv'},'new','known',{}, {days:{},retries:{}}),false);assert.equal(blocked.calls.writes,0,'progress lock blocks record entry');
+// 途中の書き込みと巻き戻しの両方が失敗した場合、その後の採点を停止する。
+const failedRollback=fixture(0);let attempts=0;
+failedRollback.ctx.localStorage.setItem=(k,v)=>{attempts++;if(attempts>=2)throw Error('persistent quota failure');failedRollback.store.set(k,String(v))};
+assert.equal(failedRollback.ctx.record({file:'words.tsv'},'new','known',{old:'known'},{days:{},retries:{}}),false);
+assert.equal(failedRollback.ctx.progressWriteLocked,true,'rollback failure locks progress writes');
+assert.equal(failedRollback.ctx.nnLocked,true,'rollback failure locks study writes');
+const writesAfterFailure=attempts;
+assert.equal(failedRollback.ctx.record({file:'words.tsv'},'another','known',{}, {days:{},retries:{}}),false);
+assert.equal(attempts,writesAfterFailure,'subsequent grading does not write after a failed rollback');
 function testAuxiliaryStorageFailures(){
  const volatile=new Map(),ctx={nnLocked:false,progressWriteLocked:false,prefix:'app:',studyRevisionRaw:null,localStorage:{getItem:()=>null,setItem(){throw Error('quota')}},sessionStorage:{setItem:(k,v)=>volatile.set(k,v),removeItem:k=>volatile.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){this.value=v}})};
  vm.runInNewContext(storeDataSource,ctx);
