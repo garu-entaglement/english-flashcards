@@ -2112,8 +2112,10 @@ async function restoreStudy(e){
   if(["dark","light"].includes(data.settings?.theme)){old.set(themeKey,localStorage.getItem(themeKey));localStorage.setItem(themeKey,data.settings.theme)}
   history.replaceState(null,"");location.reload();
  }catch{
-  for(const [k,v] of old)if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);
-  alert("復元できませんでした。ファイル形式・教材の重複・空き容量を確認してください。");
+  let rollbackOk=true;
+  for(const [k,v] of old){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{rollbackOk=false}}
+  if(!rollbackOk){progressWriteLocked=true;nnLocked=true;$("message").textContent="復元途中の保存状態を完全に戻せませんでした。以後の採点・記録保存を停止しました。バックアップから確認してください。"}
+  alert(rollbackOk?"復元できませんでした。前の保存状態へ戻しました。ファイル形式・教材の重複・空き容量を確認してください。":"復元に失敗し、一部保存状態を戻せませんでした。バックアップを確認してください。");
  }
 }
 function setup(){
