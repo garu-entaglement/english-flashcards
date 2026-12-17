@@ -742,6 +742,29 @@ function viewSource(b,id){return b.sourceById?.get(id)||{file:b.file,id}}
 
 let activeBook;
 let restoringNavigation = false;
+// Hold one exclusive Web Lock for the document lifetime. No unlocked fallback.
+function createWriterLease(name,manager){
+ let state="pending",release=null,started=null;
+ function acquire(){
+  if(started)return started;
+  started=new Promise(resolve=>{
+   if(state==="released"){resolve(false);return}
+   try{
+    if(typeof manager?.request!=="function"){state="unsupported";resolve(false);return}
+    Promise.resolve(manager.request(name,{mode:"exclusive",ifAvailable:true},lock=>{
+     if(state==="released"){resolve(false);return}
+     if(!lock){state="busy";resolve(false);return}
+     state="held";return new Promise(done=>{release=done;resolve(true)});
+    })).catch(()=>{if(state!=="released")state="error";resolve(false)});
+   }catch{state="error";resolve(false)}
+  });return started;
+ }
+ return {acquire,canWrite:()=>state==="held",state:()=>state,close(){state="released";const done=release;release=null;if(done)done()}};
+}
+function availableLockManager(){try{return navigator.locks}catch{return null}}
+const writerLease=createWriterLease("EnglishNotebook:writer:v1",availableLockManager());
+function mayWrite(){return writerLease.canWrite()}
+function writerWarning(){return writerLease.state()==="busy"?"別のタブが保存権を持っています。このタブは読み取り専用です。他のタブを閉じて再読み込みしてください。":"ブラウザの排他ロックを取得できないため、記録を読み取り専用にしました。対応するブラウザで開いてください。"}
 const sessionProgress = new Map();
 const sessionHistory = new Map();
 const corruptSavedRaw = new Map();
@@ -760,6 +783,7 @@ function checkReviewJournal(){
 // Journal all original raw values before the first mutation. A previous journal
 // is nested when a user explicitly restores, so a failed restore cannot erase it.
 function commitProtectedBatch(changes,kind,pendingJournal=null,expected=new Map()){
+ if(!mayWrite())return {ok:false,rollbackOk:true};
  const key=prefix+"review-journal",written=[];let before=[],journal=null,created=false;
  try{
   if(localStorage.getItem(key)!==pendingJournal)throw Error("journal changed");
@@ -1033,7 +1057,7 @@ const notifyRelease=newsPatch===0;
 function updateBadge(){
  try{
   let status=localStorage.getItem(newsKey);
-  if(notifyRelease&&!status){status='unread';localStorage.setItem(newsKey,status)}
+  if(notifyRelease&&!status&&mayWrite()){status='unread';localStorage.setItem(newsKey,status)}
   renderNewsBadge(status!=='unread');
  }catch{renderNewsBadge(!notifyRelease)}
 }
@@ -1047,7 +1071,7 @@ function syncNewsBadge(){
 }
 function readNews(){
  renderNewsBadge(true);
- try{localStorage.setItem(newsKey,'read')}catch{}
+ try{if(mayWrite())localStorage.setItem(newsKey,'read')}catch{}
 }
 syncNewsBadge();
 window.addEventListener('storage',event=>{if(event.key===newsKey||event.key===null)syncNewsBadge()});
@@ -1395,7 +1419,7 @@ function grade(mark) {
   advanceAfterMark();
 }
 function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistory=readHistory(activeBook),attempt=null){
-  if(nnLocked||progressWriteLocked||!checkReviewJournal())return false;
+  if(!mayWrite()||nnLocked||progressWriteLocked||!checkReviewJournal())return false;
   readProgress(activeBook);readHistory(activeBook);
   if(nnLocked||progressWriteLocked)return false;
   const dbBefore=JSON.stringify(db),marksBefore={...marks},historyBefore=JSON.stringify(learningHistory);
@@ -1479,7 +1503,7 @@ function openPanel(view){
 $('pickerSegment').onclick=()=>openPanel('choose');
 $("compactHome").addEventListener("click", () => {
   compactHome = !compactHome;
-  try { localStorage.setItem(bookKey({ file: "decks.tsv" }) + ":compact", String(compactHome)); } catch {}
+  try { if(mayWrite())localStorage.setItem(bookKey({ file: "decks.tsv" }) + ":compact", String(compactHome)); } catch {}
   showHome(false);
 });
 $("reveal").addEventListener("click", reveal);
@@ -1568,7 +1592,7 @@ const cleanSource="<!doctype html>\n"+document.documentElement.outerHTML+"\n";
 const themeButton=$("themeToggle"),themeKey="EnglishNotebook.theme";
 function notebookPalette(){let k;try{k=localStorage.getItem("EnglishNotebook.darkPalette")}catch{}return Object.hasOwn({"iris":{"name":"Iris（群青）","head":"#1c2532"},"graphite":{"name":"Graphite（黒鉛）","head":"#242624"},"forest":{"name":"Forest（深緑）","head":"#1d2e27"},"amber":{"name":"Amber（琥珀）","head":"#302820"},"amethyst":{"name":"Amethyst（紫紺）","head":"#292536"}},k)?k:"iris"}
 function applyNotebookPalette(){const k=notebookPalette(),root=document.documentElement;root.dataset.notebookPalette=k;const select=document.getElementById("notebookPaletteSelect");if(select)select.value=k;document.querySelector('meta[name="theme-color"]')?.setAttribute("content",root.classList.contains("dark")?{"iris":{"name":"Iris（群青）","head":"#1c2532"},"graphite":{"name":"Graphite（黒鉛）","head":"#242624"},"forest":{"name":"Forest（深緑）","head":"#1d2e27"},"amber":{"name":"Amber（琥珀）","head":"#302820"},"amethyst":{"name":"Amethyst（紫紺）","head":"#292536"}}[k].head:"#192940");}
-function setNotebookPalette(k){if(!Object.hasOwn({"iris":{"name":"Iris（群青）","head":"#1c2532"},"graphite":{"name":"Graphite（黒鉛）","head":"#242624"},"forest":{"name":"Forest（深緑）","head":"#1d2e27"},"amber":{"name":"Amber（琥珀）","head":"#302820"},"amethyst":{"name":"Amethyst（紫紺）","head":"#292536"}},k))return;try{localStorage.setItem("EnglishNotebook.darkPalette",k)}catch{}applyNotebookPalette()}
+function setNotebookPalette(k){if(!Object.hasOwn({"iris":{"name":"Iris（群青）","head":"#1c2532"},"graphite":{"name":"Graphite（黒鉛）","head":"#242624"},"forest":{"name":"Forest（深緑）","head":"#1d2e27"},"amber":{"name":"Amber（琥珀）","head":"#302820"},"amethyst":{"name":"Amethyst（紫紺）","head":"#292536"}},k))return;try{if(mayWrite())localStorage.setItem("EnglishNotebook.darkPalette",k)}catch{}applyNotebookPalette()}
 function paletteSettings(){const k=notebookPalette();return '<label>ダークモードの配色 <select id="notebookPaletteSelect" onchange="setNotebookPalette(this.value)">'+Object.entries({"iris":{"name":"Iris（群青）","head":"#1c2532"},"graphite":{"name":"Graphite（黒鉛）","head":"#242624"},"forest":{"name":"Forest（深緑）","head":"#1d2e27"},"amber":{"name":"Amber（琥珀）","head":"#302820"},"amethyst":{"name":"Amethyst（紫紺）","head":"#292536"}}).map(([v,p])=>'<option value="'+v+'"'+(v===k?' selected':'')+'>'+p.name+'</option>').join('')+'</select></label><p class="hint">ライトモードには影響しません。選択はこのブラウザに保存されます。</p>'}
 function notebookStreak(days,today){
  const dates=[...new Set(days)].filter(d=>Number.isInteger(d)&&d<=today).sort((a,b)=>a-b),set=new Set(dates);
@@ -1586,7 +1610,7 @@ function setNight(dark,persist=false){
  const label=dark?"ライトモードに切り替え":"ダークモードに切り替え";
  themeButton.title=label;themeButton.setAttribute("aria-label",label);themeButton.innerHTML=dark?'<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>':'<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 15.2A9.1 9.1 0 0 1 8.8 3.2a9.2 9.2 0 1 0 12 12Z"/></svg>';
  applyNotebookPalette();
- if(persist)try{localStorage.setItem(themeKey,dark?"dark":"light")}catch{}
+ if(persist&&mayWrite())try{localStorage.setItem(themeKey,dark?"dark":"light")}catch{}
 }
 let night=false;try{night=localStorage.getItem(themeKey)==="dark"}catch{}
 setNight(night);document.getElementById("paletteSettings").innerHTML=paletteSettings();
@@ -1621,7 +1645,7 @@ function readCustomBooks(){
   }catch{protectCorruptRecord(customKey,raw);return {}}
 }
 function saveCustomBooks(next,expectedRaw){
-  if(nnLocked||progressWriteLocked||!checkReviewJournal())return false;
+  if(!mayWrite()||nnLocked||progressWriteLocked||!checkReviewJournal())return false;
   if(expectedRaw!==customRevisionRaw) return false;
   const raw=JSON.stringify(next);
   const result=commitProtectedBatch(new Map([[customKey,raw]]),"custom-import",null,new Map([[customKey,expectedRaw],[prefix+"study",studyRevisionRaw]]));
@@ -1647,7 +1671,7 @@ $("import").onchange=async e=>{
   try{
     const files=Array.from(e.target.files);if(!files.length)return;
     const expectedRaw=customRevisionRaw;
-    if(nnLocked||progressWriteLocked||!checkReviewJournal())throw Error("記録が読み取り専用のため教材を追加できません。復旧用データを確認してください。");
+    if(!mayWrite()||nnLocked||progressWriteLocked||!checkReviewJournal())throw Error("記録が読み取り専用のため教材を追加できません。復旧用データを確認してください。");
     const idx=files.find(f=>f.name==="decks.tsv");
     const labels=idx?readLibrary(await idx.text()):[];
     const temp={...extras};let n=0;
@@ -1895,12 +1919,9 @@ const PG=(function growthEngine(){
 function setGrowthPeriod(period,control){window.growthPeriod=period==="month"?"month":"day";const root=control?.closest(".growthHistory"),plot=root?.querySelector(".growthPlot");if(!plot)return;const p=sumProgress(libraryProgress().map(v=>v.senses)),date=todayKey();plot.innerHTML=PG.chart(PG.trend(db,"all",p,date),date,window.growthPeriod)}
 const prefix=bookKey({file:"decks.tsv"})+":v2:";
  let sessionStudyRecovery=false;
-let studyRevisionRaw=null;try{studyRevisionRaw=localStorage.getItem(prefix+"study")}catch{}
-let roundRevisionRaw=null,roundSessionOnly=false;
-try{roundRevisionRaw=localStorage.getItem(prefix+"round")}catch{roundSessionOnly=true}
+let studyRevisionRaw=null,roundRevisionRaw=null,roundSessionOnly=false;
 function readData(k){if(k==="study"||k==="round"){try{const recovery=sessionStorage.getItem(prefix+k+":session-recovery");if(recovery!==null){const value=JSON.parse(recovery);if(k==="round"||validStudyShape(value)){if(k==="study")sessionStudyRecovery=true;else roundSessionOnly=true;return value}}}catch{}}let raw=null;try{raw=localStorage.getItem(prefix+k);if(raw!==null)return JSON.parse(raw)}catch{if(k==="round"){roundSessionOnly=true;protectCorruptRecord(prefix+k,raw)}}return null}
-let nnLocked=!!sessionStudyRecovery;
-if(sessionStudyRecovery){$("message").hidden=false;$("message").textContent="未保存の学習記録を一時領域から回復しました。読み取り専用で開き、設定から書き出してください。"}
+let nnLocked=false;
 function saveRoundRecovery(v){
  roundSessionOnly=true;
  $("message").hidden=false;
@@ -1909,7 +1930,7 @@ function saveRoundRecovery(v){
 }
 function storeData(k,v){
  if(k==="round"){
-  if(roundSessionOnly||nnLocked||progressWriteLocked||!checkReviewJournal())return saveRoundRecovery(v);
+  if(!mayWrite()||roundSessionOnly||nnLocked||progressWriteLocked||!checkReviewJournal())return saveRoundRecovery(v);
   try{
    if(localStorage.getItem(prefix+"round")!==roundRevisionRaw||localStorage.getItem(prefix+"study")!==studyRevisionRaw)return saveRoundRecovery(v);
    const raw=JSON.stringify(v);
@@ -1918,7 +1939,7 @@ function storeData(k,v){
    roundRevisionRaw=raw;return true;
   }catch{return saveRoundRecovery(v)}
  }
- if(nnLocked||progressWriteLocked||!checkReviewJournal()){if(k==="study")try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}return false}
+ if(!mayWrite()||nnLocked||progressWriteLocked||!checkReviewJournal()){if(k==="study")try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}return false}
  if(k==="study"){let current;try{current=localStorage.getItem(prefix+"study")}catch{current=Symbol("unavailable")}if(current!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブの変更を一時退避し、保存を停止しました。バックアップを書き出してください。";return false}}
  try{const raw=JSON.stringify(v);localStorage.setItem(prefix+k,raw);if(k==="study")studyRevisionRaw=raw;if(k==="study")try{sessionStorage.removeItem(prefix+k+":session-recovery")}catch{}return true}
  catch{
@@ -1927,7 +1948,12 @@ function storeData(k,v){
   $("message").textContent="設定または中断位置を保存できませんでした。空き容量を確認してください。";return false
  }
 }
-let db=readData("study")||{cards:{},daily:{},target:10,rate:.9},resume=readData("round"),format=readData("directionMode");
+let db={cards:{},daily:{},target:10,rate:.9},resume=null,format="recall";
+function initializeStudy(){
+ nnLocked=!mayWrite();progressWriteLocked=nnLocked;
+ try{studyRevisionRaw=localStorage.getItem(prefix+"study")}catch{}
+ try{roundRevisionRaw=localStorage.getItem(prefix+"round")}catch{roundSessionOnly=true}
+ db=readData("study")||{cards:{},daily:{},target:10,rate:.9};resume=readData("round");format=readData("directionMode");
 if(sessionStudyRecovery){nnLocked=true;progressWriteLocked=true;$("message").hidden=false;$("message").textContent="未保存の学習記録を一時領域から回復しました。読み取り専用で開き、設定から書き出してください。"}
 if(roundSessionOnly){$("message").hidden=false;$("message").textContent="中断位置の一時退避を使用しています。このタブでは共有の中断記録を上書きしません。設定から記録を書き出してください。"}
 checkReviewJournal();
@@ -1935,7 +1961,7 @@ try{
  const raw=localStorage.getItem(prefix+"study");
  if(raw!==null){const v=JSON.parse(raw);if(!v||!v.cards||typeof v.cards!=="object"||!v.daily)throw Error("invalid");}
  const backupKey=prefix+"before-adaptive-v1";
- if(!nnLocked&&!sessionStudyRecovery&&localStorage.getItem(backupKey)===null){
+ if(mayWrite()&&!nnLocked&&!sessionStudyRecovery&&localStorage.getItem(backupKey)===null){
   const snap={},base=prefix.split("decks.tsv")[0];
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith(base)||k==="EnglishNotebook.theme"))snap[k]=localStorage.getItem(k)}
   localStorage.setItem(backupKey,JSON.stringify(snap));
@@ -1943,9 +1969,10 @@ try{
  db.nnTiming=NN.timingData(db.nnTiming);delete db.nnDates;db.growth=PG.clean(db.growth);
 }catch{nnLocked=true;progressWriteLocked=true;try{const raw=localStorage.getItem(prefix+"study");if(raw!==null&&!validStudyShape(JSON.parse(raw)))protectCorruptRecord(prefix+"study",raw)}catch{protectCorruptRecord(prefix+"study",studyRevisionRaw)}if(!db?.cards||!db?.daily)db={cards:{},daily:{},target:10,rate:.9};$("message").hidden=false;$("message").textContent="旧データの確認または退避に失敗したため上書きを停止しました。設定でバックアップを確認してください。"}
 if(!Object.hasOwn(formats,format))format="recall";
-window.addEventListener("storage",event=>{if(event.key===prefix+"study"||event.key===null){let current;try{current=localStorage.getItem(prefix+"study")}catch{current=Symbol("unavailable")}if(current!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブは読み取り専用です。変更があれば一時退避しました。バックアップを書き出してください。"}}});
 if(!validSessionData(resume))resume=null;
 else resume.round=resume.round.map((q,i)=>i>=resume.i&&q.mode==="recall"&&q.focus!=null?{file:q.file,id:q.id,mode:q.mode}:q);
+}
+window.addEventListener("storage",event=>{if(event.key===prefix+"study"||event.key===null){if(!mayWrite())return;let current;try{current=localStorage.getItem(prefix+"study")}catch{current=Symbol("unavailable")}if(current!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブは読み取り専用です。変更があれば一時退避しました。バックアップを書き出してください。"}}});
 function recordObject(v){return v!==null&&typeof v==="object"&&!Array.isArray(v)}
 function recordCount(v){return Number.isSafeInteger(v)&&v>=0}
 function recordDay(v){return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+"T00:00:00Z"))&&new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v}
@@ -2206,11 +2233,11 @@ function exportStudy(){
  checkReviewJournal();
  const saved={};
  for(const b of books)saved[b.file]={marks:readProgress(b),history:readHistory(b)};
- if(corruptSavedRaw.size){
+ if(corruptSavedRaw.size||!mayWrite()){
   const raw=Object.fromEntries(corruptSavedRaw);const a=element('a');a.download='English-Notebook-復旧用-'+todayKey()+'.json';
   let rawStudy=null,rawRound=null,rawCustom=null;try{rawStudy=localStorage.getItem(prefix+'study')}catch{}try{rawRound=localStorage.getItem(prefix+'round')}catch{}try{rawCustom=localStorage.getItem(customKey)}catch{}
   a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'English-Notebook/raw-recovery/1',study:db,rawStudy,rawRound,rawCustom,saved,extras,round:resume,corruptRaw:raw})],{type:'application/json'}));
-  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);alert((Object.values(raw).some(v=>v===null)?'一部の元データは保存領域から読み取れませんでした。':'破損した元データを含む復旧用ファイルを書き出しました。')+'通常の復元には使えないため、元の記録を調べる際に使用してください。');return;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);alert((!mayWrite()?'読み取り専用タブの復旧用ファイルを書き出しました。':Object.values(raw).some(v=>v===null)?'一部の元データは保存領域から読み取れませんでした。':'破損した元データを含む復旧用ファイルを書き出しました。')+'通常の復元には使えないため、元の記録を調べる際に使用してください。');return;
  }
  const a=element("a");a.download="English-Notebook-"+todayKey()+".json";
  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"English-Notebook/2",study:db,saved,extras,round:resume,settings:{mode:format,theme:localStorage.getItem(themeKey)}})],{type:"application/json"}));
@@ -2218,6 +2245,7 @@ function exportStudy(){
 }
 async function restoreStudy(e){
  const file=e.target.files[0];e.target.value="";if(!file)return;
+ if(!mayWrite()){alert("保存権がないため復元できません。他のタブを閉じて再読み込みしてください。");return}
  try{
   const data=JSON.parse(await file.text()),s=data.study;
   if(data.format!=="English-Notebook/2"||!validStudyShape(s)||!recordObject(data.saved)||!recordObject(data.extras)||![5,10,20,30,50].includes(s.target)||![.7,.9,1.15].includes(s.rate)||!defaults.slice(0,13).every(b=>data.saved[b.file]))throw Error();
@@ -2322,7 +2350,7 @@ function saveProgress(){
  rememberNavigation(true);
 }
 function submitGrade(q,status){
- if(nnLocked||progressWriteLocked||!checkReviewJournal()||q!==quiz.round[quiz.i]||q.status)return false;
+ if(!mayWrite()||nnLocked||progressWriteLocked||!checkReviewJournal()||q!==quiz.round[quiz.i]||q.status)return false;
  const beforeDb=JSON.stringify(db),beforeQuestion=JSON.stringify(q);
  const m=memory(q,q.id),ok=status==="yes";
  const attemptId=String(quiz.stamp)+"|"+quiz.i+"|"+keyFor(q,q.id)+"|"+q.mode;
@@ -2536,7 +2564,7 @@ function pauseClock(){
 }
 function startClock(){
  const q=quiz?.round[quiz.i];
- if(nnLocked||progressWriteLocked||!q||q.revealed||q.status||q.ms!=null||document.hidden||$("exam").hidden||document.querySelector("dialog[open]"))return;
+ if(!mayWrite()||nnLocked||progressWriteLocked||!q||q.revealed||q.status||q.ms!=null||document.hidden||$("exam").hidden||document.querySelector("dialog[open]"))return;
  if(!timing)timing={q,start:performance.now()};
 }
 function stopClock(q){
@@ -2945,7 +2973,13 @@ async function start() {
     if(!$("message").textContent)$("message").textContent=error.message;
   }
 }
-start();
+async function bootEnglish(){
+ await writerLease.acquire();initializeStudy();syncNewsBadge();await start();
+ if(!mayWrite()){$("message").hidden=false;$("message").textContent=writerWarning()}
+}
+window.addEventListener("pagehide",()=>writerLease.close());
+window.addEventListener("pageshow",event=>{if(event.persisted)location.reload()});
+bootEnglish();
 </script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
