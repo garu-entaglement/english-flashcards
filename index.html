@@ -706,7 +706,7 @@ html.dark[data-notebook-palette]{scrollbar-color:var(--nb-line) var(--nb-bg)}
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
 <h3>Lumen（ルーメン）</h3><p>メジャー版の世代名：v1 Seed（シード）、v2 Lumen（ルーメン）。</p><h3>復習設定</h3><p>目標想起率は90%。重要語は最大1ポイント加算します。</p><p>解答速度は30件以上の同形式の正解中央値で評価。四択だけでは定着になりません。</p><button id="nnBackup">更新前の退避記録を書き出す</button><p>学習方法は右上の「使い方」で確認できます。</p><h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
-<button id="backup" class="primary">バックアップを保存</button><p><button id="persistStorage">このブラウザで保存を保護</button> <span id="storagePersistenceStatus" role="status">保存状態を確認中</span></p><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></section><footer id="footer" hidden><div>学習記録はこのブラウザに保存されます。</div>
+<button id="backup" class="primary">バックアップを保存</button><p id="backupRecency" role="status"></p><p><button id="persistStorage">このブラウザで保存を保護</button> <span id="storagePersistenceStatus" role="status">保存状態を確認中</span></p><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></section><footer id="footer" hidden><div>学習記録はこのブラウザに保存されます。</div>
 <button id="getHtml">内蔵19冊のHTMLを保存</button>
 </footer>
 </main>
@@ -2105,12 +2105,14 @@ function lookupAll(){
  }
  $("hitCount").textContent=n+" 件";
 }
+function refreshBackupRecency(){const el=$("backupRecency");if(!el)return;let raw;try{raw=localStorage.getItem(prefix+"last-export")}catch{}if(!raw){el.textContent="バックアップ未作成です。定期的に保存してください。";return}const stamp=Number(raw),date=new Date(stamp);if(!Number.isFinite(stamp)||!Number.isFinite(date.getTime())){el.textContent="最終書き出し日時を確認できません";return}const days=Math.floor((Date.now()-stamp)/86400000);el.textContent="最終書き出し："+date.toLocaleString("ja-JP")+(days>=7?"（7日以上経過。新しいバックアップを保存してください）":"")}
+function markBackupExported(){try{localStorage.setItem(prefix+"last-export",String(Date.now()))}catch{}refreshBackupRecency()}
 function exportStudy(){
  const saved={};
  for(const b of books)saved[b.file]={marks:readProgress(b),history:readHistory(b)};
  const a=element("a");a.download="English-Notebook-"+todayKey()+".json";
  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"English-Notebook/2",study:db,saved,extras,round:resume,settings:{mode:format,theme:localStorage.getItem(themeKey)}})],{type:"application/json"}));
- a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ a.click();markBackupExported();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 async function restoreStudy(e){
  const file=e.target.files[0];e.target.value="";if(!file)return;
@@ -2162,7 +2164,7 @@ function setup(){
  $("prefs").onclick=()=>{pauseClock();openPanel("settings")};
  $("lookup").onclick=()=>{pauseClock();lookupAll();showPopup("librarySearch");$("query").focus()};
  $("query").oninput=$("starred").onchange=lookupAll;
- $("backup").onclick=exportStudy;$("restore").onchange=restoreStudy;$("persistStorage").onclick=requestStoragePersistence;updateStoragePersistenceStatus();
+ $("backup").onclick=exportStudy;$("restore").onchange=restoreStudy;$("persistStorage").onclick=requestStoragePersistence;updateStoragePersistenceStatus();refreshBackupRecency();
 }
 
 function findCard(q){return books.find(b=>b.file===q.file)?.cards.find(c=>c.id===q.id)}
