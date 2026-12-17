@@ -25,6 +25,17 @@ for(const file of files){
  entriesByFile.set(file,words);
 }
 console.log('Dictionary TSV integrity: '+files.length+' files and '+entries+' entries passed.');
+const wordingChecks=[
+ ['essential-phrases-10.tsv','in favor of','大半の委員がその提案に賛成票を投じた。'],
+ ['essential-words-06.tsv','hence','標本数が少ないため、結果の解釈には慎重さが必要だ。'],
+ ['essential-words-06.tsv','meanwhile','スープを煮ている間に、サラダを用意しよう。'],
+ ['essential-words-06.tsv','indeed','課題は難しそうだった。実際、終えた生徒は少なかった。'],
+ ['essential-words-06.tsv','albeit','その事業は成功だったが、ささやかな成功にすぎなかった。']
+];
+for(const [file,word,translation] of wordingChecks){
+ const row=fs.readFileSync(path.join(root,file),'utf8').split(/\r?\n/).find(line=>line.startsWith(word+'\t'));
+ assert.equal(row?.split('\t')[4],translation,file+' '+word+' example translation is reviewed');
+}
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),match=html.match(/const meaningGroups=(\{[\s\S]*?\});/);
 assert.ok(match,'reviewed sense groups exist');
 const groups=JSON.parse(match[1]);
