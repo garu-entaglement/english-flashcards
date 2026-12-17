@@ -21,7 +21,7 @@ for(const file of files){
  }
 }
 console.log('Dictionary TSV integrity: '+files.length+' files and '+entries+' entries passed.');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),match=html.match(/const meaningGroups=(\\{[\\s\\S]*?\\});/);
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),match=html.match(/const meaningGroups=(\{[\s\S]*?\});/);
 assert.ok(match,'reviewed sense groups exist');
 const groups=JSON.parse(match[1]);
 for(const [key,g] of Object.entries(groups)){
@@ -37,6 +37,5 @@ for(const [key,g] of Object.entries(groups)){
 }
 const yieldTo=groups['essential-phrases-10.tsv|yield to'];
 assert.deepEqual(yieldTo.values,['圧力に屈する・譲歩する','通行を譲る']);
-assert.deepEqual(yieldTo.examples.map((e,i)=>e.slice(...yieldTo.ranges[i][0])),['yield to','yield to']);
+assert.deepEqual(yieldTo.examples.map(e=>e.slice(...yieldTo.ranges[yieldTo.examples.indexOf(e)][0])),['yield to','yield to']);
 console.log('English sense index integrity: '+Object.keys(groups).length+' reviewed sense groups passed.');
-
