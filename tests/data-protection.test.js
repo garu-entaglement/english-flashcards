@@ -14,7 +14,7 @@ function extractFunction(source,name){
  }
  throw Error(`unterminated ${name}`)
 }
-const recordSource=extractFunction(html,'record');
+const recordSource=extractFunction(html,'record'),storeDataSource=extractFunction(html,'storeData');
 function fixture(failAt){
  const store=new Map(),calls={writes:0};
  const localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem(k,v){calls.writes++;if(calls.writes===failAt)throw Error('quota');store.set(k,String(v))},removeItem:k=>store.delete(k)};
@@ -32,6 +32,17 @@ function fixture(failAt){
  vm.runInNewContext(recordSource,ctx);
  return {ctx,store,before,markKey,historyKey,prefix,calls,db:ctx.db};
 }
+
+function testAuxiliaryStorageFailures(){
+ const volatile=new Map(),ctx={nnLocked:false,progressWriteLocked:false,prefix:'app:',localStorage:{setItem(){throw Error('quota')}},sessionStorage:{setItem:(k,v)=>volatile.set(k,v),removeItem:k=>volatile.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){this.value=v}})};
+ vm.runInNewContext(storeDataSource,ctx);
+ assert.equal(ctx.storeData('round',{draft:'unsaved'}),true,'round is preserved in tab storage');
+ assert.equal(JSON.parse(volatile.get('app:round:session-recovery')).draft,'unsaved');
+ assert.equal(ctx.nnLocked,false,'round failure does not lock study records');
+ volatile.clear();assert.equal(ctx.storeData('directionMode','recall'),false);assert.equal(ctx.nnLocked,false,'auxiliary setting failure does not lock study records');
+ assert.equal(ctx.storeData('study',{cards:{}}),false);assert.equal(ctx.nnLocked,true,'study failure locks writes');
+}
+
 for(const failAt of [1,2,3]){
  const f=fixture(failAt),progress={old:'known'},history={days:{'2026-12-17':4},retries:{old:1}};
  const result=f.ctx.record({file:'words.tsv'},'new','again',progress,history);assert.equal(result,false,'failed save is reported to the caller');
@@ -42,4 +53,4 @@ for(const failAt of [1,2,3]){
  assert.deepEqual(JSON.parse(JSON.stringify(history)),{days:{'2026-12-17':4},retries:{old:1}},'caller history rolls back');
 }
 const blocked=fixture(0);blocked.ctx.progressWriteLocked=true;assert.equal(blocked.ctx.record({file:'words.tsv'},'new','known',{}, {days:{},retries:{}}),false);assert.equal(blocked.calls.writes,0,'progress lock blocks record entry');
-console.log('English multi-key save rollback: 3 injected failures passed; lock gate passed.');
+testAuxiliaryStorageFailures();\nconsole.log('English save protection: rollback, lock gate, and auxiliary failure recovery passed.');
