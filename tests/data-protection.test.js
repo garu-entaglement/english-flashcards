@@ -22,7 +22,7 @@ function fixture(failAt){
  store.set(prefix+'study',JSON.stringify(initial));store.set(markKey,JSON.stringify({old:'known'}));store.set(historyKey,JSON.stringify({days:{'2026-12-17':4},retries:{old:1}}));
  const before=[prefix+'study',markKey,historyKey].map(k=>store.get(k));
  const ctx={
-  localStorage,db,nnLocked:false,progressWriteLocked:false,prefix,
+  localStorage,db,nnLocked:false,progressWriteLocked:false,prefix,studyRevisionRaw:store.get(prefix+'study'),
   memory(_b,id){return db.cards[id]??(db.cards[id]={})},schedule(_b,id,value){db.cards[id]??={};db.cards[id].scheduled=value},keyFor:(_b,id)=>id,
   bookKey:()=>markKey,readProgress:()=>JSON.parse(store.get(markKey)||'{}'),readHistory:()=>JSON.parse(store.get(historyKey)||'{"days":{},"retries":{}}'),
   dayKey:()=> '2026-12-17',todayKey:()=> '2026-12-17',sessionProgress:new Map(),sessionHistory:new Map(),
@@ -34,7 +34,7 @@ function fixture(failAt){
 }
 
 function testAuxiliaryStorageFailures(){
- const volatile=new Map(),ctx={nnLocked:false,progressWriteLocked:false,prefix:'app:',localStorage:{setItem(){throw Error('quota')}},sessionStorage:{setItem:(k,v)=>volatile.set(k,v),removeItem:k=>volatile.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){this.value=v}})};
+ const volatile=new Map(),ctx={nnLocked:false,progressWriteLocked:false,prefix:'app:',studyRevisionRaw:null,localStorage:{getItem:()=>null,setItem(){throw Error('quota')}},sessionStorage:{setItem:(k,v)=>volatile.set(k,v),removeItem:k=>volatile.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){this.value=v}})};
  vm.runInNewContext(storeDataSource,ctx);
  assert.equal(ctx.storeData('round',{draft:'unsaved'}),true,'round is preserved in tab storage');
  assert.equal(JSON.parse(volatile.get('app:round:session-recovery')).draft,'unsaved');
@@ -55,4 +55,5 @@ for(const failAt of [1,2,3]){
 }
 const blocked=fixture(0);blocked.ctx.progressWriteLocked=true;assert.equal(blocked.ctx.record({file:'words.tsv'},'new','known',{}, {days:{},retries:{}}),false);assert.equal(blocked.calls.writes,0,'progress lock blocks record entry');
 testAuxiliaryStorageFailures();
+const conflict=fixture(0);conflict.store.set(conflict.prefix+'study','{"cards":{"newer":true},"daily":{}}');assert.equal(conflict.ctx.record({file:'words.tsv'},'new','known',{}, {days:{},retries:{}}),false,'stale tab cannot overwrite newer study data');assert.equal(conflict.ctx.nnLocked,true);assert.equal(conflict.calls.writes,0,'conflict is rejected before write');
 console.log('English save protection: rollback, lock gate, and auxiliary failure recovery passed.');
