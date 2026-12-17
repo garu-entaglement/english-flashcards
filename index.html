@@ -754,8 +754,44 @@ function checkReviewJournal(){
  const key=prefix+"review-journal";let raw;
  try{raw=localStorage.getItem(key);if(raw===null)return true}catch{raw=null}
  protectCorruptRecord(key,raw);
- $("message").textContent="前回の採点保存を確認できないため、記録を読み取り専用にしました。設定から復旧用データを書き出してください。";
+ $("message").textContent="前回の採点・移行・復元の保存を確認できないため、記録を読み取り専用にしました。設定から復旧用データを書き出してください。";
  return false;
+}
+// Journal all original raw values before the first mutation. A previous journal
+// is nested when a user explicitly restores, so a failed restore cannot erase it.
+function commitProtectedBatch(changes,kind,pendingJournal=null,expected=new Map()){
+ const key=prefix+"review-journal",written=[];let before=[],journal=null,created=false;
+ try{
+  if(localStorage.getItem(key)!==pendingJournal)throw Error("journal changed");
+  before=[...changes.keys()].map(k=>[k,localStorage.getItem(k)]);
+  if([...expected].some(([k,v])=>localStorage.getItem(k)!==v))throw Error("stale data");
+  const originals=new Map(before);
+  journal=JSON.stringify({version:1,kind,before,previous:pendingJournal});
+  if(localStorage.getItem(key)!==pendingJournal||before.some(([k,v])=>localStorage.getItem(k)!==v))throw Error("stale data");
+  localStorage.setItem(key,journal);created=true;
+  for(const [k,v] of changes){
+   if(localStorage.getItem(key)!==journal||localStorage.getItem(k)!==originals.get(k))throw Error("concurrent write");
+   localStorage.setItem(k,v);written.push([k,v]);
+  }
+  if(localStorage.getItem(key)!==journal||[...changes].some(([k,v])=>localStorage.getItem(k)!==v))throw Error("verification failed");
+  localStorage.removeItem(key);
+  return {ok:true,rollbackOk:true};
+ }catch{
+  let rollbackOk=true;
+  if(created){
+   const originals=new Map(before);
+   for(const [k,v] of written.reverse())try{
+    if(localStorage.getItem(key)!==journal||localStorage.getItem(k)!==v){rollbackOk=false;continue}
+    const old=originals.get(k);if(old===null)localStorage.removeItem(k);else localStorage.setItem(k,old);
+   }catch{rollbackOk=false}
+   if(rollbackOk)try{
+    if(localStorage.getItem(key)!==journal)throw Error("journal changed");
+    if(pendingJournal===null)localStorage.removeItem(key);else localStorage.setItem(key,pendingJournal);
+   }catch{rollbackOk=false}
+  }
+  if(!rollbackOk){nnLocked=true;progressWriteLocked=true;checkReviewJournal()}
+  return {ok:false,rollbackOk};
+ }
 }
 let compactHome = false;
 try {
@@ -2147,7 +2183,6 @@ function exportStudy(){
 }
 async function restoreStudy(e){
  const file=e.target.files[0];e.target.value="";if(!file)return;
- const old=new Map();
  try{
   const data=JSON.parse(await file.text()),s=data.study;
   if(data.format!=="English-Notebook/2"||!validStudyShape(s)||!recordObject(data.saved)||!recordObject(data.extras)||![5,10,20,30,50].includes(s.target)||![.7,.9,1.15].includes(s.rate)||!defaults.slice(0,13).every(b=>data.saved[b.file]))throw Error();
@@ -2164,17 +2199,18 @@ async function restoreStudy(e){
   }
   if(!confirm("現在の記録・設定を置き換え、有効な中断記録も引き継ぎます。復元しますか？"))return;
   const journalKey=prefix+"review-journal",pendingJournal=localStorage.getItem(journalKey);
-  if(pendingJournal!==null&&!confirm("未完了の採点記録があります。復旧用データを書き出し、保管済みの場合だけ復元を続けてください。"))return;
-  for(const [k,v] of changes){old.set(k,localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}
-  if(["dark","light"].includes(data.settings?.theme)){old.set(themeKey,localStorage.getItem(themeKey));localStorage.setItem(themeKey,data.settings.theme)}
-  if(pendingJournal!==null){old.set(journalKey,pendingJournal);localStorage.removeItem(journalKey)}
+  if(pendingJournal!==null&&!confirm("未完了の保存記録があります。復旧用データを書き出し、保管済みの場合だけ復元を続けてください。"))return;
+  const rawChanges=new Map([...changes].map(([k,v])=>[k,JSON.stringify(v)]));
+  if(["dark","light"].includes(data.settings?.theme))rawChanges.set(themeKey,data.settings.theme);
+  const result=commitProtectedBatch(rawChanges,"restore",pendingJournal,new Map([[prefix+"study",studyRevisionRaw]]));
+  if(!result.ok){
+   alert(result.rollbackOk?"復元データを保存できませんでした。今回の更新は取り消しました。別のタブの更新や空き容量を確認してください。":"復元途中の保存状態を完全に戻せませんでした。記録を読み取り専用にしました。復旧用データを書き出してください。");return;
+  }
+  nnLocked=true;progressWriteLocked=true;studyRevisionRaw=rawChanges.get(prefix+"study");
   try{sessionStorage.removeItem(prefix+"study:session-recovery");sessionStorage.removeItem(prefix+"round:session-recovery")}catch{}
-  history.replaceState(null,"");location.reload();
+  try{history.replaceState(null,"");location.reload()}catch{alert("復元は保存されました。画面を再読み込みしてください。")}
  }catch{
-  let rollbackOk=true;
-  for(const [k,v] of old){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{rollbackOk=false}}
-  if(!rollbackOk){progressWriteLocked=true;nnLocked=true;$("message").textContent="復元途中の保存状態を完全に戻せませんでした。以後の採点・記録保存を停止しました。バックアップから確認してください。"}
-  alert(rollbackOk?"復元できませんでした。前の保存状態へ戻しました。ファイル形式・教材の重複・空き容量を確認してください。":"復元に失敗し、一部保存状態を戻せませんでした。バックアップを確認してください。");
+  alert("復元ファイルを読み込めませんでした。ファイル形式・教材の内容を確認してください。");
  }
 }
 function setup(){
@@ -2778,7 +2814,13 @@ document.addEventListener("keydown",e=>{
 });
 
 async function start() {
-  const lexMarkBefore=new Map();let dbBeforeLexMigration=null,lexMigrationCommitted=false;
+  const lexMarkBefore=new Map(),lexMarkChanges=new Map();let dbBeforeLexMigration=null,lexMigrationCommitted=false;
+  const migrationMarks=file=>{
+   const key=bookKey({file});
+   if(lexMarkChanges.has(key))return lexMarkChanges.get(key);
+   if(!lexMarkBefore.has(key))lexMarkBefore.set(key,localStorage.getItem(key));
+   return readProgress({file});
+  };
   try {
     await initBooks();
     // 移行中に部分的な書き込みを始める前に、すべての教材を確認する。
@@ -2805,7 +2847,7 @@ async function start() {
       if(!meaningGroups[from]){if(m.star)dest.star=true;if(m.note)dest.note??=m.note}
      }
     }
-    for(const b of books)for(const c of b.cards){
+    if(!nnLocked&&Number(db.lexVersion||0)<28)for(const b of books)for(const c of b.cards){
       const m=memory(b,c.id),key=keyFor(b,c.id),map=renamedSenses[key]||{};
       if(!db.cards[key]||!meaningGroups[key]||![meaningGroups[key].source,meaningGroups[key].prior].includes(c.meaning))continue;
       const remap=v=>Object.hasOwn(map,v)?map[v]:v;
@@ -2822,23 +2864,24 @@ async function start() {
     if(!nnLocked&&Number(db.lexVersion||0)<28){
       for(const [from,value,to,next] of [["essential-phrases-01.tsv|unless", "〜でない限り／〜しなければ", "essential-words-06.tsv|unless", "〜でない限り／〜しなければ"], ["essential-phrases-01.tsv|tend to do", "人の世話をする・物事に対処する（tend to＋名詞）", "essential-phrases-06.tsv|tend to a", "Aの世話をする・対処する"], ["essential-phrases-02.tsv|result in / result from", "result in ＝ 結果をもたらす", "essential-phrases-06.tsv|result in", "〜という結果をもたらす"], ["essential-phrases-02.tsv|result in / result from", "result from ＝ 〜に起因する", "essential-phrases-06.tsv|result from", "〜に起因する"], ["essential-phrases-02.tsv|due to", "〜する予定だ（be due to＋動詞原形）", "essential-phrases-06.tsv|be due to do", "〜する予定だ"], ["essential-phrases-03.tsv|refer to", "〜を…と呼ぶ", "essential-phrases-06.tsv|refer to a as b", "AをBと呼ぶ"], ["essential-phrases-03.tsv|refer to", "人を専門家などに回す（refer A to B）", "essential-phrases-06.tsv|refer a to b", "人を専門家などに回す"], ["essential-phrases-03.tsv|the former / the latter", "the former ＝ 前者", "essential-phrases-06.tsv|the former", "前者"], ["essential-phrases-03.tsv|the former / the latter", "the latter ＝ 後者", "essential-phrases-06.tsv|the latter", "後者"], ["essential-phrases-03.tsv|despite / although", "〜にもかかわらず（despite＋名詞句、although＋節）", "essential-words-06.tsv|despite", "〜にもかかわらず"], ["essential-phrases-03.tsv|far from doing", "決して〜でない（far from＋形容詞）", "essential-phrases-06.tsv|far from + adjective", "決して〜ではない"], ["essential-phrases-03.tsv|otherwise", "そうでなければ", "essential-words-06.tsv|otherwise", "そうでなければ"], ["essential-phrases-03.tsv|otherwise", "それ以外の点では", "essential-words-06.tsv|otherwise", "それ以外の点では"], ["essential-phrases-03.tsv|otherwise", "別のやり方で・それとは違うことを", "essential-words-06.tsv|otherwise", "別のやり方で・それとは違うことを"], ["essential-phrases-04.tsv|retain / replace", "retain ＝ 保持する・残す", "essential-words-02.tsv|retain", "〜を保持する／維持する"], ["essential-phrases-04.tsv|retain / replace", "replace ＝ 取り替える・置き換える", "essential-words-02.tsv|replace", "取り替える"], ["essential-phrases-04.tsv|retain / replace", "元の位置に戻す（replace）", "essential-words-02.tsv|replace", "元の位置に戻す"], ["essential-phrases-04.tsv|reduce / eliminate", "reduce ＝ 減らす", "essential-words-06.tsv|reduce", "減らす"], ["essential-phrases-04.tsv|reduce / eliminate", "eliminate ＝ 取り除く・なくす", "essential-words-06.tsv|eliminate", "取り除く・なくす"], ["essential-phrases-04.tsv|reduce / eliminate", "還元する（reduce・化学）", "essential-words-06.tsv|reduce", "還元する"], ["essential-phrases-05.tsv|be up to a", "〜まで・最大〜（数量の前）", "essential-phrases-06.tsv|up to + number", "最大〜・〜まで"], ["essential-phrases-05.tsv|get over", "驚きなどを消化できない（cannot", "essential-phrases-06.tsv|cannot get over", "〜に驚いて信じられない"], ["essential-phrases-05.tsv|give way to", "支えきれずに崩れる（give wayのみ）", "essential-phrases-06.tsv|give way", "支えきれずに崩れる"], ["essential-words-01.tsv|premise", "〜を前提とする（be", "essential-phrases-06.tsv|be premised on", "〜を前提とする"], ["essential-words-01.tsv|assert", "自分の意見をはっきり言う", "essential-phrases-06.tsv|assert oneself", "自分の意見をはっきり言う"], ["essential-words-01.tsv|qualify", "〜に該当する・〜と認められる", "essential-phrases-06.tsv|qualify as", "〜に該当する・〜と認められる"], ["essential-words-02.tsv|shift", "責任を転嫁する", "essential-phrases-06.tsv|shift the blame onto", "責任を転嫁する"], ["essential-words-02.tsv|remove", "〜とかけ離れている（be removed from）", "essential-phrases-06.tsv|be far removed from", "〜とかけ離れている"], ["essential-words-02.tsv|meet", "直面する・遭う", "essential-phrases-06.tsv|meet with", "直面する・遭う"], ["essential-words-02.tsv|meet", "費用を負担する", "essential-phrases-06.tsv|meet the cost of", "〜の費用を負担する"], ["essential-words-02.tsv|distinguish", "抜きん出る", "essential-phrases-06.tsv|distinguish oneself", "抜きん出る"], ["essential-words-02.tsv|bear", "印や特徴を帯びる・類似点がある", "essential-phrases-07.tsv|bear a resemblance", "類似している"], ["essential-words-02.tsv|bear", "心に留める", "essential-phrases-07.tsv|bear in mind", "心に留める"], ["essential-words-02.tsv|bear", "関係する・影響する", "essential-phrases-07.tsv|bear on", "関係する・影響する"], ["essential-words-02.tsv|bear", "実を結ぶ・成果を生む", "essential-phrases-07.tsv|bear fruit", "実を結ぶ・成果を生む"], ["essential-words-02.tsv|bear", "費用などを負担する", "essential-phrases-07.tsv|bear the cost of", "費用を負担する"], ["essential-words-02.tsv|bear", "少し待つ・辛抱して付き合う（bear", "essential-phrases-07.tsv|bear with", "辛抱して付き合う・少し待つ"], ["essential-words-02.tsv|bear", "責任を負う", "essential-phrases-07.tsv|bear responsibility for", "責任を負う"], ["essential-words-02.tsv|treat", "おごる", "essential-phrases-07.tsv|treat a to b", "AにBをおごる"], ["essential-words-02.tsv|subject", "〜を…にさらす", "essential-phrases-07.tsv|subject a to b", "AをBにさらす"], ["essential-words-02.tsv|subject", "影響を受けやすい・変更されうる", "essential-phrases-07.tsv|be subject to", "影響を受けやすい・変更されうる"], ["essential-words-02.tsv|subject", "〜の対象となる・〜に従う", "essential-phrases-07.tsv|be subject to", "〜の対象となる・〜に従う"], ["essential-words-02.tsv|subject", "〜を条件とする", "essential-phrases-07.tsv|subject to", "〜を条件とする"], ["essential-words-02.tsv|issue", "異議を唱える", "essential-phrases-07.tsv|take issue with", "異議を唱える"], ["essential-words-02.tsv|issue", "争点となっている", "essential-phrases-07.tsv|at issue", "争点となっている"], ["essential-words-02.tsv|reserve", "判断を保留する", "essential-phrases-07.tsv|reserve judgment", "判断を保留する"], ["essential-words-02.tsv|present", "姿を現す・生じる", "essential-phrases-07.tsv|present itself", "姿を現す・生じる"], ["essential-words-02.tsv|run", "立候補する", "essential-phrases-07.tsv|run for office", "立候補する"], ["essential-words-02.tsv|run", "危険を冒す", "essential-phrases-07.tsv|run the risk of", "危険を冒す"], ["essential-words-02.tsv|run", "尽きる・使い果たす", "essential-phrases-07.tsv|run out of", "尽きる・使い果たす"], ["essential-words-02.tsv|run", "長い目で見て", "essential-phrases-07.tsv|in the long run", "長い目で見て"], ["essential-words-02.tsv|run", "困難などに直面する（run into）", "essential-phrases-07.tsv|run into", "困難などに直面する"], ["essential-words-02.tsv|run", "残り少なくなる", "essential-phrases-08.tsv|run low", "残り少なくなる"], ["essential-words-02.tsv|run", "〜に反する（run", "essential-phrases-08.tsv|run counter to", "〜に反する"], ["essential-words-02.tsv|run", "出くわす・思いがけず会う（run", "essential-phrases-07.tsv|run into", "偶然出会う・出くわす"], ["essential-words-02.tsv|run", "ざっと目を通す・通して練習する（run", "essential-phrases-08.tsv|run through", "ざっと確認する・通して練習する"], ["essential-words-02.tsv|account", "割合を占める", "essential-phrases-08.tsv|account for", "割合を占める"], ["essential-words-02.tsv|account", "説明する・原因となる（account for）", "essential-phrases-08.tsv|account for", "説明する・原因となる"], ["essential-words-02.tsv|account", "考慮に入れる", "essential-phrases-08.tsv|take a into account", "Aを考慮に入れる"], ["essential-words-02.tsv|account", "〜のために・〜が原因で", "essential-phrases-08.tsv|on account of", "〜のために・〜が原因で"], ["essential-words-02.tsv|account", "決して〜ない", "essential-phrases-08.tsv|on no account", "決して〜ない"], ["essential-words-02.tsv|account", "説明責任を問う", "essential-phrases-08.tsv|hold a to account", "Aの説明責任を問う"], ["essential-words-02.tsv|account", "所在・安否が確認されている（be", "essential-phrases-08.tsv|be accounted for", "所在・安否が確認されている"], ["essential-words-02.tsv|mean", "〜することになっている・想定される", "essential-phrases-08.tsv|be meant to do", "〜することになっている・想定される"], ["essential-words-02.tsv|mean", "手段・方法（名詞 means）", "essential-words-06.tsv|means", "手段・方法"], ["essential-words-02.tsv|mean", "〜向けである（be", "essential-phrases-08.tsv|be meant for", "〜向けである"], ["essential-words-02.tsv|mean", "大した・並外れた（no", "essential-phrases-08.tsv|no mean", "大した・並外れた"], ["essential-words-02.tsv|mean", "資力・収入（means）", "essential-words-06.tsv|means", "資力・収入"], ["essential-words-02.tsv|mean", "本気で言う（mean", "essential-phrases-08.tsv|mean it", "本気で言う"], ["essential-words-02.tsv|draw", "結論を導く", "essential-phrases-08.tsv|draw a conclusion", "結論を導く"], ["essential-words-02.tsv|draw", "注意を引く", "essential-phrases-08.tsv|draw attention to", "注意を引く"], ["essential-words-02.tsv|draw", "近づく", "essential-phrases-08.tsv|draw near", "近づく"], ["essential-words-02.tsv|draw", "比較する", "essential-phrases-08.tsv|draw a comparison", "比較する"], ["essential-words-02.tsv|draw", "経験などを生かす", "essential-phrases-04.tsv|draw on", "知識・経験などを活用する"], ["essential-words-02.tsv|draw", "境界を設ける", "essential-phrases-08.tsv|draw a line between", "境界を設ける"], ["essential-words-02.tsv|draw", "くじを引く・抽選する", "essential-phrases-08.tsv|draw lots", "くじを引く・抽選する"], ["essential-words-02.tsv|reflect", "よく考える", "essential-phrases-08.tsv|reflect on", "よく考える"], ["essential-words-02.tsv|reflect", "評価・印象につながる", "essential-phrases-09.tsv|reflect well on", "〜の評価を高める"], ["essential-words-03.tsv|relate", "共感する・自分に引きつけて理解する", "essential-phrases-09.tsv|relate to", "共感する・自分に引きつけて理解する"], ["essential-words-03.tsv|determine", "固く決意している", "essential-phrases-09.tsv|be determined to do", "固く決意している"], ["essential-words-03.tsv|arise", "〜に起因する", "essential-phrases-09.tsv|arise from", "〜に起因する"], ["essential-words-03.tsv|impose", "人の好意につけこむ", "essential-phrases-09.tsv|impose on", "人の好意につけこむ"], ["essential-words-04.tsv|representative", "〜の特徴をよく表す（representative of）", "essential-phrases-09.tsv|representative of", "〜の特徴をよく表す"], ["essential-words-04.tsv|measure", "対策", "essential-phrases-09.tsv|take measures", "対策を講じる"], ["essential-words-04.tsv|measure", "程度・一定量", "essential-phrases-09.tsv|a measure of", "ある程度の・いくらかの"], ["essential-words-04.tsv|measure", "基準に達する（measure up to）", "essential-phrases-09.tsv|measure up to", "基準に達する"], ["essential-words-05.tsv|notice", "注目・注意", "essential-phrases-09.tsv|take notice of", "〜に注意を払う"], ["essential-words-05.tsv|suppose", "〜することになっている", "essential-phrases-09.tsv|be supposed to do", "〜することになっている"], ["essential-words-05.tsv|suppose", "〜と考えられている", "essential-phrases-09.tsv|be supposed to do", "〜と考えられている"], ["essential-words-05.tsv|suspect", "人に〜の嫌疑をかける（suspect", "essential-phrases-09.tsv|suspect a of b", "AにBの嫌疑をかける"], ["essential-words-05.tsv|regard", "〜に関して", "essential-phrases-09.tsv|with regard to", "〜に関して"], ["essential-words-05.tsv|regard", "尊敬・高い評価", "essential-phrases-09.tsv|hold a in high regard", "Aを高く評価する"], ["essential-words-05.tsv|regard", "よろしくという挨拶（複数形）", "essential-phrases-09.tsv|give a my regards", "Aによろしく伝える"], ["essential-words-05.tsv|relief", "違いなどを際立たせる", "essential-phrases-09.tsv|bring a into sharp relief", "Aを際立たせる"], ["essential-words-05.tsv|regret", "残念ながら〜と伝える（regret to do）", "essential-phrases-09.tsv|regret to do", "残念ながら〜と伝える"], ["essential-words-05.tsv|doubt", "疑いの余地なく", "essential-phrases-09.tsv|beyond doubt", "疑いの余地がない"], ["essential-words-05.tsv|doubt", "おそらく・きっと（no", "essential-phrases-09.tsv|no doubt", "おそらく・きっと"], ["essential-words-05.tsv|intend", "人や目的のために用意する", "essential-phrases-09.tsv|be intended for", "〜向けに作られている"], ["essential-words-05.tsv|admit", "余地がある", "essential-phrases-10.tsv|admit of", "余地がある"], ["exam26-k.tsv|distinguish", "抜きん出る", "essential-phrases-06.tsv|distinguish oneself", "抜きん出る"], ["exam26-t.tsv|fuss", "過度に世話を焼く", "essential-phrases-10.tsv|make a fuss of", "過度に世話を焼く"], ["exam26-t.tsv|grip", "強い支配力", "essential-phrases-10.tsv|in the grip of", "〜に支配されて"], ["exam26-t.tsv|grip", "理解・把握", "essential-phrases-10.tsv|get a grip on", "〜を把握する"], ["exam26-t.tsv|akin to", "〜に似ている", "essential-phrases-10.tsv|akin to", "〜に似ている"], ["exam26-t.tsv|buckle", "ベルトを締める", "essential-phrases-10.tsv|buckle up", "ベルトを締める"], ["exam26-t.tsv|wipe", "全滅させる・一掃する", "essential-phrases-10.tsv|wipe out", "全滅させる・一掃する"], ["exam26-t.tsv|stack", "不利に偏っている", "essential-phrases-10.tsv|be stacked against", "不利に偏っている"], ["exam26-t.tsv|stack", "大量・たくさん（口語）", "essential-phrases-10.tsv|stacks of", "大量・たくさん（口語）"], ["exam26-t.tsv|smooth out", "〜のしわを伸ばす", "essential-phrases-10.tsv|smooth out", "〜のしわを伸ばす"], ["exam26-t.tsv|smooth out", "問題を解消する", "essential-phrases-10.tsv|smooth out", "問題を解消する"], ["exam26-t.tsv|smooth out", "変動をならす", "essential-phrases-10.tsv|smooth out", "変動をならす"], ["exam26-t.tsv|water down", "〜を薄める", "essential-phrases-10.tsv|water down", "〜を薄める"], ["exam26-t.tsv|water down", "内容や効力を弱める", "essential-phrases-10.tsv|water down", "内容や効力を弱める"], ["exam26-w.tsv|owing to", "〜が原因で", "essential-phrases-10.tsv|owing to", "〜が原因で"], ["exam26-w.tsv|burden", "立証する責任", "essential-phrases-10.tsv|burden of proof", "立証する責任"], ["essential-words-03.tsv|attribute", "原因を〜に帰する", "essential-phrases-02.tsv|attribute a to b", "Aの原因をBに帰する／AはBが原因だと考える"], ["essential-words-03.tsv|attribute", "作品などを人のものとする", "essential-phrases-02.tsv|attribute a to b", "作品AをBの作と考える"], ["essential-words-05.tsv|regard", "〜を…と見なす", "essential-phrases-10.tsv|regard a as b", "AをBと見なす"], ["essential-words-02.tsv|treat", "扱う・見なす", "essential-phrases-10.tsv|treat a as b", "AをBとして扱う"], ["essential-words-02.tsv|resolve", "成分に分解する", "essential-phrases-10.tsv|resolve a into b", "AをBに分解する"], ["essential-words-03.tsv|relate", "関連づける・関係する", "essential-phrases-10.tsv|relate a to b", "AをBに関連づける"], ["exam26-k.tsv|construe", "〜と解釈する", "essential-phrases-10.tsv|construe a as b", "AをBと解釈する"], ["essential-words-04.tsv|yield", "圧力に屈する・譲歩する", "essential-phrases-10.tsv|yield to", "圧力に屈する・譲歩する"], ["essential-words-04.tsv|yield", "通行を譲る", "essential-phrases-10.tsv|yield to", "通行を譲る"], ["exam26-w.tsv|yield", "圧力に屈する・譲歩する", "essential-phrases-10.tsv|yield to", "圧力に屈する・譲歩する"], ["exam26-w.tsv|yield", "通行を譲る", "essential-phrases-10.tsv|yield to", "通行を譲る"]]){
         const [ff,id]=from.split('|'),[df,word]=to.split('|');
-        const before=readProgress({file:ff})[id];
-        const dst={file:df},marks=readProgress(dst);
-        if(nnLocked||progressWriteLocked)break;
+        const before=migrationMarks(ff)[id];
+        const dst={file:df},marks=migrationMarks(df);
+        if(nnLocked||progressWriteLocked)throw Error('migration data unavailable');
         if(!marks[word]&&(db.cards[to]?.missing?.length||db.cards[to]?.recognition?.[next]?.ok===false||(!meaningGroups[from]&&before))){
           marks[word]=db.cards[to]?.missing?.length||db.cards[to]?.recognition?.[next]?.ok===false?'again':before;
-          const markKey=bookKey(dst);if(!lexMarkBefore.has(markKey))lexMarkBefore.set(markKey,localStorage.getItem(markKey));
-          localStorage.setItem(markKey,JSON.stringify(marks));
+          lexMarkChanges.set(bookKey(dst),marks);
         }
       }
     }
     if(!nnLocked&&Number(db.lexVersion||0)<28){
      db.lexVersion=28;
-     if(!storeData("study",db)){
-      db=dbBeforeLexMigration;nnLocked=true;progressWriteLocked=true;
-      for(const [k,v] of lexMarkBefore){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}}
-      $("message").textContent="語彙データの更新を保存できませんでした。記録を読み取り専用で開きました。設定からバックアップを書き出してください。";lexMigrationCommitted=true
-     }
+     const studyKey=prefix+"study",raw=JSON.stringify(db);
+     lexMarkBefore.set(studyKey,studyRevisionRaw);
+     const changes=new Map([...lexMarkChanges].map(([k,v])=>[k,JSON.stringify(v)]));
+     changes.set(studyKey,raw);
+     const result=commitProtectedBatch(changes,"migration",null,lexMarkBefore);
+     if(!result.ok)throw Error("migration save failed");
+     studyRevisionRaw=raw;
     }
     lexMigrationCommitted=true;
     setup();
@@ -2852,7 +2895,6 @@ async function start() {
   } catch (error) {
     if(!lexMigrationCommitted&&dbBeforeLexMigration){
       db=dbBeforeLexMigration;
-      for(const [k,v] of lexMarkBefore){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{nnLocked=true}}
       nnLocked=true;progressWriteLocked=true;
       $("message").textContent="語彙データの更新または保存に失敗しました。記録を読み取り専用で開きました。設定からバックアップを書き出してください。";
       try{
