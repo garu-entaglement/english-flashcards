@@ -1331,7 +1331,7 @@ function move(offset) {
   focusStudy();
 }
 
-let progressWriteLocked=!!sessionStudyRecovery;
+let sessionStudyRecovery=false,progressWriteLocked=false;
 function grade(mark) {
   if(progressWriteLocked){$("message").textContent="保存領域を復旧できないため、採点を停止しました。設定からバックアップを確認してください。";return}
   if ($("answer").hidden || $("card").hidden) return;
@@ -1805,7 +1805,6 @@ const PG=(function growthEngine(){
 })();
 function setGrowthPeriod(period,control){window.growthPeriod=period==="month"?"month":"day";const root=control?.closest(".growthHistory"),plot=root?.querySelector(".growthPlot");if(!plot)return;const p=sumProgress(libraryProgress().map(v=>v.senses)),date=todayKey();plot.innerHTML=PG.chart(PG.trend(db,"all",p,date),date,window.growthPeriod)}
 const prefix=bookKey({file:"decks.tsv"})+":v2:";
-let sessionStudyRecovery=false;
 function readData(k){
  if(k==="study"||k==="round"){
   try{const recovery=sessionStorage.getItem(prefix+k+":session-recovery");if(recovery!==null){const value=JSON.parse(recovery);if(k==="round"||validStudyShape(value)){if(k==="study")sessionStudyRecovery=true;return value}}}catch{}
@@ -1828,6 +1827,7 @@ function storeData(k,v){
  }
 }
 let db=readData("study")||{cards:{},daily:{},target:10,rate:.9},resume=readData("round"),format=readData("directionMode");
+if(sessionStudyRecovery)progressWriteLocked=true;
 try{
  const raw=localStorage.getItem(prefix+"study");
  if(raw!==null){const v=JSON.parse(raw);if(!v||!v.cards||typeof v.cards!=="object"||!v.daily)throw Error("invalid");}
