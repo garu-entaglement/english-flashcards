@@ -1340,7 +1340,7 @@ function grade(mark) {
 }
 function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistory=readHistory(activeBook),attempt=null){
   const info=memory(activeBook,id);
-  if(nnLocked)return;
+  if(nnLocked||progressWriteLocked)return;
   if(!attempt){delete info.lastReview;schedule(activeBook,id,mark);const m=memory(activeBook,id);m.pgManual=mark;db.cards[keyFor(activeBook,id)]=m;storeData("study",db)}
   if(attempt && (attempt.mode==="written"||attempt.mode==="recall")){
     const results=senses(attempt,findCard(attempt)).map(s=>info.results?.[s.value]);
