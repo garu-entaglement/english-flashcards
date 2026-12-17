@@ -6,14 +6,14 @@ const source=part('function protectCorruptRecord(', '\nlet compactHome')+
  part('function readCustomBooks()', '\nasync function initBooks()')+
  part('$("import").onchange=', '\n$("getHtml").onclick=')+
  part('function readData(k)', '\nlet nnLocked=')+
- part('function saveRoundRecovery(v)', '\nlet db=readData');
+ part('function saveRoundRecovery(v)', '\nlet db={cards:');
 const roundKey='app:round',studyKey='app:study',customKey='custom',journalKey='app:review-journal';
 const original={ 'old.tsv':{file:'old.tsv',name:'old',raw:'row'} },oldRaw=JSON.stringify(original),oldRound=JSON.stringify({draft:'old'}),oldStudy='{"cards":{},"daily":{}}';
 function fixture({fail=0,sessionFail=false}={}){
  const store=new Map([[customKey,oldRaw],[roundKey,oldRound],[studyKey,oldStudy]]),session=new Map(),nodes=new Map();
  let writes=0,mounts=0;
  const $=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};
- const ctx={prefix:'app:',customKey,customRevisionRaw:oldRaw,roundRevisionRaw:oldRound,studyRevisionRaw:oldStudy,roundSessionOnly:false,sessionStudyRecovery:false,extras:structuredClone(original),books:[{file:'old.tsv'}],nnLocked:false,progressWriteLocked:false,corruptSavedRaw:new Map(),
+ const ctx={mayWrite:()=>true,prefix:'app:',customKey,customRevisionRaw:oldRaw,roundRevisionRaw:oldRound,studyRevisionRaw:oldStudy,roundSessionOnly:false,sessionStudyRecovery:false,extras:structuredClone(original),books:[{file:'old.tsv'}],nnLocked:false,progressWriteLocked:false,corruptSavedRaw:new Map(),
   localStorage:{getItem:k=>store.get(k)??null,setItem(k,v){if(++writes===fail)throw Error('quota');store.set(k,String(v))},removeItem:k=>store.delete(k)},
   sessionStorage:{getItem:k=>session.get(k)??null,setItem(k,v){if(sessionFail)throw Error('quota');session.set(k,String(v))},removeItem:k=>session.delete(k)},$,readCards:raw=>raw?[1]:[],readLibrary:()=>[],recordObject:v=>!!v&&typeof v==='object'&&!Array.isArray(v),validStudyShape:()=>true,
   mountBooks(){mounts++},updateNavProgress(){},showHome(){}};
@@ -27,6 +27,7 @@ function fixture({fail=0,sessionFail=false}={}){
  for(const fail of [1,2]){const f=fixture({fail});await f.importFile();assert.equal(f.store.get(customKey),oldRaw);assert.equal(f.mounts,0);assert.equal(f.store.has(journalKey),false);assert.match(f.$('importMsg').textContent,/追加できません/)}
  const stale=fixture();await stale.importFile('new.tsv',async()=>{stale.store.set(customKey,JSON.stringify({...original,'remote.tsv':{file:'remote.tsv',raw:'remote'}}));return 'new row'});assert.ok(JSON.parse(stale.store.get(customKey))['remote.tsv']);assert.equal(stale.writes,0);assert.equal(stale.mounts,0);
  const sameTab=fixture();await sameTab.importFile('slow.tsv',async()=>{await sameTab.importFile('fast.tsv');return 'slow row'});assert.ok(JSON.parse(sameTab.store.get(customKey))['fast.tsv']);assert.equal(JSON.parse(sameTab.store.get(customKey))['slow.tsv'],undefined);assert.equal(sameTab.mounts,1);
+ const deny=fixture();deny.ctx.mayWrite=()=>false;await deny.importFile();assert.equal(deny.writes,0);assert.equal(deny.ctx.storeData('study',{draft:'denied'}),false);assert.equal(deny.ctx.storeData('round',{draft:'denied'}),true);assert.equal(deny.writes,0);assert.equal(deny.ctx.commitProtectedBatch(new Map([[customKey,'new']]),'restore').ok,false);
  const locked=fixture();locked.ctx.nnLocked=true;await locked.importFile();assert.equal(locked.writes,0);
  const corrupt=fixture();corrupt.store.set(customKey,'{broken');corrupt.ctx.readCustomBooks();assert.equal(corrupt.ctx.nnLocked,true);assert.equal(corrupt.ctx.corruptSavedRaw.get(customKey),'{broken');await corrupt.importFile();assert.equal(corrupt.writes,0);
  const goodRound=fixture();assert.equal(goodRound.ctx.storeData('round',{draft:'one'}),true);assert.equal(goodRound.ctx.storeData('round',{draft:'two'}),true);assert.equal(JSON.parse(goodRound.store.get(roundKey)).draft,'two');
