@@ -119,4 +119,4 @@ comprise、orientation、revelation の用法説明を補足。外部教材と�
 - Detect stale study snapshots before automatic review writes and preserve in-session study, progress, history, and alternative-answer edits for recovery.
 - Track backup export recency and expose the persistent-storage request result in the study UI.
 - Add regression coverage for stale-tab recovery and dictionary structure; clarify the two senses of `yield to` with distinct examples and TSV guidance.
-- Validation: all direct Node test scripts pass in both candidate worktrees; English dictionary integrity covers 19 TSV files, 388 entries, and 367 reviewed sense groups.
+- Validation: all direct Node test scripts pass in both candidate worktrees; English dictionary integrity covers 19 TSV files, 388 entries, and 367 reviewed sense groups, all linked to existing TSV entries.
