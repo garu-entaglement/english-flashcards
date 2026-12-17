@@ -1339,42 +1339,40 @@ function grade(mark) {
   advanceAfterMark();
 }
 function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistory=readHistory(activeBook),attempt=null){
+  if(nnLocked||progressWriteLocked)return false;
+  const dbBefore=JSON.stringify(db),key=bookKey(activeBook),studyKey=prefix+"study";
+  const oldValues=new Map([[studyKey,localStorage.getItem(studyKey)],[key,localStorage.getItem(key)],[key+":history",localStorage.getItem(key+":history")]]);
   const info=memory(activeBook,id);
-  if(nnLocked||progressWriteLocked)return;
-  if(!attempt){delete info.lastReview;schedule(activeBook,id,mark);const m=memory(activeBook,id);m.pgManual=mark;db.cards[keyFor(activeBook,id)]=m;storeData("study",db)}
+  if(!attempt){delete info.lastReview;schedule(activeBook,id,mark);const m=memory(activeBook,id);m.pgManual=mark;db.cards[keyFor(activeBook,id)]=m}
   if(attempt && (attempt.mode==="written"||attempt.mode==="recall")){
     const results=senses(attempt,findCard(attempt)).map(s=>info.results?.[s.value]);
     info.due=results.map(v=>v?.due).filter(Boolean).sort()[0]||todayKey();
     info.stage=Math.min(...results.map(v=>v?.stage||0));
-    storeData("study",db);
   }
-  const day = dayKey(new Date());
-  const key = bookKey(activeBook);
-  for (const [savedId, savedMark] of Object.entries(readProgress(activeBook))) marks[savedId] = savedMark;
-  marks[id] = mark;
-  const latest = readHistory(activeBook);
-  for (const [savedDay, count] of Object.entries(latest.days)) learningHistory.days[savedDay] = Math.max(learningHistory.days[savedDay] || 0, count);
-  for (const [savedId, count] of Object.entries(latest.retries)) learningHistory.retries[savedId] = Math.max(learningHistory.retries[savedId] || 0, count);
-  learningHistory.days[day] = (learningHistory.days[day] || 0) + 1;
-  if (mark === "again"&&attempt?.status!=="yes") learningHistory.retries[id] = (learningHistory.retries[id] || 0) + 1;
-  const previousMarks=localStorage.getItem(key),previousHistory=localStorage.getItem(key+":history");
-  try {
-    localStorage.setItem(key, JSON.stringify(marks));
-    localStorage.setItem(key + ":history", JSON.stringify(learningHistory));
-    sessionProgress.delete(activeBook.file);
-    sessionHistory.delete(activeBook.file);
-    $("announcement").textContent = mark === "known" ? "覚えたカードとして記録しました。" : "要復習に記録しました。";
-  } catch {
+  const day=dayKey(new Date());
+  for(const [savedId,savedMark] of Object.entries(readProgress(activeBook)))marks[savedId]=savedMark;
+  marks[id]=mark;
+  const latest=readHistory(activeBook);
+  for(const [savedDay,count] of Object.entries(latest.days))learningHistory.days[savedDay]=Math.max(learningHistory.days[savedDay]||0,count);
+  for(const [savedId,count] of Object.entries(latest.retries))learningHistory.retries[savedId]=Math.max(learningHistory.retries[savedId]||0,count);
+  learningHistory.days[day]=(learningHistory.days[day]||0)+1;
+  if(mark==="again"&&attempt?.status!=="yes")learningHistory.retries[id]=(learningHistory.retries[id]||0)+1;
+  try{
+    localStorage.setItem(studyKey,JSON.stringify(db));
+    localStorage.setItem(key,JSON.stringify(marks));
+    localStorage.setItem(key+":history",JSON.stringify(learningHistory));
+    sessionProgress.delete(activeBook.file);sessionHistory.delete(activeBook.file);
+    $("announcement").textContent=mark==="known"?"覚えたカードとして記録しました。":"要復習に記録しました。";
+    updateNavProgress();return true;
+  }catch{
     let rollbackOk=true;
-    try{if(previousMarks===null)localStorage.removeItem(key);else localStorage.setItem(key,previousMarks)}catch{rollbackOk=false}
-    try{if(previousHistory===null)localStorage.removeItem(key+":history");else localStorage.setItem(key+":history",previousHistory)}catch{rollbackOk=false}
-    if(!rollbackOk)progressWriteLocked=true;
-    sessionProgress.set(activeBook.file, { ...marks });
-    sessionHistory.set(activeBook.file, learningHistory);
-    $("message").textContent = rollbackOk ? "学習記録の保存に失敗したため、前の保存状態に戻しました。このページを開いている間は記録が保持されます。" : "保存記録を復旧できないため採点を停止しました。設定からバックアップを確認してください。";
-    $("message").hidden = false;
+    for(const [k,v] of oldValues){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{rollbackOk=false}}
+    try{db=JSON.parse(dbBefore)}catch{rollbackOk=false}
+    sessionProgress.delete(activeBook.file);sessionHistory.delete(activeBook.file);
+    if(!rollbackOk){nnLocked=true;progressWriteLocked=true}
+    $("message").textContent=rollbackOk?"学習記録の保存に失敗したため、学習記録・復習予定・履歴を前の状態に戻しました。":"保存状態を復旧できないため記録更新を停止しました。バックアップを確認してください。";
+    $("message").hidden=false;updateNavProgress();return false;
   }
-  updateNavProgress();
 }
 function advanceAfterMark(){
   const gradedIndex = index;
