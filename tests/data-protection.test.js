@@ -53,4 +53,5 @@ for(const failAt of [1,2,3]){
  assert.deepEqual(JSON.parse(JSON.stringify(history)),{days:{'2026-12-17':4},retries:{old:1}},'caller history rolls back');
 }
 const blocked=fixture(0);blocked.ctx.progressWriteLocked=true;assert.equal(blocked.ctx.record({file:'words.tsv'},'new','known',{}, {days:{},retries:{}}),false);assert.equal(blocked.calls.writes,0,'progress lock blocks record entry');
-testAuxiliaryStorageFailures();\nconsole.log('English save protection: rollback, lock gate, and auxiliary failure recovery passed.');
+testAuxiliaryStorageFailures();
+console.log('English save protection: rollback, lock gate, and auxiliary failure recovery passed.');
