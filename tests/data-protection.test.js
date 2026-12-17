@@ -29,31 +29,35 @@ function fixture(failAt){
   $:id=>({set textContent(v){this.text=v},set hidden(v){this.isHidden=v}}),
   senses:()=>[],findCard:()=>({}),updateNavProgress(){},
  };
- vm.runInNewContext(recordSource,ctx);
+ vm.runInNewContext('function protectCorruptRecord(){nnLocked=true;progressWriteLocked=true}'+extractFunction(html,'checkReviewJournal')+recordSource,ctx);
  return {ctx,store,before,markKey,historyKey,prefix,calls,db:ctx.db};
 }
-for(const failAt of [1,2,3]){
+for(const failAt of [1,2,3,4]){
  const f=fixture(failAt),progress={old:'known'},history={days:{'2026-12-17':4},retries:{old:1}};
  const result=f.ctx.record({file:'words.tsv'},'new','again',progress,history);assert.equal(result,false,'failed save is reported to the caller');
  assert.deepEqual([f.store.get(f.prefix+'study'),f.store.get(f.markKey),f.store.get(f.historyKey)],f.before,`storage values roll back when write ${failAt} fails`);
  assert.equal(JSON.stringify(f.ctx.db),JSON.stringify({cards:{old:{marker:'before'}},daily:{'2026-12-17':2},lexVersion:28}),`memory rolls back when write ${failAt} fails`);
- assert.equal(f.ctx.progressWriteLocked,false,'successful rollback stays writable');
+ assert.equal(f.ctx.progressWriteLocked,false,'successful rollback stays writable');assert.equal(f.store.has('app:review-journal'),false,'successful rollback clears journal');
  assert.deepEqual(JSON.parse(JSON.stringify(progress)),{old:'known'},'caller progress rolls back');
  assert.deepEqual(JSON.parse(JSON.stringify(history)),{days:{'2026-12-17':4},retries:{old:1}},'caller history rolls back');
 }
+const success=fixture(0);assert.equal(success.ctx.record({file:'words.tsv'},'new','known',{old:'known'},{days:{'2026-12-17':4},retries:{old:1}}),true);assert.equal(success.store.has('app:review-journal'),false,'successful save clears journal');assert.equal(JSON.parse(success.store.get(success.markKey)).new,'known');
 const blocked=fixture(0);blocked.ctx.progressWriteLocked=true;assert.equal(blocked.ctx.record({file:'words.tsv'},'new','known',{}, {days:{},retries:{}}),false);assert.equal(blocked.calls.writes,0,'progress lock blocks record entry');
 // 途中の書き込みと巻き戻しの両方が失敗した場合、その後の採点を停止する。
 const failedRollback=fixture(0);let attempts=0;
-failedRollback.ctx.localStorage.setItem=(k,v)=>{attempts++;if(attempts>=2)throw Error('persistent quota failure');failedRollback.store.set(k,String(v))};
+failedRollback.ctx.localStorage.setItem=(k,v)=>{attempts++;if(attempts>=3)throw Error('persistent quota failure');failedRollback.store.set(k,String(v))};
 assert.equal(failedRollback.ctx.record({file:'words.tsv'},'new','known',{old:'known'},{days:{},retries:{}}),false);
 assert.equal(failedRollback.ctx.progressWriteLocked,true,'rollback failure locks progress writes');
 assert.equal(failedRollback.ctx.nnLocked,true,'rollback failure locks study writes');
+assert.ok(failedRollback.store.has('app:review-journal'),'journal persists after failed rollback');
+const pending=JSON.parse(failedRollback.store.get('app:review-journal'));assert.equal(pending.before[0][1],failedRollback.before[0]);
+failedRollback.ctx.nnLocked=false;failedRollback.ctx.progressWriteLocked=false;assert.equal(failedRollback.ctx.checkReviewJournal(),false,'fresh lock detects surviving journal');
 const writesAfterFailure=attempts;
 assert.equal(failedRollback.ctx.record({file:'words.tsv'},'another','known',{}, {days:{},retries:{}}),false);
 assert.equal(attempts,writesAfterFailure,'subsequent grading does not write after a failed rollback');
 function testAuxiliaryStorageFailures(){
  const volatile=new Map(),ctx={nnLocked:false,progressWriteLocked:false,prefix:'app:',studyRevisionRaw:null,localStorage:{getItem:()=>null,setItem(){throw Error('quota')}},sessionStorage:{setItem:(k,v)=>volatile.set(k,v),removeItem:k=>volatile.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){this.value=v}})};
- vm.runInNewContext(storeDataSource,ctx);
+ ctx.checkReviewJournal=()=>true;vm.runInNewContext(storeDataSource,ctx);
  assert.equal(ctx.storeData('round',{draft:'unsaved'}),true,'round is preserved in tab storage');
  assert.equal(JSON.parse(volatile.get('app:round:session-recovery')).draft,'unsaved');
  const readCtx={prefix:'app:',localStorage:{getItem:()=>JSON.stringify({draft:'stale'})},sessionStorage:{getItem:k=>volatile.get(k)}};vm.runInNewContext(readDataSource,readCtx);assert.equal(readCtx.readData('round').draft,'unsaved','session draft takes precedence over stale local copy');
@@ -64,5 +68,5 @@ function testAuxiliaryStorageFailures(){
 }
 testAuxiliaryStorageFailures();
 const conflict=fixture(0);conflict.store.set(conflict.prefix+'study','{"cards":{"other":{"newer":true}},"daily":{}}');assert.equal(conflict.ctx.record({file:'words.tsv'},'new','known',{draft:'known'}, {days:{'2026-12-17':2},retries:{draft:1}}),false,'stale tab is prevented from overwriting a newer study snapshot');assert.equal(conflict.ctx.nnLocked,true);assert.equal(conflict.calls.writes,0,'conflict is rejected before writes');assert.deepEqual(JSON.parse(JSON.stringify(conflict.ctx.sessionProgress.get('words.tsv'))),{draft:'known'});assert.deepEqual(JSON.parse(JSON.stringify(conflict.ctx.sessionHistory.get('words.tsv'))),{days:{'2026-12-17':2},retries:{draft:1}});
-const aliasRecovery=new Map(),aliasCtx={nnLocked:false,progressWriteLocked:false,prefix:'app:',studyRevisionRaw:'old',localStorage:{getItem:()=>'new',setItem(){throw Error('must not overwrite')}},sessionStorage:{setItem:(k,v)=>aliasRecovery.set(k,v),removeItem:k=>aliasRecovery.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){}})};vm.runInNewContext(storeDataSource,aliasCtx);const aliasDraft={cards:{'words.tsv|make up':{aliases:[{text:'構成する',value:'compose'}]}}};assert.equal(aliasCtx.storeData('study',aliasDraft),false);assert.equal(aliasCtx.nnLocked,true);assert.deepEqual(JSON.parse(aliasRecovery.get('app:study:session-recovery')),aliasDraft,'alternative-answer edits are preserved on a stale-tab conflict');const laterAliasDraft={cards:{'words.tsv|make up':{aliases:[{text:'構成する',value:'compose'},{text:'作り上げる',value:'create'}]}}};assert.equal(aliasCtx.storeData('study',laterAliasDraft),false);assert.deepEqual(JSON.parse(aliasRecovery.get('app:study:session-recovery')),laterAliasDraft,'later edits remain recoverable after the lock is active');
+const aliasRecovery=new Map(),aliasCtx={nnLocked:false,progressWriteLocked:false,prefix:'app:',studyRevisionRaw:'old',localStorage:{getItem:()=>'new',setItem(){throw Error('must not overwrite')}},sessionStorage:{setItem:(k,v)=>aliasRecovery.set(k,v),removeItem:k=>aliasRecovery.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){}})};aliasCtx.checkReviewJournal=()=>true;vm.runInNewContext(storeDataSource,aliasCtx);const aliasDraft={cards:{'words.tsv|make up':{aliases:[{text:'構成する',value:'compose'}]}}};assert.equal(aliasCtx.storeData('study',aliasDraft),false);assert.equal(aliasCtx.nnLocked,true);assert.deepEqual(JSON.parse(aliasRecovery.get('app:study:session-recovery')),aliasDraft,'alternative-answer edits are preserved on a stale-tab conflict');const laterAliasDraft={cards:{'words.tsv|make up':{aliases:[{text:'構成する',value:'compose'},{text:'作り上げる',value:'create'}]}}};assert.equal(aliasCtx.storeData('study',laterAliasDraft),false);assert.deepEqual(JSON.parse(aliasRecovery.get('app:study:session-recovery')),laterAliasDraft,'later edits remain recoverable after the lock is active');
 console.log('English save protection: rollback, lock gate, and auxiliary failure recovery passed.');
