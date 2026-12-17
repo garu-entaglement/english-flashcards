@@ -1,26 +1,9 @@
+# 更新履歴
 
 ## 非公開データ保護レビュー修正
-バックアップの最終書き出し日時を表示し、未作成または7日以上前なら再保存を促す表示を追加。
 
-両アプリでブラウザの永続保存要求と許可状態表示を追加。許可・拒否・非対応の各結果を確認する回帰テストを記録。
+採点保存を3キー一括更新とロールバックに変更し、保存失敗時は読み取り専用で起動できるようにしました。新しい語彙版のデータは旧版で上書きせず、失敗注入テストを追加しました。
 
-複数タブの記録版を保存前に照合し、競合時は上書きを止めて現在タブの変更を一時退避します。
-- TSV 19ファイル・388項目を構造検査し、列不足1件を修正。yield to の意味と2例の文脈を揃えて校閲。
-- 内部の語義・例文・解答位置データ367組について配列数と範囲を照合する検査を追加。
-- 失敗時に採点画面を進めず、呼び出し元の進捗メモリも保存前へ戻す。
-- 中断位置の保存失敗はタブ内一時領域へ退避し、補助設定の失敗で学習記録全体をロックしない。
-- 学習記録の保存失敗時は、別解を含む未保存変更を一時退避し、再読込後も保存済みデータより優先して復旧。
-- `lexVersion` の降格上書きを拒否。
-- 辞書移行保存失敗時も読み取り専用で起動し、バックアップ書き出しを維持。
-- 自動採点を共通ロックで停止。
-- `study`・`marks`・`history` の保存を一括ロールバックし、復習予定も含めて整合。
-
-## 非公開データ保護候補
-- 語彙移行の保存失敗時に読み取り専用で起動し、書き出しを使えるように変更。
-- 採点・保存ロックを統一し、自動採点経路にも適用。
-- 複数キー保存の巻き戻し、復元失敗時のロックを追加。
-
-# 更新履歴
 
 ## v2.19.3 成長グラフの表示改善
 
@@ -130,3 +113,10 @@ comprise、orientation、revelation の用法説明を補足。外部教材と�
 ## Plus版 四択と自己採点
 
 13冊・272枚の教材で、選択肢を使う練習と自力で思い出す練習に対応。
+
+## 2026-12-17 Draft data-protection and dictionary review
+
+- Detect stale study snapshots before automatic review writes and preserve in-session study, progress, history, and alternative-answer edits for recovery.
+- Track backup export recency and expose the persistent-storage request result in the study UI.
+- Add regression coverage for stale-tab recovery and dictionary structure; clarify the two senses of `yield to` with distinct examples and TSV guidance.
+- Validation: all direct Node test scripts pass in both candidate worktrees; English dictionary integrity covers 19 TSV files, 388 entries, and 367 reviewed sense groups.
