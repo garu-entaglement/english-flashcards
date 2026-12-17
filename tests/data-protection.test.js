@@ -56,11 +56,11 @@ const writesAfterFailure=attempts;
 assert.equal(failedRollback.ctx.record({file:'words.tsv'},'another','known',{}, {days:{},retries:{}}),false);
 assert.equal(attempts,writesAfterFailure,'subsequent grading does not write after a failed rollback');
 function testAuxiliaryStorageFailures(){
- const volatile=new Map(),ctx={nnLocked:false,progressWriteLocked:false,prefix:'app:',studyRevisionRaw:null,localStorage:{getItem:()=>null,setItem(){throw Error('quota')}},sessionStorage:{setItem:(k,v)=>volatile.set(k,v),removeItem:k=>volatile.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){this.value=v}})};
- ctx.checkReviewJournal=()=>true;vm.runInNewContext(storeDataSource,ctx);
+ const volatile=new Map(),ctx={nnLocked:false,progressWriteLocked:false,prefix:'app:',studyRevisionRaw:null,roundRevisionRaw:null,roundSessionOnly:false,localStorage:{getItem:()=>null,setItem(){throw Error('quota')}},sessionStorage:{setItem:(k,v)=>volatile.set(k,v),removeItem:k=>volatile.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){this.value=v}})};
+ ctx.checkReviewJournal=()=>true;vm.runInNewContext(extractFunction(html,'saveRoundRecovery')+storeDataSource,ctx);
  assert.equal(ctx.storeData('round',{draft:'unsaved'}),true,'round is preserved in tab storage');
  assert.equal(JSON.parse(volatile.get('app:round:session-recovery')).draft,'unsaved');
- const readCtx={prefix:'app:',localStorage:{getItem:()=>JSON.stringify({draft:'stale'})},sessionStorage:{getItem:k=>volatile.get(k)}};vm.runInNewContext(readDataSource,readCtx);assert.equal(readCtx.readData('round').draft,'unsaved','session draft takes precedence over stale local copy');
+ const readCtx={prefix:'app:',roundSessionOnly:false,localStorage:{getItem:()=>JSON.stringify({draft:'stale'})},sessionStorage:{getItem:k=>volatile.get(k)}};vm.runInNewContext(readDataSource,readCtx);assert.equal(readCtx.readData('round').draft,'unsaved','session draft takes precedence over stale local copy');
  assert.equal(ctx.nnLocked,false,'round failure does not lock study records');
  volatile.clear();assert.equal(ctx.storeData('directionMode','recall'),false);assert.equal(ctx.nnLocked,false,'auxiliary setting failure does not lock study records');
  const unsaved={cards:{alias:{text:'draft'}}};assert.equal(ctx.storeData('study',unsaved),false);assert.equal(ctx.nnLocked,true,'study failure locks writes');assert.equal(ctx.progressWriteLocked,true);assert.deepEqual(JSON.parse(volatile.get('app:study:session-recovery')),unsaved,'study changes including aliases are preserved in session storage');
