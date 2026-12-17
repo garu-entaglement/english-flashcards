@@ -17,3 +17,16 @@ for(const brokenKey of ['book','book:history']){
  assert.equal(output.format,'English-Notebook/raw-recovery/1');assert.equal(output.corruptRaw[brokenKey],'{broken');assert.equal(output.study.cards.saved,true);assert.equal(clicked,true);assert.match(alertText,/通常の復元には使えない/);assert.equal(writes,0);
 }
 console.log('Corrupt progress/history are locked and exported as raw recovery data.');
+
+// Simulate a fresh page with a persistent review journal. Exercise the real gate and export.
+{
+ const before=[['app:study','{"cards":{},"daily":{}}'],['book','{"word":"known"}'],['book:history',null]];
+ const journal=JSON.stringify({version:1,before}),store=new Map([['app:review-journal',journal]]);
+ let writes=0,blobText='',clicked=false;const msg={};
+ const ctx={prefix:'app:',nnLocked:false,progressWriteLocked:false,corruptSavedRaw:new Map(),sessionProgress:new Map(),sessionHistory:new Map(),books:[{file:'words.tsv'}],db:{cards:{},daily:{}},bookKey:()=> 'book',localStorage:{getItem:k=>store.get(k)??null,setItem(){writes++},removeItem(){writes++}},$:()=>msg,todayKey:()=> '2026-12-17',element:()=>({click(){clicked=true}}),Blob:class{constructor(parts){blobText=parts.join('')}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},setTimeout(){},alert(){}};
+ vm.createContext(ctx);vm.runInContext(helper+'\n'+readers+'\n'+exporter+'\nthis.exportStudy=exportStudy;',ctx);
+ assert.equal(ctx.checkReviewJournal(),false);
+ assert.equal(ctx.nnLocked,true);assert.equal(ctx.progressWriteLocked,true);
+ ctx.exportStudy();assert.equal(clicked,true);assert.equal(JSON.parse(blobText).corruptRaw['app:review-journal'],journal);assert.equal(writes,0);
+}
+console.log('Persistent journal is detected and its exact original data is exported without writes.');
