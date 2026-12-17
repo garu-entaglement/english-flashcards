@@ -2720,7 +2720,7 @@ document.addEventListener("keydown",e=>{
 });
 
 async function start() {
-  const lexMarkBefore=new Map();let dbBeforeLexMigration=null,lexMigrationCommitted=false;
+  const lexMarkBefore=new Map();let dbBeforeLexMigration=null,lexMigrationCommitted=false,lexMigrationFailed=false;
   try {
     await initBooks();
     dbBeforeLexMigration=structuredClone(db);
@@ -2769,13 +2769,14 @@ async function start() {
     }
     if(db.lexVersion!==28){
      db.lexVersion=28;
-     if(!storeData("study",db)){db=dbBeforeLexMigration;nnLocked=true;throw Error("lex migration save failed")}
+     if(!storeData("study",db)){db=dbBeforeLexMigration;nnLocked=true;progressWriteLocked=true;lexMigrationFailed=true}
     }
     lexMigrationCommitted=true;
     setup();
     $("appNav").hidden = false;
     updateNavProgress();
-    $("message").hidden = $("message").textContent.includes("教材を読み込んでいます");
+    $("message").hidden = !lexMigrationFailed && $("message").textContent.includes("教材を読み込んでいます");
+    if(lexMigrationFailed)$("message").textContent="辞書更新を保存できなかったため読み取り専用で起動しました。学習記録を書き出してから、空き容量を確認してください。";
     $("footer").hidden = false;
     const savedNavigation = window.history.state?.flashcards;
     applyRoute(savedNavigation,true);
