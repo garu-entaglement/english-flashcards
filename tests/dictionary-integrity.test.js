@@ -49,7 +49,12 @@ const fieldChecks=[
  ['exam26-t.tsv','foam',1,'泡'],
  ['exam26-w.tsv','burden',4,'無償の教科書は家庭の経済的負担を軽くする。'],
  ['essential-phrases-09.tsv','impose on',1,'（人に）負担をかける／（好意に）甘える'],
- ['essential-words-05.tsv','regard',1,'配慮・尊重']
+ ['essential-words-05.tsv','regard',1,'配慮・尊重'],
+ ['essential-phrases-01.tsv','not all',4,'祭りのあとも、営業を続けた店ばかりではなかった。'],
+ ['essential-phrases-02.tsv','cast doubt on',4,'その研究結果は理論の妥当性に疑問を投げかけた。'],
+ ['essential-phrases-02.tsv','by doing',4,'その施設は長い行列への対策として予約システムを変更した。'],
+ ['essential-phrases-08.tsv','draw attention to',4,'新しい標識は危険への注意を促している。'],
+ ['essential-words-01.tsv','refute',4,'その実験は当初の仮説を反証した。']
 ];
 for(const [file,word,column,expected] of fieldChecks){
  const row=fs.readFileSync(path.join(root,file),'utf8').split(/\r?\n/).find(line=>line.startsWith(word+'\t'));
