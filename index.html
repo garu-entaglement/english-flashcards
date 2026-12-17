@@ -1341,7 +1341,9 @@ function grade(mark) {
 function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistory=readHistory(activeBook),attempt=null){
   if(nnLocked||progressWriteLocked)return false;
   const dbBefore=JSON.stringify(db),marksBefore={...marks},historyBefore=JSON.stringify(learningHistory),key=bookKey(activeBook),studyKey=prefix+"study";
-  const oldValues=new Map([[studyKey,localStorage.getItem(studyKey)],[key,localStorage.getItem(key)],[key+":history",localStorage.getItem(key+":history")]]);
+  let currentStudy;try{currentStudy=localStorage.getItem(studyKey)}catch{nnLocked=true;progressWriteLocked=true;return false}
+  if(currentStudy!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブの変更を一時退避し、保存を停止しました。バックアップを書き出してください。";return false}
+  const oldValues=new Map([[studyKey,currentStudy],[key,localStorage.getItem(key)],[key+":history",localStorage.getItem(key+":history")]]);
   const info=memory(activeBook,id);
   if(!attempt){delete info.lastReview;schedule(activeBook,id,mark);const m=memory(activeBook,id);m.pgManual=mark;db.cards[keyFor(activeBook,id)]=m}
   if(attempt && (attempt.mode==="written"||attempt.mode==="recall")){
@@ -1358,9 +1360,10 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
   learningHistory.days[day]=(learningHistory.days[day]||0)+1;
   if(mark==="again"&&attempt?.status!=="yes")learningHistory.retries[id]=(learningHistory.retries[id]||0)+1;
   try{
-    localStorage.setItem(studyKey,JSON.stringify(db));
+    const nextStudyRaw=JSON.stringify(db);localStorage.setItem(studyKey,nextStudyRaw);
     localStorage.setItem(key,JSON.stringify(marks));
     localStorage.setItem(key+":history",JSON.stringify(learningHistory));
+    studyRevisionRaw=nextStudyRaw;
     sessionProgress.delete(activeBook.file);sessionHistory.delete(activeBook.file);
     $("announcement").textContent=mark==="known"?"覚えたカードとして記録しました。":"要復習に記録しました。";
     updateNavProgress();return true;
@@ -1371,6 +1374,7 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
     for(const k of Object.keys(marks))delete marks[k];Object.assign(marks,marksBefore);
     for(const k of Object.keys(learningHistory))delete learningHistory[k];Object.assign(learningHistory,JSON.parse(historyBefore));
     sessionProgress.set(activeBook.file,{...marksBefore});sessionHistory.set(activeBook.file,JSON.parse(historyBefore));
+    if(rollbackOk)studyRevisionRaw=oldValues.get(studyKey);
     if(!rollbackOk){nnLocked=true;progressWriteLocked=true}
     $("message").textContent=rollbackOk?"学習記録の保存に失敗したため、学習記録・復習予定・履歴を前の状態に戻しました。":"保存状態を復旧できないため記録更新を停止しました。バックアップを確認してください。";
     $("message").hidden=false;updateNavProgress();return false;
@@ -1805,6 +1809,7 @@ const PG=(function growthEngine(){
 })();
 function setGrowthPeriod(period,control){window.growthPeriod=period==="month"?"month":"day";const root=control?.closest(".growthHistory"),plot=root?.querySelector(".growthPlot");if(!plot)return;const p=sumProgress(libraryProgress().map(v=>v.senses)),date=todayKey();plot.innerHTML=PG.chart(PG.trend(db,"all",p,date),date,window.growthPeriod)}
 const prefix=bookKey({file:"decks.tsv"})+":v2:";
+let studyRevisionRaw=null;try{studyRevisionRaw=localStorage.getItem(prefix+"study")}catch{}
 function readData(k){
  if(k==="study"||k==="round"){
   try{const recovery=sessionStorage.getItem(prefix+k+":session-recovery");if(recovery!==null){const value=JSON.parse(recovery);if(k==="round"||validStudyShape(value)){if(k==="study")sessionStudyRecovery=true;return value}}}catch{}
@@ -1816,7 +1821,8 @@ let nnLocked=!!sessionStudyRecovery;
 if(sessionStudyRecovery){$("message").hidden=false;$("message").textContent="未保存の学習記録を一時領域から回復しました。読み取り専用で開き、設定から書き出してください。"}
 function storeData(k,v){
  if(nnLocked)return false;
- try{localStorage.setItem(prefix+k,JSON.stringify(v));if(k==="round"||k==="study")try{sessionStorage.removeItem(prefix+k+":session-recovery")}catch{}return true}
+ if(k==="study"){let current;try{current=localStorage.getItem(prefix+"study")}catch{current=Symbol("unavailable")}if(current!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブの変更を一時退避し、保存を停止しました。バックアップを書き出してください。";return false}}
+ try{const raw=JSON.stringify(v);localStorage.setItem(prefix+k,raw);if(k==="study")studyRevisionRaw=raw;if(k==="round"||k==="study")try{sessionStorage.removeItem(prefix+k+":session-recovery")}catch{}return true}
  catch{
   $("message").hidden=false;
   if(k==="study"){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(v))}catch{}$("message").textContent="学習記録の保存に失敗しました。未保存の変更は一時退避し、記録更新を停止しました。設定からバックアップを書き出してください。";return false}
@@ -1840,6 +1846,7 @@ try{
  db.nnTiming=NN.timingData(db.nnTiming);delete db.nnDates;db.growth=PG.clean(db.growth);
 }catch{nnLocked=true;if(!db?.cards||!db?.daily)db={cards:{},daily:{},target:10,rate:.9};$("message").hidden=false;$("message").textContent="旧データの確認または退避に失敗したため上書きを停止しました。設定でバックアップを確認してください。"}
 if(!Object.hasOwn(formats,format))format="recall";
+window.addEventListener("storage",event=>{if(event.key===prefix+"study"||event.key===null){let current;try{current=localStorage.getItem(prefix+"study")}catch{current=Symbol("unavailable")}if(current!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブは読み取り専用です。変更があれば一時退避しました。バックアップを書き出してください。"}}});
 if(!validSessionData(resume))resume=null;
 else resume.round=resume.round.map((q,i)=>i>=resume.i&&q.mode==="recall"&&q.focus!=null?{file:q.file,id:q.id,mode:q.mode}:q);
 function recordObject(v){return v!==null&&typeof v==="object"&&!Array.isArray(v)}
