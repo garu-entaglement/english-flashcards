@@ -14,7 +14,7 @@ function extractFunction(source,name){
  }
  throw Error(`unterminated ${name}`)
 }
-const recordSource=extractFunction(html,'record'),storeDataSource=extractFunction(html,'storeData');
+const recordSource=extractFunction(html,'record'),storeDataSource=extractFunction(html,'storeData'),readDataSource=extractFunction(html,'readData');
 function fixture(failAt){
  const store=new Map(),calls={writes:0};
  const localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem(k,v){calls.writes++;if(calls.writes===failAt)throw Error('quota');store.set(k,String(v))},removeItem:k=>store.delete(k)};
@@ -38,6 +38,7 @@ function testAuxiliaryStorageFailures(){
  vm.runInNewContext(storeDataSource,ctx);
  assert.equal(ctx.storeData('round',{draft:'unsaved'}),true,'round is preserved in tab storage');
  assert.equal(JSON.parse(volatile.get('app:round:session-recovery')).draft,'unsaved');
+ const readCtx={prefix:'app:',localStorage:{getItem:()=>JSON.stringify({draft:'stale'})},sessionStorage:{getItem:k=>volatile.get(k)}};vm.runInNewContext(readDataSource,readCtx);assert.equal(readCtx.readData('round').draft,'unsaved','session draft takes precedence over stale local copy');
  assert.equal(ctx.nnLocked,false,'round failure does not lock study records');
  volatile.clear();assert.equal(ctx.storeData('directionMode','recall'),false);assert.equal(ctx.nnLocked,false,'auxiliary setting failure does not lock study records');
  assert.equal(ctx.storeData('study',{cards:{}}),false);assert.equal(ctx.nnLocked,true,'study failure locks writes');
