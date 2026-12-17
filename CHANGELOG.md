@@ -139,3 +139,5 @@ comprise、orientation、revelation の用法説明を補足。外部教材と�
 ## 非公開 破損進捗の保護
 
 進捗・学習履歴の破損や読み込み失敗を検知したら書き込みを停止し、起動時は移行前に全教材を確認します。読み取れた破損元文字列は通常の復元ファイルとは区別した復旧用JSONへ書き出します。読めなかった元データはその旨を通知します。異常注入で上書き停止と生データ出力を確認しました。実ブラウザ試験は未実施です。
+
+- Draft: journal the three pre-grading storage values before any record write; block record/study writes on a surviving journal at startup, include it in raw recovery exports, and clear it only after a successful save/rollback or confirmed restore. Failure-injection tests cover journal creation, each record write, persistent rollback failure, clean completion, and renewed lock detection. This is not a cross-tab atomic lock; browser verification and migration/restore journaling remain pending.
