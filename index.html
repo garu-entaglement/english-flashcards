@@ -1402,7 +1402,7 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
   const key=bookKey(activeBook),studyKey=prefix+"study",historyKey=key+":history";
   let currentStudy;try{currentStudy=localStorage.getItem(studyKey)}catch{nnLocked=true;progressWriteLocked=true;return false}
   if(currentStudy!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;sessionProgress.set(activeBook.file,{...marks});sessionHistory.set(activeBook.file,JSON.parse(JSON.stringify(learningHistory)));try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブの変更を一時退避し、保存を停止しました。バックアップを書き出してください。";return false}
-  const journalKey=prefix+"review-journal";let oldValues=[],journalWritten=false;const written=[];
+  let oldValues=[],rollbackOk=true;
   try {
     oldValues=[studyKey,key,historyKey].map(k=>[k,localStorage.getItem(k)]);
     const info=memory(activeBook,id);
@@ -1422,28 +1422,24 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
     learningHistory.days[day]=(learningHistory.days[day]||0)+1;
     if(mark==="again"&&attempt?.status!=="yes")learningHistory.retries[id]=(learningHistory.retries[id]||0)+1;
     const nextStudyRaw=JSON.stringify(db),nextValues=[[studyKey,nextStudyRaw],[key,JSON.stringify(marks)],[historyKey,JSON.stringify(learningHistory)]];
-    // Persist original values before touching any of the three records.
-    const journalRaw=JSON.stringify({version:1,before:oldValues});
     if(!checkReviewJournal()||oldValues[0][1]!==studyRevisionRaw||oldValues.some(([k,v])=>localStorage.getItem(k)!==v)){nnLocked=true;progressWriteLocked=true;throw Error("concurrent save")}
-    localStorage.setItem(journalKey,journalRaw);journalWritten=true;
-    for(const [k,v] of nextValues){localStorage.setItem(k,v);written.push(k)}
-    localStorage.removeItem(journalKey);journalWritten=false;
+    const result=commitProtectedBatch(new Map(nextValues),"grading",null,new Map(oldValues));
+    rollbackOk=result.rollbackOk;
+    if(!result.ok){checkReviewJournal();throw Error("record save failed")}
     studyRevisionRaw=nextStudyRaw;
     sessionProgress.delete(activeBook.file);
     sessionHistory.delete(activeBook.file);
     $("announcement").textContent = mark === "known" ? "覚えたカードとして記録しました。" : "要復習に記録しました。";
   } catch {
     db=JSON.parse(dbBefore);for(const k of Object.keys(marks))delete marks[k];Object.assign(marks,marksBefore);for(const k of Object.keys(learningHistory))delete learningHistory[k];Object.assign(learningHistory,JSON.parse(historyBefore));
-    let rollbackOk=true;
-    for(const [k,v] of oldValues){if(!written.includes(k))continue;try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{rollbackOk=false}}
-    if(rollbackOk&&journalWritten){try{localStorage.removeItem(journalKey)}catch{rollbackOk=false}}
+
     if(rollbackOk&&oldValues.length&&!nnLocked)studyRevisionRaw=oldValues[0][1];
     if(!rollbackOk){progressWriteLocked=true;nnLocked=true}
     sessionProgress.set(activeBook.file,{...marksBefore});
     sessionHistory.set(activeBook.file,JSON.parse(historyBefore));
     $("message").textContent=rollbackOk?"学習記録の保存に失敗しました。3種類の記録を保存前の状態へ戻しました。":"保存記録を完全に復旧できないため採点を停止しました。設定からバックアップを確認してください。";
     $("message").hidden = false;
-    updateNavProgress();return false;
+    return false;
   }
   updateNavProgress();
   return true;
@@ -2287,7 +2283,8 @@ function saveProgress(){
  rememberNavigation(true);
 }
 function submitGrade(q,status){
- if(q!==quiz.round[quiz.i]||q.status)return;
+ if(nnLocked||progressWriteLocked||!checkReviewJournal()||q!==quiz.round[quiz.i]||q.status)return false;
+ const beforeDb=JSON.stringify(db),beforeQuestion=JSON.stringify(q);
  const m=memory(q,q.id),ok=status==="yes";
  const attemptId=String(quiz.stamp)+"|"+quiz.i+"|"+keyFor(q,q.id)+"|"+q.mode;
  if(m.nnLastAttempt?.id===attemptId){q.status=m.nnLastAttempt.status;if(q.mode!=="choice")quiz.i++;saveProgress();drawQuiz();return}
@@ -2309,11 +2306,14 @@ function submitGrade(q,status){
  db.cards[keyFor(q,q.id)]=m;
  m.lastReview={status,mode:q.mode,speed:speedBand(q)};
  const keepReview=!nnFull(q,findCard(q))||Boolean(m.missing?.length);
- storeData("study",db);
- record(books.find(b=>b.file===q.file),q.id,ok&&!keepReview?"known":"again",undefined,undefined,q);
+ if(!record(books.find(b=>b.file===q.file),q.id,ok&&!keepReview?"known":"again",undefined,undefined,q)){
+  db=JSON.parse(beforeDb);for(const k of Object.keys(q))delete q[k];Object.assign(q,JSON.parse(beforeQuestion));
+  if(nnLocked||progressWriteLocked)storeData("study",db);
+  saveRound();return false;
+ }
  if(q.mode!=="choice"){quiz.i++}
  saveProgress();
- drawQuiz();
+ drawQuiz();return true;
 }
 const alternatives = [
  "和らげる 緩和する 軽減する やわらげる 弱める 被害を小さくする 軽くする",
@@ -2497,7 +2497,7 @@ function pauseClock(){
 }
 function startClock(){
  const q=quiz?.round[quiz.i];
- if(!q||q.revealed||q.status||q.ms!=null||document.hidden||$("exam").hidden||document.querySelector("dialog[open]"))return;
+ if(nnLocked||progressWriteLocked||!q||q.revealed||q.status||q.ms!=null||document.hidden||$("exam").hidden||document.querySelector("dialog[open]"))return;
  if(!timing)timing={q,start:performance.now()};
 }
 function stopClock(q){
