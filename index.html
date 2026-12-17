@@ -2185,11 +2185,10 @@ function startTest(round,type=format,done=[]){
     const c=findCard(q),pos=kind(c),grp=sectionOf(q);
     const choices=grp==="phrases"?phrases:grp==="words"?words:bank;
     const blacklist=new Set(avoidGroups.filter(p=>p.includes(c.id)).flat());
-    const rank=other=> (grp!=="phrases" && kind(other)!==pos?50:0)+Math.min(10,Math.abs(other.meaning.length-c.meaning.length))*0.26+Math.random()*3;
+    const focus=q.focus??bestSense({...q,mode:"choice"},memory(q,q.id)),answer=senses(q,c)[focus].value,shape=t=>[t.length,(t.match(/（/g)||[]).length,(t.match(/[／・]/g)||[]).length,/^〜/.test(t)?1:0],ash=shape(answer);
+    const rank=other=>{const h=shape(optionText(other));return (grp!=="phrases"&&kind(other)!==pos?50:0)+Math.min(14,Math.abs(h[0]-ash[0]))*0.7+Math.abs(h[1]-ash[1])*4+Math.abs(h[2]-ash[2])*1.5+Math.abs(h[3]-ash[3])*1.5+Math.random()*2};
     const distractors=choices.filter(other=>optionText(other)!==optionText(c)&&other.id!==c.id&&!blacklist.has(other.id))
       .map(item=>({item,weight:rank(item)})).sort((a,b)=>a.weight-b.weight).map(x=>x.item);
-    const focus=q.focus??bestSense({...q,mode:"choice"},memory(q,q.id));
-    const answer=senses(q,c)[focus].value;
     const excluded=new Set([...senses(q,c).flatMap(s=>[...forms(s.value)]),...Object.values(senseAliases[keyFor(q,c.id)]||{}).flat().flatMap(v=>[...forms(v)]),...dictionaryFor(q).flatMap(a=>typeof a?.text==="string"?[...forms(a.text)]:[])]);
     const answers=Array.from(new Set([...distractors,...words,...phrases,...bank].filter(x=>x.id!==c.id&&!blacklist.has(x.id)).map(optionText))).filter(a=>a!==answer&&![...forms(a)].some(v=>excluded.has(v))).slice(0,3);
     if(answers.length<3)return {file:q.file,id:c.id,mode:"recall"};
