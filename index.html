@@ -1810,7 +1810,7 @@ let nnLocked=false;
 function storeData(k,v){
  if(nnLocked)return false;
  try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}
- catch{$("message").hidden=false;$("message").textContent="保存できません。設定からバックアップを保存してください。";return false}
+ catch{nnLocked=true;progressWriteLocked=true;$("message").hidden=false;$("message").textContent="保存に失敗したため、以後の学習記録更新を停止しました。設定からバックアップを保存してください。";return false}
 }
 let db=readData("study")||{cards:{},daily:{},target:10,rate:.9},resume=readData("round"),format=readData("directionMode");
 try{
