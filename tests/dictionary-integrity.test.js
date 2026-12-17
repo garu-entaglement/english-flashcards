@@ -66,6 +66,7 @@ const groups=JSON.parse(match[1]);
 assert.equal(groups['essential-words-05.tsv|regard'].source,'配慮・尊重');
 assert.equal(groups['essential-words-05.tsv|regard'].values[0],'配慮・尊重');
 assert.equal(groups['essential-phrases-09.tsv|impose on'].source,'（人に）負担をかける／（好意に）甘える');
+let senseExamples=0,answerSpans=0;
 for(const [key,g] of Object.entries(groups)){
  const [file,word]=key.split('|');
  assert.ok(entriesByFile.get(file)?.has(word.toLocaleLowerCase('en')),key+' links to a dictionary entry');
@@ -74,12 +75,14 @@ for(const [key,g] of Object.entries(groups)){
  assert.equal(g.values.length,g.tiers.length,key+' sense/tier counts match');
  assert.equal(g.values.length,g.ranges.length,key+' sense/range counts match');
  for(let i=0;i<g.values.length;i++){
+  senseExamples++;
   assert.ok(g.values[i].trim()&&g.examples[i].trim(),key+' sense '+i+' is populated');
   assert.ok(g.ranges[i].length,key+' sense '+i+' has answer spans');
+  answerSpans+=g.ranges[i].length;
   for(const [start,end] of g.ranges[i])assert.ok(Number.isInteger(start)&&Number.isInteger(end)&&start>=0&&end>start&&end<=g.examples[i].length,key+' sense '+i+' span is in bounds');
  }
 }
 const yieldTo=groups['essential-phrases-10.tsv|yield to'];
 assert.deepEqual(yieldTo.values,['圧力に屈する・譲歩する','通行を譲る']);
 assert.deepEqual(yieldTo.examples.map(e=>e.slice(...yieldTo.ranges[yieldTo.examples.indexOf(e)][0])),['yield to','yield to']);
-console.log('English sense index integrity: '+Object.keys(groups).length+' linked sense groups passed.');
+console.log('English sense index integrity: '+Object.keys(groups).length+' linked groups, '+senseExamples+' sense-example pairs, and '+answerSpans+' in-bounds answer spans passed.');
