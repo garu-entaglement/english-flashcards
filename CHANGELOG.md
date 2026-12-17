@@ -141,3 +141,10 @@ comprise、orientation、revelation の用法説明を補足。外部教材と�
 進捗・学習履歴の破損や読み込み失敗を検知したら書き込みを停止し、起動時は移行前に全教材を確認します。読み取れた破損元文字列は通常の復元ファイルとは区別した復旧用JSONへ書き出します。読めなかった元データはその旨を通知します。異常注入で上書き停止と生データ出力を確認しました。実ブラウザ試験は未実施です。
 
 - Draft: journal the three pre-grading storage values before any record write; block record/study writes on a surviving journal at startup, include it in raw recovery exports, and clear it only after a successful save/rollback or confirmed restore. Failure-injection tests cover journal creation, each record write, persistent rollback failure, clean completion, and renewed lock detection. This is not a cross-tab atomic lock; browser verification and migration/restore journaling remain pending.
+
+## 非公開 語彙移行・バックアップ復元のジャーナル保護
+
+- 移行先の進捗と学習記録をメモリで準備し、保存前に全更新対象の生データを退避する一括処理へ変更。語彙の再割当ては旧語彙版の移行時にのみ実行。
+- 復元時は既存の未完了ジャーナルも新しい退避記録に保持し、正常終了または完全な巻き戻しまで削除しない。書き込み失敗とファイル読込失敗を区別する。
+- 旧タブの学習記録を検出した場合、書き込みを開始しない。容量不足で退避不能なら元データを変更しない。
+- 実装関数を Node VM で検証。移行3書込段階、復元8書込段階（旧ジャーナル有無）、正常終了、削除失敗、持続障害、古い保存状態を検査。実ブラウザ排他制御や古文帖の今回の追加検証は未実施。パッチ候補・公開禁止。
