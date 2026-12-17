@@ -23,13 +23,13 @@ function fixture(failAt){
  const before=[prefix+'study',markKey,historyKey].map(k=>store.get(k));
  const ctx={
   localStorage,db,nnLocked:false,progressWriteLocked:false,prefix,studyRevisionRaw:store.get(prefix+'study'),
-  memory(_b,id){return db.cards[id]??(db.cards[id]={})},schedule(_b,id,value){db.cards[id]??={};db.cards[id].scheduled=value},keyFor:(_b,id)=>id,
+  memory(_b,id){return ctx.db.cards[id]??(ctx.db.cards[id]={})},schedule(_b,id,value){ctx.db.cards[id]??={};ctx.db.cards[id].scheduled=value},keyFor:(_b,id)=>id,
   bookKey:()=>markKey,readProgress:()=>JSON.parse(store.get(markKey)||'{}'),readHistory:()=>JSON.parse(store.get(historyKey)||'{"days":{},"retries":{}}'),
   dayKey:()=> '2026-12-17',todayKey:()=> '2026-12-17',sessionProgress:new Map(),sessionHistory:new Map(),
   $:id=>({set textContent(v){this.text=v},set hidden(v){this.isHidden=v}}),
   senses:()=>[],findCard:()=>({}),updateNavProgress(){},
  };
- vm.runInNewContext('function protectCorruptRecord(){nnLocked=true;progressWriteLocked=true}'+extractFunction(html,'checkReviewJournal')+recordSource,ctx);
+ vm.runInNewContext('function protectCorruptRecord(){nnLocked=true;progressWriteLocked=true}'+extractFunction(html,'checkReviewJournal')+extractFunction(html,'commitProtectedBatch')+recordSource,ctx);
  return {ctx,store,before,markKey,historyKey,prefix,calls,db:ctx.db};
 }
 for(const failAt of [1,2,3,4]){
@@ -69,4 +69,43 @@ function testAuxiliaryStorageFailures(){
 testAuxiliaryStorageFailures();
 const conflict=fixture(0);conflict.store.set(conflict.prefix+'study','{"cards":{"other":{"newer":true}},"daily":{}}');assert.equal(conflict.ctx.record({file:'words.tsv'},'new','known',{draft:'known'}, {days:{'2026-12-17':2},retries:{draft:1}}),false,'stale tab is prevented from overwriting a newer study snapshot');assert.equal(conflict.ctx.nnLocked,true);assert.equal(conflict.calls.writes,0,'conflict is rejected before writes');assert.deepEqual(JSON.parse(JSON.stringify(conflict.ctx.sessionProgress.get('words.tsv'))),{draft:'known'});assert.deepEqual(JSON.parse(JSON.stringify(conflict.ctx.sessionHistory.get('words.tsv'))),{days:{'2026-12-17':2},retries:{draft:1}});
 const aliasRecovery=new Map(),aliasCtx={nnLocked:false,progressWriteLocked:false,prefix:'app:',studyRevisionRaw:'old',localStorage:{getItem:()=>'new',setItem(){throw Error('must not overwrite')}},sessionStorage:{setItem:(k,v)=>aliasRecovery.set(k,v),removeItem:k=>aliasRecovery.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){}})};aliasCtx.checkReviewJournal=()=>true;vm.runInNewContext(storeDataSource,aliasCtx);const aliasDraft={cards:{'words.tsv|make up':{aliases:[{text:'構成する',value:'compose'}]}}};assert.equal(aliasCtx.storeData('study',aliasDraft),false);assert.equal(aliasCtx.nnLocked,true);assert.deepEqual(JSON.parse(aliasRecovery.get('app:study:session-recovery')),aliasDraft,'alternative-answer edits are preserved on a stale-tab conflict');const laterAliasDraft={cards:{'words.tsv|make up':{aliases:[{text:'構成する',value:'compose'},{text:'作り上げる',value:'create'}]}}};assert.equal(aliasCtx.storeData('study',laterAliasDraft),false);assert.deepEqual(JSON.parse(aliasRecovery.get('app:study:session-recovery')),laterAliasDraft,'later edits remain recoverable after the lock is active');
+// Exercise the actual quiz entry point, not just the lower-level record helper.
+function quizFixture(failAt,mode='recall'){
+ const f=fixture(failAt),ctx=f.ctx,q={file:'words.tsv',id:'new',mode};
+ const stats={draw:0,save:0,round:0,nav:0,study:0};
+ Object.assign(ctx,{quiz:{stamp:123,i:0,round:[q]},books:[{file:'words.tsv'}],
+  findCard:()=>({meaning:'meaning'}),senses:()=>[{value:'meaning'}],
+  adjusted:()=>null,nnFull:()=>true,speedBand:()=>1,
+  saveSenses(_q,m,ok){m.results={meaning:{stage:ok?1:0,due:'2026-12-18'}}},
+  saveProgress(){stats.save++},saveRound(){stats.round++},drawQuiz(){stats.draw++},
+  storeData(){stats.study++},updateNavProgress(){stats.nav++}
+ });
+ vm.runInNewContext(extractFunction(html,'submitGrade'),ctx);
+ return {...f,q,stats};
+}
+for(const mode of ['recall','written','choice']){
+ for(const failAt of [1,2,3,4]){
+  const f=quizFixture(failAt,mode),beforeDb=JSON.stringify(f.ctx.db),beforeQ=JSON.stringify(f.q);
+  assert.equal(f.ctx.submitGrade(f.q,'yes'),false,mode+' reports failed commit');
+  assert.deepEqual([f.store.get(f.prefix+'study'),f.store.get(f.markKey),f.store.get(f.historyKey)],f.before);
+  assert.equal(JSON.stringify(f.ctx.db),beforeDb,'pre-grade memory restored');
+  assert.equal(JSON.stringify(f.q),beforeQ,'question remains ungraded');
+  assert.equal(f.ctx.quiz.i,0,'no question advancement');
+  assert.equal(f.stats.draw,0);assert.equal(f.stats.save,0);assert.equal(f.stats.nav,0);assert.equal(f.stats.study,0);
+  assert.equal(f.ctx.submitGrade(f.q,'yes'),true,'retry succeeds');
+  assert.equal(f.ctx.quiz.i,mode==='choice'?0:1);
+  assert.equal(f.ctx.db.cards.new[mode==='written'?'autoJa':mode].total,1,'retry counted once');
+  assert.equal(JSON.parse(f.store.get(f.historyKey)).days['2026-12-17'],5,'history counted once');
+  assert.equal(f.ctx.submitGrade(f.q,'yes'),false,'duplicate submission rejected');
+ }
+}
+const quizLocked=quizFixture(0);let quizWrites=0;
+quizLocked.ctx.localStorage.setItem=(k,v)=>{if(++quizWrites>=3)throw Error('persistent failure');quizLocked.store.set(k,String(v))};
+assert.equal(quizLocked.ctx.submitGrade(quizLocked.q,'yes'),false);
+assert.equal(quizLocked.ctx.quiz.i,0);assert.equal(quizLocked.q.status,undefined);
+assert.equal(quizLocked.ctx.nnLocked,true);assert.equal(quizLocked.ctx.progressWriteLocked,true);
+assert.ok(quizLocked.store.has('app:review-journal'));
+const stoppedWrites=quizWrites;
+assert.equal(quizLocked.ctx.submitGrade(quizLocked.q,'yes'),false);
+assert.equal(quizWrites,stoppedWrites);
 console.log('English save protection: rollback, lock gate, and auxiliary failure recovery passed.');
