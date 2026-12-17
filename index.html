@@ -1805,12 +1805,19 @@ const PG=(function growthEngine(){
 })();
 function setGrowthPeriod(period,control){window.growthPeriod=period==="month"?"month":"day";const root=control?.closest(".growthHistory"),plot=root?.querySelector(".growthPlot");if(!plot)return;const p=sumProgress(libraryProgress().map(v=>v.senses)),date=todayKey();plot.innerHTML=PG.chart(PG.trend(db,"all",p,date),date,window.growthPeriod)}
 const prefix=bookKey({file:"decks.tsv"})+":v2:";
-function readData(k){try{return JSON.parse(localStorage.getItem(prefix+k))}catch{return null}}
+function readData(k){try{const raw=localStorage.getItem(prefix+k);if(raw!==null)return JSON.parse(raw)}catch{}if(k==="round"){try{return JSON.parse(sessionStorage.getItem(prefix+"round:session-recovery"))}catch{}}return null}
 let nnLocked=false;
 function storeData(k,v){
  if(nnLocked)return false;
- try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}
- catch{nnLocked=true;progressWriteLocked=true;$("message").hidden=false;$("message").textContent="保存に失敗したため、以後の学習記録更新を停止しました。設定からバックアップを保存してください。";return false}
+ try{localStorage.setItem(prefix+k,JSON.stringify(v));if(k==="round")try{sessionStorage.removeItem(prefix+"round:session-recovery")}catch{}return true}
+ catch{
+  $("message").hidden=false;
+  if(k==="study"){nnLocked=true;progressWriteLocked=true;$("message").textContent="学習記録の保存に失敗したため、記録更新を停止しました。設定からバックアップを保存してください。";return false}
+  if(k==="round"){
+   try{sessionStorage.setItem(prefix+"round:session-recovery",JSON.stringify(v));$("message").textContent="中断位置をこのタブの一時領域に保存しました。タブを閉じる前に学習記録を書き出してください。";return true}catch{}
+  }
+  $("message").textContent="設定または中断位置を保存できませんでした。空き容量を確認してください。";return false
+ }
 }
 let db=readData("study")||{cards:{},daily:{},target:10,rate:.9},resume=readData("round"),format=readData("directionMode");
 try{
