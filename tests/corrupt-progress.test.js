@@ -23,7 +23,7 @@ console.log('Corrupt progress/history are locked and exported as raw recovery da
  const before=[['app:study','{"cards":{},"daily":{}}'],['book','{"word":"known"}'],['book:history',null]];
  const journal=JSON.stringify({version:1,before}),store=new Map([['app:review-journal',journal]]);
  let writes=0,blobText='',clicked=false;const msg={};
- const ctx={prefix:'app:',nnLocked:false,progressWriteLocked:false,corruptSavedRaw:new Map(),sessionProgress:new Map(),sessionHistory:new Map(),books:[{file:'words.tsv'}],db:{cards:{},daily:{}},bookKey:()=> 'book',localStorage:{getItem:k=>store.get(k)??null,setItem(){writes++},removeItem(){writes++}},$:()=>msg,todayKey:()=> '2026-12-17',element:()=>({click(){clicked=true}}),Blob:class{constructor(parts){blobText=parts.join('')}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},setTimeout(){},alert(){}};
+ const ctx={prefix:'app:',extras:{},resume:null,customKey:'custom',nnLocked:false,progressWriteLocked:false,corruptSavedRaw:new Map(),sessionProgress:new Map(),sessionHistory:new Map(),books:[{file:'words.tsv'}],db:{cards:{},daily:{}},bookKey:()=> 'book',localStorage:{getItem:k=>store.get(k)??null,setItem(){writes++},removeItem(){writes++}},$:()=>msg,todayKey:()=> '2026-12-17',element:()=>({click(){clicked=true}}),Blob:class{constructor(parts){blobText=parts.join('')}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},setTimeout(){},alert(){}};
  vm.createContext(ctx);vm.runInContext(helper+'\n'+readers+'\n'+exporter+'\nthis.exportStudy=exportStudy;',ctx);
  assert.equal(ctx.checkReviewJournal(),false);
  assert.equal(ctx.nnLocked,true);assert.equal(ctx.progressWriteLocked,true);
