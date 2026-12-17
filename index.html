@@ -744,6 +744,11 @@ let activeBook;
 let restoringNavigation = false;
 const sessionProgress = new Map();
 const sessionHistory = new Map();
+const corruptSavedRaw = new Map();
+function protectCorruptRecord(key,raw){
+ corruptSavedRaw.set(key,raw);nnLocked=true;progressWriteLocked=true;
+ const message=$('message');message.hidden=false;message.textContent='進捗または学習履歴を読み取れないため、上書きを停止しました。設定から復旧用データを書き出してください。';
+}
 let compactHome = false;
 try {
   compactHome = localStorage.getItem(bookKey({ file: "decks.tsv" }) + ":compact") === "true";
@@ -757,27 +762,34 @@ function bookKey(book) {
 function readProgress(book) {
   const result = Object.create(null);
   if(book.sourceById){const cache=new Map();for(const [id,q] of book.sourceById){if(!cache.has(q.file))cache.set(q.file,readProgress(q));const v=cache.get(q.file)[q.id];if(v)result[id]=v}return result}
+  const key=bookKey(book);let raw;
   try {
-    const saved = JSON.parse(localStorage.getItem(bookKey(book)));
+    raw=localStorage.getItem(key);const saved = JSON.parse(raw);
+    if(saved!==null&&(!saved||typeof saved!=='object'||Array.isArray(saved)))throw Error('invalid progress');
     for (const [id, mark] of Object.entries(saved || {})) {
-      if (mark === "known" || mark === "again") result[id] = mark;
+      if (mark !== "known" && mark !== "again")throw Error('invalid progress entry');
+      result[id] = mark;
     }
-  } catch {}
+  } catch {protectCorruptRecord(key,raw??null)}
   return Object.assign(result, sessionProgress.get(book.file));
 }
 
 function readHistory(book) {
   const result = { days: {}, retries: Object.create(null) };
   if(book.sourceById){const cache=new Map();for(const [id,q] of book.sourceById){if(!cache.has(q.file))cache.set(q.file,readHistory(q));const v=cache.get(q.file).retries[q.id];if(v)result.retries[id]=v}return result}
+  const key=bookKey(book)+":history";let raw;
   try {
-    const saved = JSON.parse(localStorage.getItem(bookKey(book) + ":history"));
+    raw=localStorage.getItem(key);const saved = JSON.parse(raw);
+    if(saved!==null&&(!saved||typeof saved!=='object'||Array.isArray(saved)||['days','retries'].some(k=>saved[k]!=null&&(typeof saved[k]!=='object'||Array.isArray(saved[k])))))throw Error('invalid history');
     for (const [day, count] of Object.entries(saved?.days || {})) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isSafeInteger(count) || count < 0)throw Error('invalid history day');
       if (/^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isSafeInteger(count) && count > 0) result.days[day] = count;
     }
     for (const [id, count] of Object.entries(saved?.retries || {})) {
+      if (!Number.isSafeInteger(count) || count < 0)throw Error('invalid history retry');
       if (Number.isSafeInteger(count) && count > 0) result.retries[id] = count;
     }
-  } catch {}
+  } catch {protectCorruptRecord(key,raw??null)}
   const inSession = sessionHistory.get(book.file);
   for (const field of ["days", "retries"]) {
     for (const [key, count] of Object.entries(inSession?.[field] || {})) {
@@ -1340,6 +1352,8 @@ function grade(mark) {
 }
 function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistory=readHistory(activeBook),attempt=null){
   if(nnLocked||progressWriteLocked)return false;
+  readProgress(activeBook);readHistory(activeBook);
+  if(nnLocked||progressWriteLocked)return false;
   const dbBefore=JSON.stringify(db),marksBefore={...marks},historyBefore=JSON.stringify(learningHistory);
   const key=bookKey(activeBook),studyKey=prefix+"study",historyKey=key+":history";
   let currentStudy;try{currentStudy=localStorage.getItem(studyKey)}catch{nnLocked=true;progressWriteLocked=true;return false}
@@ -1357,6 +1371,7 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
     for(const [savedId,savedMark] of Object.entries(readProgress(activeBook)))marks[savedId]=savedMark;
     marks[id]=mark;
     const latest=readHistory(activeBook);
+    if(nnLocked||progressWriteLocked){db=JSON.parse(dbBefore);for(const k of Object.keys(marks))delete marks[k];Object.assign(marks,marksBefore);return false}
     for(const [savedDay,count] of Object.entries(latest.days))learningHistory.days[savedDay]=Math.max(learningHistory.days[savedDay]||0,count);
     for(const [savedId,count] of Object.entries(latest.retries))learningHistory.retries[savedId]=Math.max(learningHistory.retries[savedId]||0,count);
     learningHistory.days[day]=(learningHistory.days[day]||0)+1;
@@ -2104,6 +2119,12 @@ function lookupAll(){
 function exportStudy(){
  const saved={};
  for(const b of books)saved[b.file]={marks:readProgress(b),history:readHistory(b)};
+ if(corruptSavedRaw.size){
+  const raw=Object.fromEntries(corruptSavedRaw);const a=element('a');a.download='English-Notebook-復旧用-'+todayKey()+'.json';
+  let rawStudy=null;try{rawStudy=localStorage.getItem(prefix+'study')}catch{}
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'English-Notebook/raw-recovery/1',study:db,rawStudy,saved,corruptRaw:raw})],{type:'application/json'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);alert((Object.values(raw).some(v=>v===null)?'一部の元データは保存領域から読み取れませんでした。':'破損した元データを含む復旧用ファイルを書き出しました。')+'通常の復元には使えないため、元の記録を調べる際に使用してください。');return;
+ }
  const a=element("a");a.download="English-Notebook-"+todayKey()+".json";
  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"English-Notebook/2",study:db,saved,extras,round:resume,settings:{mode:format,theme:localStorage.getItem(themeKey)}})],{type:"application/json"}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
@@ -2741,6 +2762,8 @@ async function start() {
   const lexMarkBefore=new Map();let dbBeforeLexMigration=null,lexMigrationCommitted=false;
   try {
     await initBooks();
+    // 移行中に部分的な書き込みを始める前に、すべての教材を確認する。
+    for(const book of books){readProgress(book);readHistory(book)}
     dbBeforeLexMigration=structuredClone(db);
     if(Number(db.lexVersion)>28){
       nnLocked=true;progressWriteLocked=true;
@@ -2782,6 +2805,7 @@ async function start() {
         const [ff,id]=from.split('|'),[df,word]=to.split('|');
         const before=readProgress({file:ff})[id];
         const dst={file:df},marks=readProgress(dst);
+        if(nnLocked||progressWriteLocked)break;
         if(!marks[word]&&(db.cards[to]?.missing?.length||db.cards[to]?.recognition?.[next]?.ok===false||(!meaningGroups[from]&&before))){
           marks[word]=db.cards[to]?.missing?.length||db.cards[to]?.recognition?.[next]?.ok===false?'again':before;
           const markKey=bookKey(dst);if(!lexMarkBefore.has(markKey))lexMarkBefore.set(markKey,localStorage.getItem(markKey));
