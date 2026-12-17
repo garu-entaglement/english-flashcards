@@ -15,6 +15,7 @@ function extractFunction(source,name){
  throw Error(`unterminated ${name}`)
 }
 const recordSource=extractFunction(html,'record'),storeDataSource=extractFunction(html,'storeData'),readDataSource=extractFunction(html,'readData');
+const persistenceSource=extractFunction(html,'requestStoragePersistence');
 function fixture(failAt){
  const store=new Map(),calls={writes:0};
  const localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem(k,v){calls.writes++;if(calls.writes===failAt)throw Error('quota');store.set(k,String(v))},removeItem:k=>store.delete(k)};
@@ -57,4 +58,11 @@ const blocked=fixture(0);blocked.ctx.progressWriteLocked=true;assert.equal(block
 testAuxiliaryStorageFailures();
 const conflict=fixture(0);conflict.store.set(conflict.prefix+'study','{"cards":{"newer":true},"daily":{}}');assert.equal(conflict.ctx.record({file:'words.tsv'},'new','known',{draft:'known'}, {days:{'2026-12-17':2},retries:{draft:1}}),false,'stale tab cannot overwrite newer study data');assert.equal(conflict.ctx.nnLocked,true);assert.equal(conflict.calls.writes,0,'conflict is rejected before write');assert.deepEqual(JSON.parse(JSON.stringify(conflict.ctx.sessionProgress.get('words.tsv'))),{draft:'known'});assert.deepEqual(JSON.parse(JSON.stringify(conflict.ctx.sessionHistory.get('words.tsv'))),{days:{'2026-12-17':2},retries:{draft:1}});
 const aliasRecovery=new Map(),aliasCtx={nnLocked:false,progressWriteLocked:false,prefix:'app:',studyRevisionRaw:'old',localStorage:{getItem:()=>'new',setItem(){throw Error('must not overwrite')}},sessionStorage:{setItem:(k,v)=>aliasRecovery.set(k,v),removeItem:k=>aliasRecovery.delete(k)},$:(id)=>({set hidden(v){},set textContent(v){}})};vm.runInNewContext(storeDataSource,aliasCtx);const aliasDraft={cards:{'words.tsv|make up':{aliases:[{text:'構成する',value:'compose'}]}}};assert.equal(aliasCtx.storeData('study',aliasDraft),false);assert.equal(aliasCtx.nnLocked,true);assert.deepEqual(JSON.parse(aliasRecovery.get('app:study:session-recovery')),aliasDraft,'alternative-answer edits are preserved on a stale-tab conflict');const laterAliasDraft={cards:{'words.tsv|make up':{aliases:[{text:'構成する',value:'compose'},{text:'作り上げる',value:'create'}]}}};assert.equal(aliasCtx.storeData('study',laterAliasDraft),false);assert.deepEqual(JSON.parse(aliasRecovery.get('app:study:session-recovery')),laterAliasDraft,'later edits remain recoverable after the lock is active');
+async function testPersistentStorageRequest(){
+ const state={textContent:''},ctx={navigator:{storage:{persist:async()=>true}},$:()=>state};
+ vm.runInNewContext(persistenceSource,ctx);await ctx.requestStoragePersistence();assert.match(state.textContent,/許可されました/);
+ const denied={textContent:''},ctxDenied={navigator:{storage:{persist:async()=>false}},$:()=>denied};vm.runInNewContext(persistenceSource,ctxDenied);await ctxDenied.requestStoragePersistence();assert.match(denied.textContent,/許可しません/);
+ const unsupported={textContent:''},ctxUnsupported={navigator:{storage:{}},$:()=>unsupported};vm.runInNewContext(persistenceSource,ctxUnsupported);await ctxUnsupported.requestStoragePersistence();assert.match(unsupported.textContent,/対応していません/);
+}
+testPersistentStorageRequest().then(()=>console.log('English persistent storage request: granted, denied, and unsupported states passed.')).catch(e=>{console.error(e);process.exitCode=1});
 console.log('English save protection: rollback, lock gate, and auxiliary failure recovery passed.');
