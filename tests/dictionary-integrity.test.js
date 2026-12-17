@@ -47,7 +47,9 @@ const fieldChecks=[
  ['exam26-t.tsv','stack',1,'積み重ね・積み上がったもの'],
  ['exam26-t.tsv','stack',4,'机にはノートが積み重なっていた。'],
  ['exam26-t.tsv','foam',1,'泡'],
- ['exam26-w.tsv','burden',4,'無償の教科書は家庭の経済的負担を軽くする。']
+ ['exam26-w.tsv','burden',4,'無償の教科書は家庭の経済的負担を軽くする。'],
+ ['essential-phrases-09.tsv','impose on',1,'（人に）負担をかける／（好意に）甘える'],
+ ['essential-words-05.tsv','regard',1,'配慮・尊重']
 ];
 for(const [file,word,column,expected] of fieldChecks){
  const row=fs.readFileSync(path.join(root,file),'utf8').split(/\r?\n/).find(line=>line.startsWith(word+'\t'));
@@ -56,6 +58,9 @@ for(const [file,word,column,expected] of fieldChecks){
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),match=html.match(/const meaningGroups=(\{[\s\S]*?\});/);
 assert.ok(match,'reviewed sense groups exist');
 const groups=JSON.parse(match[1]);
+assert.equal(groups['essential-words-05.tsv|regard'].source,'配慮・尊重');
+assert.equal(groups['essential-words-05.tsv|regard'].values[0],'配慮・尊重');
+assert.equal(groups['essential-phrases-09.tsv|impose on'].source,'（人に）負担をかける／（好意に）甘える');
 for(const [key,g] of Object.entries(groups)){
  const [file,word]=key.split('|');
  assert.ok(entriesByFile.get(file)?.has(word.toLocaleLowerCase('en')),key+' links to a dictionary entry');
