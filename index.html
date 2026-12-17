@@ -1331,7 +1331,9 @@ function move(offset) {
   focusStudy();
 }
 
+let progressWriteLocked=false;
 function grade(mark) {
+  if(progressWriteLocked){$("message").textContent="保存領域を復旧できないため、採点を停止しました。設定からバックアップを確認してください。";return}
   if ($("answer").hidden || $("card").hidden) return;
   if(activeBook.sourceById){const q=viewSource(activeBook,deck[index].id),b=books.find(x=>x.file===q.file);record(b,q.id,mark);marks=readProgress(activeBook);learningHistory=readHistory(activeBook)}else record(activeBook,deck[index].id,mark,marks,learningHistory);
   advanceAfterMark();
@@ -1355,6 +1357,7 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
   for (const [savedId, count] of Object.entries(latest.retries)) learningHistory.retries[savedId] = Math.max(learningHistory.retries[savedId] || 0, count);
   learningHistory.days[day] = (learningHistory.days[day] || 0) + 1;
   if (mark === "again"&&attempt?.status!=="yes") learningHistory.retries[id] = (learningHistory.retries[id] || 0) + 1;
+  const previousMarks=localStorage.getItem(key),previousHistory=localStorage.getItem(key+":history");
   try {
     localStorage.setItem(key, JSON.stringify(marks));
     localStorage.setItem(key + ":history", JSON.stringify(learningHistory));
@@ -1362,9 +1365,13 @@ function record(activeBook,id,mark,marks=readProgress(activeBook),learningHistor
     sessionHistory.delete(activeBook.file);
     $("announcement").textContent = mark === "known" ? "覚えたカードとして記録しました。" : "要復習に記録しました。";
   } catch {
+    let rollbackOk=true;
+    try{if(previousMarks===null)localStorage.removeItem(key);else localStorage.setItem(key,previousMarks)}catch{rollbackOk=false}
+    try{if(previousHistory===null)localStorage.removeItem(key+":history");else localStorage.setItem(key+":history",previousHistory)}catch{rollbackOk=false}
+    if(!rollbackOk)progressWriteLocked=true;
     sessionProgress.set(activeBook.file, { ...marks });
     sessionHistory.set(activeBook.file, learningHistory);
-    $("message").textContent = "学習記録を保存できません。このページを開いている間は記録されます。";
+    $("message").textContent = rollbackOk ? "学習記録の保存に失敗したため、前の保存状態に戻しました。このページを開いている間は記録が保持されます。" : "保存記録を復旧できないため採点を停止しました。設定からバックアップを確認してください。";
     $("message").hidden = false;
   }
   updateNavProgress();
