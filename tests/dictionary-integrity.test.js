@@ -77,4 +77,4 @@ for(const [key,g] of Object.entries(groups)){
 const yieldTo=groups['essential-phrases-10.tsv|yield to'];
 assert.deepEqual(yieldTo.values,['圧力に屈する・譲歩する','通行を譲る']);
 assert.deepEqual(yieldTo.examples.map(e=>e.slice(...yieldTo.ranges[yieldTo.examples.indexOf(e)][0])),['yield to','yield to']);
-console.log('English sense index integrity: '+Object.keys(groups).length+' reviewed sense groups passed.');
+console.log('English sense index integrity: '+Object.keys(groups).length+' linked sense groups passed.');
