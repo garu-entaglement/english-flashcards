@@ -121,4 +121,5 @@ comprise、orientation、revelation の用法説明を補足。外部教材と�
 - Add regression coverage for stale-tab recovery and dictionary structure; clarify the two senses of `yield to` with distinct examples and TSV guidance.
 - Proofread five connector example translations (`in favor of`, `hence`, `meanwhile`, `indeed`, `albeit`) and assert the reviewed wording in the dictionary test.
 - Review 68 2026 exam-deck entries; refine the glosses or translations for `commitment`, `construe`, `glimpse`, `revelation`, `understatement`, `sympathy`, `stack`, `foam`, and `burden`, with regression checks for the edited fields.
+- Review 40 additional phrase and vocabulary entries; correct `impose on` so it conveys burdening someone rather than exploiting them, and align `regard` with its consideration/respect examples.
 - Validation: all direct Node test scripts pass in both candidate worktrees; English dictionary integrity covers 19 TSV files, 388 entries, and 367 reviewed sense groups, all linked to existing TSV entries.
