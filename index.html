@@ -706,7 +706,7 @@ html.dark[data-notebook-palette]{scrollbar-color:var(--nb-line) var(--nb-bg)}
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
 <h3>Lumen（ルーメン）</h3><p>メジャー版の世代名：v1 Seed（シード）、v2 Lumen（ルーメン）。</p><h3>復習設定</h3><p>目標想起率は90%。重要語は最大1ポイント加算します。</p><p>解答速度は30件以上の同形式の正解中央値で評価。四択だけでは定着になりません。</p><button id="nnBackup">更新前の退避記録を書き出す</button><p>学習方法は右上の「使い方」で確認できます。</p><h3>端末間の引き継ぎ</h3><p>学習記録・メモ・星・設定・追加教材を移せます。中断位置はこのブラウザに保存されます。</p>
-<button id="backup" class="primary">バックアップを保存</button><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></section><footer id="footer" hidden><div>学習記録はこのブラウザに保存されます。</div>
+<button id="backup" class="primary">バックアップを保存</button><p><button id="persistStorage">このブラウザで保存を保護</button> <span id="storagePersistenceStatus" role="status">保存状態を確認中</span></p><p><label>バックアップを読み込む<input id="restore" type="file" accept=".json"></label></p></section><footer id="footer" hidden><div>学習記録はこのブラウザに保存されます。</div>
 <button id="getHtml">内蔵19冊のHTMLを保存</button>
 </footer>
 </main>
@@ -2141,6 +2141,8 @@ async function restoreStudy(e){
   alert(rollbackOk?"復元できませんでした。前の保存状態へ戻しました。ファイル形式・教材の重複・空き容量を確認してください。":"復元に失敗し、一部保存状態を戻せませんでした。バックアップを確認してください。");
  }
 }
+async function updateStoragePersistenceStatus(){const status=$("storagePersistenceStatus");if(!status)return;if(!navigator.storage?.persisted){status.textContent="永続保存の状態を確認できません";return}try{status.textContent=await navigator.storage.persisted()?"永続保存が許可されています":"ブラウザの通常保存領域を使用中"}catch{status.textContent="保存状態を確認できません"}}
+async function requestStoragePersistence(){const status=$("storagePersistenceStatus");if(!status)return;if(!navigator.storage?.persist){status.textContent="このブラウザは永続保存に対応していません";return}try{const ok=await navigator.storage.persist();status.textContent=ok?"永続保存が許可されました":"ブラウザが永続保存を許可しませんでした"}catch{status.textContent="永続保存を要求できませんでした"}}
 function setup(){
  $("nnBackup").onclick=nnBackup;
  $("method").onchange=()=>{format=$("method").value;storeData("directionMode",format)};
@@ -2160,7 +2162,7 @@ function setup(){
  $("prefs").onclick=()=>{pauseClock();openPanel("settings")};
  $("lookup").onclick=()=>{pauseClock();lookupAll();showPopup("librarySearch");$("query").focus()};
  $("query").oninput=$("starred").onchange=lookupAll;
- $("backup").onclick=exportStudy;$("restore").onchange=restoreStudy;
+ $("backup").onclick=exportStudy;$("restore").onchange=restoreStudy;$("persistStorage").onclick=requestStoragePersistence;updateStoragePersistenceStatus();
 }
 
 function findCard(q){return books.find(b=>b.file===q.file)?.cards.find(c=>c.id===q.id)}
