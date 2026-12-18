@@ -763,8 +763,9 @@ function createWriterLease(name,manager){
 }
 function availableLockManager(){try{return navigator.locks}catch{return null}}
 const writerLease=createWriterLease("EnglishNotebook:writer:v1",availableLockManager());
-function mayWrite(){return writerLease.canWrite()}
-function writerWarning(){return writerLease.state()==="busy"?"別のタブが保存権を持っています。このタブは読み取り専用です。他のタブを閉じて再読み込みしてください。":"ブラウザの排他ロックを取得できないため、記録を読み取り専用にしました。対応するブラウザで開いてください。"}
+let externalWrite=false;
+function mayWrite(){return !externalWrite&&writerLease.canWrite()}
+function writerWarning(){if(externalWrite)return "別のタブまたは旧版からの更新を検出しました。書き出し後に旧版を閉じて再読み込みしてください。";return writerLease.state()==="busy"?"別のタブが保存権を持っています。このタブは読み取り専用です。他のタブを閉じて再読み込みしてください。":"ブラウザの排他ロックを取得できないため、記録を読み取り専用にしました。対応するブラウザで開いてください。"}
 const sessionProgress = new Map();
 const sessionHistory = new Map();
 const corruptSavedRaw = new Map();
@@ -1588,7 +1589,13 @@ function groupBooks(){
    $("jump").append(shortcut);
  }
 }
+// Capture the unmodified document before any user records are rendered.
 const cleanSource="<!doctype html>\n"+document.documentElement.outerHTML+"\n";
+function offlineSource(){
+ const pinned=document.getElementById("offlineHeaderSync");
+ const source=cleanSource.replace(/<link\b[^>]*rel="(?:manifest|icon|apple-touch-icon)"[^>]*>/gi,"").replace(/<html([^>]*)>/i,(_,attrs)=>"<html"+attrs.replace(/\sdata-external(?:="[^"]*")?/i,"")+">");
+ return pinned&&!source.includes('<script id="offlineHeaderSync">')?source.replace(/<\/body>/i,()=>pinned.outerHTML+"</body>"):source;
+}
 const themeButton=$("themeToggle"),themeKey="EnglishNotebook.theme";
 function notebookPalette(){let k;try{k=localStorage.getItem("EnglishNotebook.darkPalette")}catch{}return Object.hasOwn({"iris":{"name":"Iris（群青）","head":"#1c2532"},"graphite":{"name":"Graphite（黒鉛）","head":"#242624"},"forest":{"name":"Forest（深緑）","head":"#1d2e27"},"amber":{"name":"Amber（琥珀）","head":"#302820"},"amethyst":{"name":"Amethyst（紫紺）","head":"#292536"}},k)?k:"iris"}
 function applyNotebookPalette(){const k=notebookPalette(),root=document.documentElement;root.dataset.notebookPalette=k;const select=document.getElementById("notebookPaletteSelect");if(select)select.value=k;document.querySelector('meta[name="theme-color"]')?.setAttribute("content",root.classList.contains("dark")?{"iris":{"name":"Iris（群青）","head":"#1c2532"},"graphite":{"name":"Graphite（黒鉛）","head":"#242624"},"forest":{"name":"Forest（深緑）","head":"#1d2e27"},"amber":{"name":"Amber（琥珀）","head":"#302820"},"amethyst":{"name":"Amethyst（紫紺）","head":"#292536"}}[k].head:"#192940");}
@@ -1691,7 +1698,7 @@ $("import").onchange=async e=>{
 };
 $("getHtml").onclick=()=>{
   const a=element("a");a.download="English-Notebook-2.19.3.html";
-  a.href=URL.createObjectURL(new Blob([cleanSource.replace(/<html lang="ja" data-external(="")?>/,' <html lang="ja">')],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  a.href=URL.createObjectURL(new Blob([offlineSource()],{type:"text/html;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 function building(code){
  const building={w:'M35 66V19H57V66M31 19L46 4L61 19ZM46 4V0M40 46V66M46 46V66M52 46V66M5 66V42L35 34M57 34L88 42V66M6 47H35M57 47H88M14 53V63M22 53V63M29 53V63M64 53V63M72 53V63M80 53V63M52 30a6 6 0 1 1-12 0a6 6 0 1 1 12 0M46 26V30L49 32',
@@ -1972,7 +1979,17 @@ if(!Object.hasOwn(formats,format))format="recall";
 if(!validSessionData(resume))resume=null;
 else resume.round=resume.round.map((q,i)=>i>=resume.i&&q.mode==="recall"&&q.focus!=null?{file:q.file,id:q.id,mode:q.mode}:q);
 }
-window.addEventListener("storage",event=>{if(event.key===prefix+"study"||event.key===null){if(!mayWrite())return;let current;try{current=localStorage.getItem(prefix+"study")}catch{current=Symbol("unavailable")}if(current!==studyRevisionRaw){nnLocked=true;progressWriteLocked=true;try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db))}catch{}$("message").hidden=false;$("message").textContent="別のタブで学習記録が更新されました。このタブは読み取り専用です。変更があれば一時退避しました。バックアップを書き出してください。"}}});
+window.addEventListener("storage",event=>{
+ if(!mayWrite()||event.storageArea&&event.storageArea!==localStorage)return;
+ const k=event.key;
+ if(k!==null&&k!==customKey&&![prefix+"study",prefix+"round",prefix+"review-journal"].includes(k)&&
+   !books.some(b=>k===bookKey(b)||k===bookKey(b)+":history"))return;
+ externalWrite=true;nnLocked=true;progressWriteLocked=true;
+ let retained=false;
+ try{sessionStorage.setItem(prefix+"study:session-recovery",JSON.stringify(db));retained=true}catch{}
+ if(quiz)saveRoundRecovery(quiz.i<quiz.round.length?quiz:null);
+ $("message").hidden=false;$("message").textContent=writerWarning()+(retained?"このタブの学習記録を一時退避しました。":"一時退避に失敗しました。閉じる前に書き出してください。");
+});
 function recordObject(v){return v!==null&&typeof v==="object"&&!Array.isArray(v)}
 function recordCount(v){return Number.isSafeInteger(v)&&v>=0}
 function recordDay(v){return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+"T00:00:00Z"))&&new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v}
@@ -2988,7 +3005,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   }, {once:true});
 }
 </script>
-<script>
+<script id="offlineHeaderSync">
 (()=>{const el=document.getElementById("pinnedAppHeader");const sync=()=>document.documentElement.style.setProperty("--pinnedAppHeight",el.getBoundingClientRect().height+"px");sync();if(typeof ResizeObserver!=="undefined")new ResizeObserver(sync).observe(el);window.addEventListener("resize",sync);window.addEventListener("load",sync,{once:true});})();
 </script>
 </body>
