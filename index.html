@@ -2250,14 +2250,25 @@ function exportStudy(){
  checkReviewJournal();
  const saved={};
  for(const b of books)saved[b.file]={marks:readProgress(b),history:readHistory(b)};
- if(corruptSavedRaw.size||!mayWrite()){
+ // A read-only browser can still export an intact, stable snapshot.
+ let portable=mayWrite();
+ if(!portable&&!corruptSavedRaw.size&&!externalWrite&&writerLease.state()!=="busy"){
+  try{
+   const original=localStorage.getItem(prefix+"study");
+   portable=original!==null&&original===studyRevisionRaw&&validStudyShape(JSON.parse(original))&&
+    validStudyShape(db)&&Number(db.lexVersion||0)<=28&&
+    localStorage.getItem(customKey)===customRevisionRaw&&localStorage.getItem(prefix+"round")===roundRevisionRaw;
+  }catch{portable=false}
+ }
+ if(corruptSavedRaw.size||!portable){
   const raw=Object.fromEntries(corruptSavedRaw);const a=element('a');a.download='English-Notebook-復旧用-'+todayKey()+'.json';
   let rawStudy=null,rawRound=null,rawCustom=null;try{rawStudy=localStorage.getItem(prefix+'study')}catch{}try{rawRound=localStorage.getItem(prefix+'round')}catch{}try{rawCustom=localStorage.getItem(customKey)}catch{}
   a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'English-Notebook/raw-recovery/1',study:db,rawStudy,rawRound,rawCustom,saved,extras,round:resume,corruptRaw:raw})],{type:'application/json'}));
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);alert((!mayWrite()?'読み取り専用タブの復旧用ファイルを書き出しました。':Object.values(raw).some(v=>v===null)?'一部の元データは保存領域から読み取れませんでした。':'破損した元データを含む復旧用ファイルを書き出しました。')+'通常の復元には使えないため、元の記録を調べる際に使用してください。');return;
  }
+ let theme=null;try{theme=localStorage.getItem(themeKey)}catch{}
  const a=element("a");a.download="English-Notebook-"+todayKey()+".json";
- a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"English-Notebook/2",study:db,saved,extras,round:resume,settings:{mode:format,theme:localStorage.getItem(themeKey)}})],{type:"application/json"}));
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({format:"English-Notebook/2",study:db,saved,extras,round:resume,settings:{mode:format,theme}})],{type:"application/json"}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 async function restoreStudy(e){
@@ -2265,7 +2276,7 @@ async function restoreStudy(e){
  if(!mayWrite()){alert("保存権がないため復元できません。他のタブを閉じて再読み込みしてください。");return}
  try{
   const data=JSON.parse(await file.text()),s=data.study;
-  if(data.format!=="English-Notebook/2"||!validStudyShape(s)||!recordObject(data.saved)||!recordObject(data.extras)||![5,10,20,30,50].includes(s.target)||![.7,.9,1.15].includes(s.rate)||!defaults.slice(0,13).every(b=>data.saved[b.file]))throw Error();
+  if(data.format!=="English-Notebook/2"||!validStudyShape(s)||Number(s.lexVersion||0)>28||!recordObject(data.saved)||!recordObject(data.extras)||![5,10,20,30,50].includes(s.target)||![.7,.9,1.15].includes(s.rate)||!defaults.slice(0,13).every(b=>data.saved[b.file]))throw Error();
   const valid=f=>/^[\w-]+\.tsv$/.test(f)&&f!=="decks.tsv";
   for(const [f,b] of Object.entries(data.extras))if(!valid(f)||f in packaged||b.file!==f||!readCards(b.raw).length||extras[f]&&extras[f].raw!==b.raw)throw Error();
   for(const b of defaults) data.saved[b.file]??={marks:{},history:{days:{},retries:{}}};
