@@ -648,7 +648,6 @@ html.dark[data-notebook-palette]{scrollbar-color:var(--nb-line) var(--nb-bg)}
 <div class="findRow"><input type="search" id="findWord" placeholder="英語・日本語で検索　例：住所" autocomplete="off" autocapitalize="none" spellcheck="false"><button id="findClear">消去</button></div>
 <div class="findRow"><span id="findCount" role="status"></span><button id="findToggle" aria-controls="foundWords" aria-expanded="false">一覧を開く</button></div>
 <div id="foundWords" hidden></div></section>
-<p class="hint">登録されている単語帳の学習状況を集計しています。</p>
 <div id="overallReport"></div>
 </section>
 <div id="app" hidden>
@@ -1033,7 +1032,7 @@ function senseProgress(book,items=book.cards){
 }
 function senseSummary(p){return "到達度 "+PG.fmt(PG.score(p))+"% ・ 習得 "+p.acquired+"/"+p.total+"語義 ・ 定着 "+p.known+" ・ 要復習 "+p.review}
 function pgCapture(p){if(!nnLocked&&PG.capture(db,"all",p,todayKey()))storeData("study",db)}
-function pgPanel(p,history=false){const node=element("article","","panel growthPanel");node.innerHTML=PG.panel(p,history?PG.trend(db,"all",p,todayKey()):null,todayKey());return node}
+function pgPanel(p,history=false){const node=element("article","","panel growthPanel");node.innerHTML=PG.panel(p,history?PG.displayTrend(db,"all",p,todayKey()):null,todayKey());return node}
 
 function libraryProgress() {
   return books.filter((book) => !book.error).map((book) => ({
@@ -1096,7 +1095,7 @@ function showOverall() {
     perBook.append(row);
   }
   findWords();
-  const learned=new Set(Object.entries(days).filter(([,n])=>Number(n)>0).map(([d])=>NN.dayNum(d)));for(const [d,m] of Object.entries(db.daily||{}))if(Object.values(m||{}).some(s=>Number(s?.total)>0))learned.add(NN.dayNum(d));const streakPanel=element("article","","panel streakPanel");streakPanel.innerHTML=notebookStreakHtml(notebookStreak([...learned],notebookJstDay()));pgCapture(summary);$("overallReport").replaceChildren(pgPanel(summary,true),streakPanel,report(),renderActivity(days),perBook);
+  const learned=new Set(Object.entries(days).filter(([,n])=>Number(n)>0).map(([d])=>NN.dayNum(d)));for(const [d,m] of Object.entries(db.daily||{}))if(Object.values(m||{}).some(s=>Number(s?.total)>0))learned.add(NN.dayNum(d));const streakPanel=element("article","","panel streakPanel");streakPanel.innerHTML=notebookStreakHtml(notebookStreak([...learned],notebookJstDay()));pgCapture(summary);$("overallReport").replaceChildren(streakPanel,pgPanel(summary,true),report(),renderActivity(days),perBook);
   $("overallTitle").focus({preventScroll:true});window.scrollTo(0,0);
   rememberNavigation();
 }
@@ -1872,7 +1871,33 @@ const PG=(function growthEngine(){
  const dayNum=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)?Date.parse(d+"T00:00:00Z")/86400000:NaN;
  const validDay=d=>Number.isFinite(dayNum(d))&&new Date(dayNum(d)*86400000).toISOString().slice(0,10)===d;
  function clean(v){const out={};for(const k of Object.keys(v||{}).filter(k=>/^(all|vocab|common)(@[0-9a-f]{16})?$/.test(k))){const rows=v?.[k];if(!rows||typeof rows!=="object")continue;const x={};for(const d of Object.keys(rows).filter(validDay).sort().slice(-730)){const a=rows[d];if(!Array.isArray(a)||a.length!==7||!a.every(Number.isFinite)||a.slice(0,4).some(n=>n<0||n>100)||!Number.isInteger(a[4])||!Number.isInteger(a[5])||a[4]<=0||a[5]<0||a[5]>a[4]||a[6]<a[0]||a[6]>100||a[2]>a[1])continue;x[d]=a.slice()}out[k]=x}return out}
- function trend(db,key,p,date){const rows=clean(db.growth)[datasetKey(key,p)]||{},all=Object.entries(rows).filter(([d,a])=>d<=date&&a[4]===p.total&&a[5]===p.importantTotal).sort((a,b)=>a[0].localeCompare(b[0]));const prev=all.filter(([d])=>d<date).at(-1);return {all,prev,peak:Math.max(score(p),...all.map(([,a])=>a[6])),delta:prev?one(score(p)-prev[1][0]):null}}
+ function trend(db,key,p,date){
+  const currentKey=datasetKey(key,p),stored=clean(db.growth),matches=a=>a[4]===p.total&&a[5]===p.importantTotal;
+  const all=Object.entries(stored[currentKey]||{}).filter(([d,a])=>d<=date&&matches(a)).sort((a,b)=>a[0].localeCompare(b[0]));
+  const prev=all.filter(([d])=>d<date).at(-1),archive=[],groups=new Map(),byDate=new Map();
+  for(const [k,rows] of Object.entries(stored)){
+   if(k.split("@")[0]!==key)continue;
+   for(const [d,row] of Object.entries(rows)){
+    if(d>date||k===currentKey&&matches(row))continue;
+    archive.push({date:d,key:k,row});byDate.set(d,(byDate.get(d)||0)+1);
+    const id=k+"|"+row[4]+"|"+row[5];
+    if(!groups.has(id))groups.set(id,{key:id,comparable:false,rows:[]});
+    groups.get(id).rows.push([d,row]);
+   }
+  }
+  const segments=[{key:currentKey,comparable:true,rows:all},...groups.values()];
+  const conflicts=[...byDate].filter(([d,n])=>n>1||all.some(([day])=>day===d)).map(([d])=>d);
+  return {all,prev,peak:Math.max(score(p),...all.map(([,a])=>a[6])),delta:prev?one(score(p)-prev[1][0]):null,archive,segments,conflicts};
+ }
+ // A current measurement remains visible even when persistent writes are locked.
+ // It is never added to the saved history or treated as an earlier day's result.
+ function displayTrend(db,key,p,date){
+  const t=trend(db,key,p,date);
+  if(p.total&&validDay(date)&&!t.all.some(([d])=>d===date)){
+   t.segments.push({key:"live",comparable:true,live:true,rows:[[date,[one(score(p)),one(pct(p.acquired,p.total)),one(pct(p.known,p.total)),one(important(p)),p.total,p.importantTotal,one(t.peak)]]]});
+  }
+  return t
+ }
  function capture(db,key,p,date){if(!p.total||!validDay(date))return false;db.growth??={};const rows=db.growth[datasetKey(key,p)]??={},t=trend(db,key,p,date),row=[one(score(p)),one(pct(p.acquired,p.total)),one(pct(p.known,p.total)),one(important(p)),p.total,p.importantTotal,one(t.peak)];if(JSON.stringify(rows[date])===JSON.stringify(row))return false;rows[date]=row;const keys=Object.keys(rows).sort();for(const d of keys.slice(0,Math.max(0,keys.length-730)))delete rows[d];return true}
  function deltaText(t){return t.delta===null?"前回比較：記録なし":"前回比 "+(t.delta>0?"+":"")+fmt(t.delta)+" pt（"+t.prev[0].slice(5).replace("-","/")+"）"}
  function monthNum(d){return Number(d.slice(0,4))*12+Number(d.slice(5,7))-1}
@@ -1891,26 +1916,28 @@ const PG=(function growthEngine(){
   const segments=periodSegments(t,date,period),a=segments.flatMap(s=>s.rows);
   if(!a.length)return '<p class="growthNote">比較可能な成長履歴がありません。</p>'+historyTable(t,date,period);
   const values=a.flatMap(([,row])=>row.slice(0,3)),rawMin=Math.min(...values),rawMax=Math.max(...values);
-  let low=Math.max(0,Math.floor((rawMin-5)/5)*5),high=Math.min(100,Math.ceil((rawMax+5)/5)*5);
-  if(high-low<20){low=Math.max(0,Math.floor((rawMin-10)/5)*5);high=Math.min(100,low+20);if(high-low<20){low=80;high=100}}
-  const span=high-low,step=span<=25?5:span<=50?10:25,ticks=[];for(let v=Math.ceil(low/step)*step;v<=high;v+=step)ticks.push(v);if(!ticks.includes(low))ticks.unshift(low);if(!ticks.includes(high))ticks.push(high);ticks.sort((x,y)=>x-y);
+  const desired=Math.max(2,rawMax-rawMin+Math.max(.4,(rawMax-rawMin)*.12));
+  const step=[.5,1,2,5,10,20,25].find(n=>n*4>=desired)||25;
+  let low=Math.max(0,Math.floor((rawMin-step/2)/step)*step),high=Math.min(100,Math.ceil((rawMax+step/2)/step)*step);
+  if(high-low<step*4){high=Math.min(100,low+step*4);low=Math.max(0,high-step*4)}
+  const ticks=[];for(let v=low;v<=high+1e-9;v+=step)ticks.push(Number(v.toFixed(2)));if(ticks.at(-1)!==high)ticks.push(high);
   const top=17,bottom=128,minX=Math.min(...a.map(([d])=>period==="month"?monthNum(d):dayNum(d))),maxX=Math.max(...a.map(([d])=>period==="month"?monthNum(d):dayNum(d))),x=d=>maxX===minX?185:39+((period==="month"?monthNum(d):dayNum(d))-minX)/(maxX-minX)*285,y=n=>bottom-(n-low)/(high-low)*(bottom-top);
   const label=d=>period==="month"?d.slice(0,7).replace("-","/"):d.slice(5).replace("-","/");
   let svg='<svg class="growthChart" viewBox="0 0 340 160" role="img" aria-label="'+(period==="month"?"月別":"日別")+'実測の到達度、習得率、長期定着率。縦軸 '+low+'% から '+high+'%">';for(const v of ticks)svg+='<line x1="39" x2="324" y1="'+y(v).toFixed(2)+'" y2="'+y(v).toFixed(2)+'" stroke="currentColor" opacity=".18"/><text x="32" y="'+(y(v)+3).toFixed(2)+'" text-anchor="end" fill="currentColor" font-size="9">'+v+'%</text>';
   for(const [i,col] of [[0,"var(--growth-progress,#bc8d3d)"],[1,"var(--growth-acquired,#668dbb)"],[2,"var(--growth-stage-5,#378b75)"]]){
    for(const segment of segments)if(segment.rows.length>1)svg+='<polyline points="'+segment.rows.map(([d,row])=>x(d).toFixed(2)+','+y(row[i]).toFixed(2)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linecap="round"'+(segment.comparable?'':' stroke-dasharray="4 3"')+'/>';
-   for(const segment of segments)for(const [d,row] of segment.rows)svg+='<circle cx="'+x(d).toFixed(2)+'" cy="'+y(row[i]).toFixed(2)+'" r="'+(a.length>30?2.1:3.2)+'" fill="'+col+'"><title>'+d+' '+fmt(row[i])+'%</title></circle>';
+   for(const segment of segments)for(const [d,row] of segment.rows)svg+='<circle cx="'+x(d).toFixed(2)+'" cy="'+y(row[i]).toFixed(2)+'" r="'+(a.length>30?2.1:3.2)+'" fill="'+(segment.comparable&&!segment.live?col:'none')+'" stroke="'+col+'"><title>'+d+' '+fmt(row[i])+'%'+(segment.live?'（現在の集計・未保存）':segment.comparable?'':'（旧教材構成）')+'</title></circle>';
   }
   const first=a.map(([d])=>d).sort()[0],last=a.map(([d])=>d).sort().at(-1),firstX=x(first),lastX=x(last);
   svg+='<text x="'+firstX.toFixed(2)+'" y="151" text-anchor="'+(first===last?"middle":"start")+'" fill="currentColor" font-size="'+(period==="month"?"9":"10")+'">'+label(first)+'</text>';if(first!==last)svg+='<text x="'+lastX.toFixed(2)+'" y="151" text-anchor="end" fill="currentColor" font-size="'+(period==="month"?"9":"10")+'">'+label(last)+'</text>';
-  return svg+'</svg><div class="growthLegend"><span><i style="background:var(--growth-progress,#bc8d3d)"></i>到達度</span><span><i style="background:var(--growth-acquired,#668dbb)"></i>習得率</span><span><i style="background:var(--growth-stage-5,#378b75)"></i>長期定着率</span></div><p class="growthNote">'+(period==="month"?"月別は各月の最終記録日の実測値です。":"日別は実際に記録した日のみを表示します。")+' 縦軸は表示データに合わせて調整します。旧構成の線は破線、記録のない日は補間しません。</p>'+historyTable(t,date,period);
+  return svg+'</svg><div class="growthLegend"><span><i style="background:var(--growth-progress,#bc8d3d)"></i>到達度</span><span><i style="background:var(--growth-acquired,#668dbb)"></i>習得率</span><span><i style="background:var(--growth-stage-5,#378b75)"></i>長期定着率</span></div><p class="growthNote">'+(period==="month"?"月別は各月の最終記録日の実測値です。":"日別は実際に記録した日のみを表示します。")+' 縦軸は表示データに合わせて調整します。旧構成の線は破線、記録のない日は補間しません。'+(segments.some(x=>x.live)?' 本日の白抜き点は現在の集計（未保存）です。':'')+'</p>'+historyTable(t,date,period);
  }
  function historyTable(t,date,period="day"){
   const daily=period!=="month",today=dayNum(date),startMonth=monthNum(date)-23,startDay=today-89,visible=periodSegments(t,date,daily?"day":"month"),rows=[];
-  for(const seg of visible)if(seg.comparable)for(const [d,row] of seg.rows)rows.push([d,"現行",row]);
+  for(const seg of visible)if(seg.comparable&&!seg.live)for(const [d,row] of seg.rows)rows.push([d,"現行",row]);
   const archive=(t.archive||[]).filter(r=>dayNum(r.date)<=today&&(daily?dayNum(r.date)>=startDay:monthNum(r.date)>=startMonth)).sort((a,b)=>a.date.localeCompare(b.date));
   if(daily)for(const r of archive)rows.push([r.date,r.key.includes("@")?"旧 "+r.key.split("@")[1].slice(0,6):"旧形式",r.row]);
-  else{const latest=new Map;for(const r of archive){const m=r.date.slice(0,7),id=r.key+"|"+m,old=latest.get(id);if(!old||old.date<r.date)latest.set(id,r)}for(const r of latest.values())rows.push([r.date,r.key.includes("@")?"旧 "+r.key.split("@")[1].slice(0,6):"旧形式",r.row])}
+  else{const latest=new Map;for(const r of archive){const m=r.date.slice(0,7),id=r.key+"|"+r.row[4]+"|"+r.row[5]+"|"+m,old=latest.get(id);if(!old||old.date<r.date)latest.set(id,r)}for(const r of latest.values())rows.push([r.date,r.key.includes("@")?"旧 "+r.key.split("@")[1].slice(0,6):"旧形式",r.row])}
   if(!rows.length)return "";rows.sort((a,b)=>b[0].localeCompare(a[0])||a[1].localeCompare(b[1]));
   return '<details class="growthNote"><summary>'+(daily?"日別":"月別")+'の記録・旧履歴（'+rows.length+'件）</summary>'+(t.conflicts?.length?'<p>同日に複数の旧教材記録がある日は、一覧に分けて残しています。</p>':'')+'<div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead><tr><th>'+(daily?"日付":"月")+'</th><th>区分</th><th>到達度</th><th>習得</th><th>定着</th></tr></thead><tbody>'+rows.map(([d,k,a])=>'<tr><td>'+(daily?d.slice(5).replace("-","/"):d.slice(0,7).replace("-","/"))+'</td><td>'+k+'</td>'+a.slice(0,3).map(v=>'<td>'+fmt(v)+'%</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>'
  }
@@ -1921,9 +1948,9 @@ const PG=(function growthEngine(){
  function stageBar(p){return '<div class="growthStack" role="img" aria-label="'+[5,4,3,2,1,0].map(i=>labels[i]+' '+p.levels[i]).join('、')+'">'+[5,4,3,2,1,0].map(i=>p.levels[i]?'<span style="flex:'+p.levels[i]+';background:'+colors[i]+'"></span>':'').join('')+'</div>'}
  function bar(label,n,d,col="#648bb6"){return '<div class="growthBar"><div><span>'+label+'</span><strong>'+n+' / '+d+'</strong></div><div class="growthTrack"><i style="width:'+Math.min(100,pct(n,d)).toFixed(2)+'%;background:'+col+'"></i></div></div>'}
  function panel(p,t=null,date=""){return '<div class="growthHead"><div><div class="growthNote">総合学習到達度</div><strong class="growthBig">'+fmt(score(p))+'<small>%</small></strong>'+(t?'<div class="growthNote">'+deltaText(t)+'</div>':'')+'</div><div class="growthImportant"><div class="growthNote">基本・重要</div><strong>'+(p.importantTotal?fmt(important(p))+'%':'対象なし')+'</strong></div></div>'+stageBar(p)+'<div class="growthCards">'+[["自力想起済み",p.recalled],["習得済み",p.acquired],["長期定着",p.known]].map(([s,n])=>'<div><small>'+s+'</small><b>'+n+'<small> / '+p.total+'</small></b></div>').join('')+'</div><div class="growthStages">'+[5,4,3,2,1,0].map(i=>'<div><span><i style="background:'+colors[i]+'"></i>'+labels[i]+'</span><b>'+p.levels[i]+'</b><small>'+points[i]+'点</small></div>').join('')+'</div><p class="growthNote">到達度は6段階の得点の平均です。四択だけでは25点まで。長期定着は既存の厳格な判定です。'+(p.legacy?'旧版の確認記録 '+p.legacy+' 項目も証拠の範囲で反映。':'')+'</p>'+(t?historyPanel(t,date):'')}
- return {points,labels,level,blank,add,merge,score,important,fmt,clean,capture,trend,deltaText,chart,historyTable,historyPanel,stageBar,bar,panel}
+ return {points,labels,level,blank,add,merge,score,important,fmt,clean,capture,trend,displayTrend,deltaText,chart,historyTable,historyPanel,stageBar,bar,panel}
 })();
-function setGrowthPeriod(period,control){window.growthPeriod=period==="month"?"month":"day";const root=control?.closest(".growthHistory"),plot=root?.querySelector(".growthPlot");if(!plot)return;const p=sumProgress(libraryProgress().map(v=>v.senses)),date=todayKey();plot.innerHTML=PG.chart(PG.trend(db,"all",p,date),date,window.growthPeriod)}
+function setGrowthPeriod(period,control){window.growthPeriod=period==="month"?"month":"day";const root=control?.closest(".growthHistory"),plot=root?.querySelector(".growthPlot");if(!plot)return;const p=sumProgress(libraryProgress().map(v=>v.senses)),date=todayKey();plot.innerHTML=PG.chart(PG.displayTrend(db,"all",p,date),date,window.growthPeriod)}
 const prefix=bookKey({file:"decks.tsv"})+":v2:";
  let sessionStudyRecovery=false;
 let studyRevisionRaw=null,roundRevisionRaw=null,roundSessionOnly=false;
