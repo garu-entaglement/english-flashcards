@@ -1,7 +1,7 @@
 // Keep a complete release together until the previous clients close.
 const ROOT = new URL('./', self.location.href);
 const PREFIX = 'english-flashcards-pwa-' + ROOT.pathname + ':';
-const CACHE = PREFIX + 'rc-ace4a6679ff65646';
+const CACHE = PREFIX + 'rc-0cbb68fa8c67132c';
 const SHELL = ["index.html","manifest.webmanifest","icon-v2-192.png","icon-v2-512.png","decks.tsv","essential-words-01.tsv","essential-words-02.tsv","essential-words-03.tsv","essential-words-04.tsv","essential-words-05.tsv","essential-phrases-01.tsv","essential-phrases-02.tsv","essential-phrases-03.tsv","essential-phrases-04.tsv","essential-phrases-05.tsv","exam26-w.tsv","exam26-k.tsv","exam26-t.tsv","essential-words-06.tsv","essential-phrases-06.tsv","essential-phrases-07.tsv","essential-phrases-08.tsv","essential-phrases-09.tsv","essential-phrases-10.tsv"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
