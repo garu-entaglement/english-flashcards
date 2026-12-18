@@ -4,7 +4,7 @@
   "short_name": "英語ノート",
   "description": "英単語・熟語の学習と復習",
   "lang": "ja",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f7f4ed",
