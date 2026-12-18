@@ -690,7 +690,6 @@ main.wrap:has(#home:not([hidden])){padding-top:0}
 <h2 id="homeTitle" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="5"/><path d="m11 13 8-8m-1-3 1 3 3 1"/></svg>優先10問</h2>
 <div class="dailyMain"><div class="dailyNumbers"><span id="dailyTotal"></span><strong id="dailyKnown"></strong></div><button id="daily" aria-label="優先10問を開始">開始 →</button></div>
 </section>
-<div id="resumeBar" hidden></div>
 <div class="ayaQuick"><button onclick="document.getElementById('pickerSegment').click()" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>教材一覧</button><button onclick="document.getElementById('studyOptions').scrollIntoView({block:'start'})" aria-controls="studyOptions" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>選ぶ</button><button onclick="document.getElementById('navOverall').click()" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-6M12 20V9M19 20V3"/></svg>全体分析</button></div><div class="ayaRows"><button onclick="document.getElementById('navNews').click()" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg>News<span aria-hidden="true">›</span></button><button onclick="document.getElementById('helpOpen').click()" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></svg>Help<span aria-hidden="true">›</span></button><button onclick="document.getElementById('prefs').click()" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 3-2 .9L4.7 4.4 2.4 8l2.3 2.1v2.4L2.4 15l2.3 3.6 2.7-1.1 2 .9.6 3h4l.6-3 2-.9 2.7 1.1 2.3-3.6-2.3-2.4v-2.4L21.6 8l-2.3-3.6-2.7 1.5-2-.9L14 2z"/><circle cx="12" cy="12" r="3"/></svg>設定<span aria-hidden="true">›</span></button></div><div class="ayaLandscape" aria-hidden="true"></div></div>
 <div class="view-heading" id="studyOptions"><h2>単語帳を選ぶ</h2><button id="compactHome" aria-pressed="false">見出しだけ</button></div>
 <div class="modePanel">
@@ -783,7 +782,7 @@ main.wrap:has(#home:not([hidden])){padding-top:0}
 <section id="insights" aria-label="学習分析" hidden></section>
 <span id="announcement" class="sr-only" role="status"></span>
 </div>
-<section class="pickPage" id="choose" hidden><h2 id="chooseTitle" class="page-title" tabindex="-1">教材一覧</h2><div id="bookRows"></div></section>
+<section class="pickPage" id="choose" hidden><h2 id="chooseTitle" class="page-title" tabindex="-1">教材一覧</h2><div id="resumeBar" hidden></div><div id="bookRows"></div></section>
 <section id="settings" hidden class="pickPage"><h2 id="settingsTitle" class="page-title" tabindex="-1">設定</h2><div class="themeAppearance"><span>表示</span><button type="button" onclick="setNight(false,true)" aria-label="ライト">☀</button><button type="button" onclick="setNight(true,true)" aria-label="ダーク">☾</button></div><div id="paletteSettings"></div>
 <label>1日の目標 <select id="target"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select> 問</label>
 <p><label>音声速度 <select id="rate"><option value="0.7">ゆっくり</option><option value="0.9">標準</option><option value="1.15">速め</option></select></label></p>
@@ -1572,6 +1571,11 @@ $("navOverall").addEventListener("click", showOverall);
 function openPanel(view){
  activeBook=undefined;setView(view);
  if(view==='choose'){
+  const bar=$("resumeBar");bar.replaceChildren();
+  bar.hidden=!(validSession(resume)&&resume.i<resume.round.length);
+  if(!bar.hidden)bar.append(element("strong","中断中　"+resume.round.filter(q=>q.pick!=null).length+"/"+resume.round.length+"問"),action("続きから",()=>{
+   quiz=resume;activeBook=undefined;setView("exam");rememberNavigation();drawQuiz();
+  },"primary"));
   const list=$('bookRows');list.replaceChildren();
   for(const [key,label] of [['words','英単語'],['phrases','英熟語'],['exam','入試別'],['extra','追加教材']]){
    const group=studyBooks.filter(b=>sectionOf(b)===key&&!b.error);
@@ -2229,11 +2233,7 @@ function refreshHome(){
  $("daily").disabled=!candidates("","","daily").length;
 
  $("daily").onclick=()=>startPriority();
- const bar=$("resumeBar");bar.replaceChildren();
- bar.hidden=!(validSession(resume)&&resume.i<resume.round.length);
- if(!bar.hidden)bar.append(element("strong","中断中　"+resume.round.filter(q=>q.pick!=null).length+"/"+resume.round.length+"問"),action("続きから",()=>{
-  quiz=resume;activeBook=undefined;setView("exam");rememberNavigation();drawQuiz();
- },"primary"));
+
 }
 function report(){
  const panel=element("section","","panel stats");
